@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import {mkdtempSync,rmSync,copyFileSync} from "node:fs";
+import {tmpdir} from "node:os";
+import path from "node:path";
+import {spawn} from "node:child_process";
+import JSZip from "jszip";
+
+const temp=mkdtempSync(path.join(tmpdir(),"taqyid-prep-test-"));
+const db=path.join(temp,"test.db");copyFileSync(path.resolve("prisma/dev.db"),db);
+const port=3219,base="http://127.0.0.1:"+port;
+const child=spawn(process.execPath,[path.resolve("node_modules/next/dist/bin/next"),"start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,DATABASE_URL:"file:"+db.replaceAll("\\","/"),NODE_ENV:"production"},stdio:["ignore","pipe","pipe"],windowsHide:true});
+let log="";child.stdout.on("data",b=>log+=b);child.stderr.on("data",b=>log+=b);
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+let cookie="";
+async function req(url,init={}){const r=await fetch(base+url,{redirect:"manual",...init,headers:{origin:base,...init.headers,...(cookie?{cookie}:{})}});const c=r.headers.getSetCookie?.()[0];if(c)cookie=c.split(";")[0];return r;}
+async function login(email){cookie="";const r=await req("/api/auth/login",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({email,password:"Demo!2026"})});assert.equal(r.status,200,"demo login");}
+try{
+  let ready=false;for(let i=0;i<60;i++){try{if((await fetch(base+"/api/health")).ok){ready=true;break;}}catch{}await pause(500);}
+  assert(ready,"Test server unavailable: "+log);
+  assert.equal((await req("/api/preparation?mode=practice")).status,401);
+  assert.equal((await req("/api/preparation/export?mode=practice&format=zip")).status,401);
+  await login("demo-admin@demo.taqyid.local");
+  assert.equal((await req("/preparation")).status,200);
+  let r=await req("/api/preparation?mode=practice");assert.equal(r.status,200);const w=await r.json();
+  w.applicant="SYNTHETIC TEST "+Date.now();
+  r=await req("/api/preparation?mode=practice",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(w)});assert.equal(r.status,200,await r.clone().text());const saved=await r.json();assert.equal(saved.revision,w.revision+1);
+  assert.equal((await req("/api/preparation?mode=practice",{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(w)})).status,409);
+  r=await req("/api/preparation?mode=application");assert.notEqual((await r.json()).applicant,w.applicant);
+  const form=new FormData();form.append("requirementId","1");form.append("file",new Blob(["%PDF-1.4\nSynthetic fixture only\n%%EOF"],{type:"application/pdf"}),"test.pdf");
+  r=await req("/api/preparation/evidence?mode=practice",{method:"POST",body:form});assert.equal(r.status,201,await r.clone().text());const evidence=await r.json();
+  assert.equal((await req("/api/preparation/evidence?mode=application").then(x=>x.json())).some(x=>x.id===evidence.id),false);
+  for(const f of ["docx","xlsx","pdf","zip"]){r=await req("/api/preparation/export?mode=practice&format="+f);assert.equal(r.status,200,await r.clone().text());const bytes=Buffer.from(await r.arrayBuffer());assert(bytes.length>100);if(f==="zip"){const zip=await JSZip.loadAsync(bytes);assert(Object.keys(zip.files).some(k=>k.includes(evidence.id)));const man=JSON.parse(await zip.file("manifest.json").async("string"));assert.equal(man.mode,"practice");}console.log("PASS HTTP "+f);}
+  assert((await req("/api/preparation?mode=practice&history=1").then(x=>x.json())).some(h=>h.revision===saved.revision));
+  const cr=await req("/api/preparation/cases?mode=application",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({title:"Logistics assessment"})});assert.equal(cr.status,201,await cr.clone().text());const named=await cr.json();
+  const caseQuery="mode=application&case="+named.id;assert((await req("/api/preparation/cases?mode=application").then(x=>x.json())).some(c=>c.id===named.id));
+  const cw=await req("/api/preparation?"+caseQuery).then(x=>x.json());assert.equal(cw.revision,0);cw.scheme="logistics";cw.applicant="CASE TEST";cw.journey.picName="Case PIC";cw.journey.picEmail="pic@example.test";cw.journey.industrySize="Small";cw.journey.milestones.assessment={status:"completed",date:"2026-12-05",reference:"Test ref",notes:""};
+  r=await req("/api/preparation?"+caseQuery,{method:"PUT",headers:{"content-type":"application/json"},body:JSON.stringify(cw)});assert.equal(r.status,200,await r.clone().text());
+  assert.equal((await req("/api/preparation?"+caseQuery).then(x=>x.json())).applicant,"CASE TEST");
+  assert.notEqual((await req("/api/preparation?mode=application").then(x=>x.json())).applicant,"CASE TEST");
+  assert.equal((await req("/api/preparation?mode=practice&case="+named.id)).status,404);
+  const caseForm=new FormData();caseForm.append("requirementId","AZ-logistics-1");caseForm.append("file",new Blob(["%PDF-1.4\nFixture only\n%%EOF"],{type:"application/pdf"}),"case.pdf");
+  r=await req("/api/preparation/evidence?"+caseQuery,{method:"POST",body:caseForm});assert.equal(r.status,201,await r.clone().text());const caseFile=await r.json();
+  assert.equal((await req("/api/preparation/evidence?mode=application").then(x=>x.json())).some(x=>x.id===caseFile.id),false);
+  const cz=await req("/api/preparation/export?"+caseQuery+"&format=zip");assert.equal(cz.status,200,await cz.clone().text());const czip=await JSZip.loadAsync(await cz.arrayBuffer());assert(Object.keys(czip.files).some(k=>k.includes(caseFile.id)));assert(!Object.keys(czip.files).some(k=>k.includes(evidence.id)));
+  assert((cz.headers.get("content-disposition")||"").includes("AZKAR"));
+  await login("demo-auditor@demo.taqyid.local");
+  assert.equal((await req("/api/preparation?"+caseQuery)).status,404);
+  assert.equal((await req("/api/preparation/evidence?"+caseQuery)).status,404);
+  console.log("PASS case creation, history, milestone persistence, case/mode/user isolation and branded export");
+  assert.notEqual((await req("/api/preparation?mode=practice").then(x=>x.json())).applicant,w.applicant);
+  assert.equal((await req("/api/preparation/evidence?mode=practice").then(x=>x.json())).some(x=>x.id===evidence.id),false);
+  assert.equal((await req("/api/preparation/export?mode=practice&format=zip")).status,403);
+  console.log("PASS authentication, page render, revision conflict, mode isolation, user isolation, evidence upload, export permissions and ZIP attachment");
+}catch(e){console.error(e,log);process.exitCode=1;}
+finally{child.kill();await pause(1000);try{rmSync(temp,{recursive:true,force:true});}catch(e){console.warn("Temporary test database cleanup failed",e.message);}}

@@ -1,0 +1,1254 @@
+[
+  {
+    "key": "HAS_MANUAL",
+    "document": "MHMS2020",
+    "clause": "§5(1)",
+    "titre": "Manual HAS",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_POLICY",
+    "document": "MHMS2020",
+    "clause": "§5(2)",
+    "titre": "Polisi Halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_EXECUTIVE",
+    "document": "MHMS2020",
+    "clause": "§5(3)",
+    "titre": "Eksekutif Halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_EXECUTIVE_QUALIFICATIONS",
+    "document": "MHMS2020",
+    "clause": "§5(3)(a)",
+    "titre": "Kelayakan Eksekutif Halal (Muslim, warganegara, jawatan tetap, diploma halal, sijil HPB)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD",
+    "document": "MHMS2020",
+    "clause": "§5(4)",
+    "titre": "Jawatankuasa Halal Dalaman (JKHD)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD_PERMANENT_STAFF",
+    "document": "MHMS2020",
+    "clause": "§5(4)(c)",
+    "titre": "Pengerusi dan ahli JKHD daripada kalangan kakitangan yang berjawatan tetap dan bertugas dalam syarikat",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD_CHAIRPERSON_MUSLIM_PREFERENCE",
+    "document": "MHMS2020",
+    "clause": "§5(4)(e)",
+    "titre": "Pengerusi JKHD hendaklah diberi keutamaan kepada Muslim",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD_MIN_MEMBERS",
+    "document": "MHMS2020",
+    "clause": "§5(4)(f)",
+    "titre": "JKHD — sekurang-kurangnya 4 ahli: Pengerusi, Eksekutif Halal, Wakil Perolehan, Wakil Pemprosesan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD_MEMBER_PROCUREMENT",
+    "document": "MHMS2020",
+    "clause": "§5(4)(f)(iii)",
+    "titre": "Ahli JKHD — wakil bahagian/ unit pembelian dan/ atau perolehan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD_MEMBER_PROCESSING",
+    "document": "MHMS2020",
+    "clause": "§5(4)(f)(iv)",
+    "titre": "Ahli JKHD — wakil bahagian pemprosesan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD_MEETINGS",
+    "document": "MHMS2020",
+    "clause": "§5(4)(l)",
+    "titre": "Mesyuarat JKHD — sekurang-kurangnya 2 kali setahun",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD_RECORDS",
+    "document": "MHMS2020",
+    "clause": "§5(4)(n)",
+    "titre": "Rekod berkaitan JKHD disimpan dan mudah dirujuk",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "INTERNAL_AUDIT",
+    "document": "MHMS2020",
+    "clause": "§5(5)",
+    "titre": "Audit Halal Dalaman",
+    "lampiran": "Lampiran D",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "INTERNAL_AUDIT_FREQUENCY",
+    "document": "MHMS2020",
+    "clause": "§5(5)(b)",
+    "titre": "Audit halal dalaman — sekurang-kurangnya 1 kali setahun pada setiap cawangan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "INTERNAL_AUDIT_CERTIFICATION",
+    "document": "MHMS2020",
+    "clause": "§5(5)(c)",
+    "titre": "Juruaudit halal dalaman — mesti ada Sijil Internal Halal Auditing daripada PLH berdaftar di bawah HPB",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "INTERNAL_AUDIT_APPOINTMENT",
+    "document": "MHMS2020",
+    "clause": "§5(5)(d)",
+    "titre": "Juruaudit halal dalaman dilantik secara rasmi oleh JKHD",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "INTERNAL_AUDIT_REPORT_TO_JKHD",
+    "document": "MHMS2020",
+    "clause": "§5(5)(g)",
+    "titre": "Laporan penemuan audit beserta senarai semak dibentangkan kepada JKHD",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "INTERNAL_AUDIT_INDEPENDENCE",
+    "document": "MHMS2020",
+    "clause": "Lampiran D",
+    "titre": "Juruaudit bebas daripada proses yang diaudit (Lampiran D SOP Audit Halal Dalaman)",
+    "lampiran": "Lampiran D",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "INTERNAL_AUDIT_BEST_PRACTICE_2PER_YEAR",
+    "document": "MHMS2020",
+    "clause": "Lampiran D",
+    "titre": "Bonne pratique : 2 audits/an (S1+S2) — Lampiran D SOP ; minimum légal = §5(5)(b) = 1/an",
+    "lampiran": "Lampiran D",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_RISK_CONTROL",
+    "document": "MHMS2020",
+    "clause": "§5(6)",
+    "titre": "Kawalan Risiko Halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_RISK_CONTROL_PACKAGING",
+    "document": "MHMS2020",
+    "clause": "§5(6)(a)(vi)",
+    "titre": "Prosedur kawalan risiko halal merangkumi pembungkusan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_RISK_CONTROL_TRANSPORT",
+    "document": "MHMS2020",
+    "clause": "§5(6)(a)(viii)",
+    "titre": "Prosedur kawalan risiko halal merangkumi pengangkutan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HCP_DETERMINATION",
+    "document": "MHMS2020",
+    "clause": "§5(6), Penentuan HCP",
+    "titre": "Penentuan Halal Control Point (HCP)",
+    "lampiran": "Lampiran G",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_RISK_PLAN",
+    "document": "MHMS2020",
+    "clause": "§5(6), Pelan Pengurusan Risiko Halal",
+    "titre": "Pelan Pengurusan Risiko Halal",
+    "lampiran": "Lampiran H",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RAW_MATERIAL_CONTROL",
+    "document": "MHMS2020",
+    "clause": "§5(7)",
+    "titre": "Kawalan Bahan Mentah",
+    "lampiran": "Lampiran I + Lampiran J",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RAW_MATERIAL_PROCEDURE",
+    "document": "MHMS2020",
+    "clause": "§5(7)(a)",
+    "titre": "Prosedur bertulis kawalan bahan mentah — pembelian, penerimaan dan penyimpanan, dengan rekod yang dapat disemak",
+    "titreEn": "Written raw material control procedure — purchasing, receipt and storage, with records that can be checked",
+    "lampiran": "Lampiran I",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_TRAINING",
+    "document": "MHMS2020",
+    "clause": "§5(8)",
+    "titre": "Latihan Halal",
+    "lampiran": "Lampiran K",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_TRAINING_NEW_EMPLOYEE",
+    "document": "MHMS2020",
+    "clause": "§5(8)(c)",
+    "titre": "Latihan kesedaran halal — pekerja baharu dalam tempoh 3 bulan dari tarikh lantikan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_TRAINING_FREQUENCY",
+    "document": "MHMS2020",
+    "clause": "§5(8)(d)",
+    "titre": "Latihan kesedaran halal — sekurang-kurangnya setiap 3 tahun kepada semua pekerja",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_TRAINING_POL",
+    "document": "MHMS2020",
+    "clause": "§5(8)(i)",
+    "titre": "Pelan Operasi Latihan (POL) — jenis, peserta, kekerapan, tarikh, tenaga pengajar, rekod",
+    "lampiran": "Lampiran K",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_TRAINING_RECORDS",
+    "document": "MHMS2020",
+    "clause": "§5(8)(k)",
+    "titre": "Rekod latihan halal disimpan dan mudah untuk dirujuk sewaktu pemeriksaan",
+    "titreEn": "Halal training records kept and easy to refer to during the inspection",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "TRACEABILITY",
+    "document": "MHMS2020",
+    "clause": "§5(9)",
+    "titre": "Kebolehkesanan (Traceability)",
+    "lampiran": "Lampiran L1/L2/L3",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "MOCK_RECALL_FREQUENCY",
+    "document": "MHMS2020",
+    "clause": "§5(9)(c)",
+    "titre": "Mock recall — sekurang-kurangnya 1 kali setahun (syarikat HAS)",
+    "lampiran": "Lampiran L3",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "TRACEABILITY_RECORDS",
+    "document": "MHMS2020",
+    "clause": "§5(9)(d)",
+    "titre": "Rekod kebolehkesanan (traceability) dan penarikan balik dan/ atau panggilan balik produk disimpan dan mudah untuk dirujuk sewaktu pemeriksaan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HAS_REVIEW",
+    "document": "MHMS2020",
+    "clause": "§5(10)(c)",
+    "titre": "Semakan HAS (HAS Review) — sekurang-kurangnya 1 kali setahun oleh JKHD",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HAS_REVIEW_SCOPE",
+    "document": "MHMS2020",
+    "clause": "§5(10)(b)",
+    "titre": "Semakan HAS (HAS Review) merangkumi keberkesanan HAS yang dibangunkan serta keupayaan dan keberkesanan Ahli JKHD yang dilantik",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LAB_ANALYSIS",
+    "document": "MHMS2020",
+    "clause": "§5(11)",
+    "titre": "Analisis Makmal Halal (MyHAC / Jabatan Kimia Malaysia)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SERTU",
+    "document": "MHMS2020",
+    "clause": "§5(12)",
+    "titre": "Sertu — prosedur penyucian najis mughallazah",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SERTU_COMPLIANCE",
+    "document": "MHMS2020",
+    "clause": "§5(12)(b)",
+    "titre": "Prosedur sertu selari dengan Garis Panduan Sertu Menurut Perspektif Islam (JAKIM)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SERTU_RECORDS",
+    "document": "MHMS2020",
+    "clause": "§5(12)(c)",
+    "titre": "Rekod berkaitan sertu disimpan dan mudah dirujuk",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SERTU_DEFINITION",
+    "document": "MHMS2020",
+    "clause": "§4(19)",
+    "titre": "Tafsiran — Sertu : tujuh (7) kali basuhan, salah satunya dengan air yang bercampur tanah",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "DOCUMENTATION_RECORDS",
+    "document": "MHMS2020",
+    "clause": "§5(13)",
+    "titre": "Dokumentasi dan Rekod",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "DOCUMENTATION_CURRENT",
+    "document": "MHMS2020",
+    "clause": "§5(13)(a)",
+    "titre": "Dokumentasi dikemaskini dan mudah dirujuk sewaktu pemeriksaan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "DOCUMENTATION_RETENTION",
+    "document": "MHMS2020",
+    "clause": "§5(13)(b)",
+    "titre": "Rekod disimpan sekurang-kurangnya 3 tahun",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "IHCS_MANUAL",
+    "document": "MHMS2020",
+    "clause": "§6",
+    "titre": "IHCS — Manual IHCS (polisi halal, prosedur kawalan bahan mentah dan/atau kawalan risiko halal, prosedur kebolehkesanan)",
+    "titreEn": "IHCS — IHCS manual (halal policy, raw material and/or halal risk control procedure, traceability procedure)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "IHCS_POLICY",
+    "document": "MHMS2020",
+    "clause": "§6(1)",
+    "titre": "IHCS — Polisi Halal (rujuk §5(2))",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "IHCS_RAW_MATERIAL",
+    "document": "MHMS2020",
+    "clause": "§6(2)",
+    "titre": "IHCS — Kawalan Bahan Mentah / Kawalan Risiko Halal (rujuk §5(7) dan/atau §5(6))",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "IHCS_TRACEABILITY",
+    "document": "MHMS2020",
+    "clause": "§6(3)",
+    "titre": "IHCS — Kebolehkesanan (rujuk §5(9))",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_FOOD_COSMETIC_PHARMA",
+    "document": "MHMS2020",
+    "clause": "§7(1)",
+    "titre": "Skim Produk Makanan & Minuman, Kosmetik, Farmaseutikal, Barang Gunaan, Peranti Perubatan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_FOOD_PREMISES",
+    "document": "MHMS2020",
+    "clause": "§7(2)",
+    "titre": "Skim Premis Makanan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_SLAUGHTERHOUSE",
+    "document": "MHMS2020",
+    "clause": "§7(3)",
+    "titre": "Skim Rumah Sembelihan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_LOGISTICS",
+    "document": "MHMS2020",
+    "clause": "§7(4)",
+    "titre": "Skim Logistik",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_CONTRACT_MANUFACTURING",
+    "document": "MHMS2020",
+    "clause": "§7(5)",
+    "titre": "Skim Pengilangan Kontrak / OEM",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "GRADING",
+    "document": "MHMS2020",
+    "clause": "§8",
+    "titre": "Penilaian dan Penarafan HAS (Gred A ≥86%, B 66–85%, C 41–65%, D ≤40%)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LAMPIRAN_L1_TRACEABILITY_SOP",
+    "document": "MHMS2020",
+    "clause": "Lampiran L1",
+    "titre": "SOP Kebolehkesanan",
+    "lampiran": "Lampiran L1",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LAMPIRAN_L2_TRACEABILITY_DIAGRAM",
+    "document": "MHMS2020",
+    "clause": "Lampiran L2",
+    "titre": "Rajah Kebolehkesanan (Traceability)",
+    "lampiran": "Lampiran L2",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LAMPIRAN_L3_RECALL_DIAGRAM",
+    "document": "MHMS2020",
+    "clause": "Lampiran L3",
+    "titre": "Rajah Kebolehkesanan (Recall)",
+    "lampiran": "Lampiran L3",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RENEWAL",
+    "document": "MPPHM2020_P2026",
+    "clause": "Prosedur 22",
+    "titre": "Pembaharuan SPHM",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RENEWAL_WINDOW",
+    "document": "MPPHM2020_P2026",
+    "clause": "Prosedur 22(2)",
+    "titre": "Permohonan pembaharuan — seawal 6 bulan dan selewat-lewatnya 3 bulan sebelum tamat tempoh SPHM",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RENEWAL_EXPIRED",
+    "document": "MPPHM2020_P2026",
+    "clause": "Prosedur 22(3)",
+    "titre": "SPHM tamat tempoh — dikategorikan sebagai permohonan baharu",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "AUDIT_SCOPE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Prosedur 26",
+    "titre": "Skop Pengauditan (15 skop: profil, dokumentasi, bahan mentah, produk, pemprosesan, penyimpanan…)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "NCR_RESPONSE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian VI / Ketidakakuran (Prosedur 30 reconstruit, p.69)",
+    "titre": "Ketidakakuran — maklum balas NCR (documentée, preuves photographiques), sans délai ni escalade chiffrés",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "NCR_CATEGORIES",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian VII / Kategori Ketidakakuran",
+    "titre": "Kategori Ketidakakuran : KECIL / BESAR / SERIUS",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "MONITORING",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian VII (Pemantauan)",
+    "titre": "Pemantauan pemegang SPHM (berkala dan susulan)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "CERT_ISSUANCE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian VIII (Sijil Pengesahan Halal Malaysia)",
+    "titre": "Sijil Pengesahan Halal Malaysia (SPHM) — pengeluaran, tempoh sah, syarat penggunaan, pembatalan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "CERT_CANCELLATION",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian VIII / Pembatalan",
+    "titre": "Pembatalan SPHM",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SERTU_PROCEDURE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian XIV / Sertu",
+    "titre": "Sertu — Garis Panduan Sertu Menurut Perspektif Islam (7 basuhan, termasuk 1 dengan tanah)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "CERTIFICATION_PROCEDURE_APPLICATION",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian V (Prosedur Permohonan)",
+    "titre": "Prosedur permohonan pensijilan: baharu, pembaharuan, penambahan, penggabungan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "APPLICABILITY_SCOPE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian I / Tajuk ringkas dan pemakaian",
+    "titre": "Pemakaian — syarikat berdaftar di dalam atau di luar negara yang menjalankan pengeluaran di dalam negara",
+    "titreEn": "Scope — companies registered in Malaysia or abroad that produce in Malaysia",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "CERTIFICATION_SCHEMES",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian II / Skim pensijilan",
+    "titre": "Skim Pensijilan Halal Malaysia (Domestik) — 9 skim",
+    "titreEn": "Malaysia Halal Certification (Domestic) schemes — 9 schemes",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "APPLICATION_CRITERIA",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian II / Syarat dan kriteria permohonan",
+    "titre": "Syarat permohonan — beroperasi sepenuhnya sekurang-kurangnya 3 bulan (permohonan baharu), produk halal sahaja",
+    "titreEn": "Application criteria — fully operating for at least 3 months (new application), halal products only",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "APPLICATION_INELIGIBLE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian II / Tidak layak memohon",
+    "titre": "Tidak layak memohon — antaranya syarikat yang mengeluar/mengedar produk halal dan tidak halal, produk siap yang dilabel semula tanpa proses di Malaysia",
+    "titreEn": "Not eligible — including companies producing or distributing both halal and non-halal products, and finished products only relabelled in Malaysia",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RAW_MATERIAL_HALAL_STATUS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Bahan Mentah)",
+    "titre": "Bahan mentah — sijil halal yang diiktiraf atau dokumen sokongan lengkap; pengeluar asal dapat dikenal pasti",
+    "titreEn": "Raw materials — recognised halal certificate or complete supporting documents; original manufacturer identified",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "PRODUCT_LABEL_INFORMATION",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Pembungkusan, Pelabelan dan Pengiklanan)",
+    "titre": "Label produk — nama produk, nama dan alamat pemegang SPHM, logo Halal Malaysia berserta nombor MS dan nombor rujukan fail (10 angka terakhir)",
+    "titreEn": "Product label — product name, name and address of the SPHM holder, Halal Malaysia logo with the MS number and the file reference number (last 10 digits)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_AWARENESS_TRAINING_MPPHM",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Latihan)",
+    "titre": "Latihan kesedaran halal — pekerja baharu dalam 3 bulan; semua pekerja pemprosesan sekurang-kurangnya 3 tahun sekali",
+    "titreEn": "Halal awareness training — new staff within 3 months; all processing staff at least every 3 years",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_COMPETENCY_TRAINING_MPPHM",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Latihan)",
+    "titre": "Latihan kompetensi halal — semua ahli Jawatankuasa Halal Dalaman, sekurang-kurangnya 3 tahun sekali, oleh penyedia berdaftar HPB",
+    "titreEn": "Halal competency training — all Internal Halal Committee members, at least every 3 years, by an HPB-registered provider",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "DOCUMENTS_RECORDS_MPPHM",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Dokumentasi dan Rekod)",
+    "titre": "Dokumen dan rekod disimpan, dikemas kini dan mudah dirujuk; disimpan sekurang-kurangnya 3 tahun",
+    "titreEn": "Documents and records kept, up to date and easy to refer to; retained for at least 3 years",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "NEW_APPLICATION_RECORDS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Dokumentasi dan Rekod)",
+    "titre": "Permohonan baharu — sekurang-kurangnya 3 bulan dokumen dan rekod",
+    "titreEn": "New application — at least 3 months of documents and records",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "MUSLIM_WORKER_DEFINITION",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian I / Tafsiran (Pekerja Muslim)",
+    "titre": "Tafsiran — Pekerja Muslim: individu Muslim warganegara Malaysia atau bukan warganegara selain daripada Eksekutif Halal dan Penyelia Halal",
+    "titreEn": "Definition — Muslim worker: a Muslim individual, Malaysian citizen or not, other than the Halal Executive and the Halal Supervisor",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus",
+    "titre": "Pekerja Muslim warganegara Malaysia berjawatan tetap di kawasan pemprosesan sepanjang operasi atau syif — minimum 2 (besar/sederhana), 1 (kecil/mikro)",
+    "titreEn": "Permanent Malaysian Muslim employees in the processing area for every operation or shift — at least 2 (large/medium), 1 (small/micro)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_PREMISES_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Premis Makanan)",
+    "titre": "Pekerja Muslim berjawatan tetap — minimum bagi setiap premis makanan atau dapur, mengikut kategori premis, sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent Muslim employees — minimum for each food premises or kitchen, by premises category, for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_PREMISES_HOTEL_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Premis Makanan, Hotel)",
+    "titre": "Pekerja Muslim berjawatan tetap — minimum 2 bagi setiap dapur, sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent Muslim employees — at least 2 for each kitchen, for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_PREMISES_RESTAURANT_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Premis Makanan, Restoran atau Kafe, Kantin dan Kedai Bakeri)",
+    "titre": "Pekerja Muslim warganegara Malaysia berjawatan tetap — minimum 1 bagi setiap premis makanan, sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent Malaysian Muslim employees — at least 1 for each food premises, for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_PREMISES_CHAIN_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Premis Makanan, Premis Makanan Berangkai)",
+    "titre": "Pekerja Muslim warganegara Malaysia berjawatan tetap — minimum 1 bagi setiap premis makanan dalam rangkaian, sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent Malaysian Muslim employees — at least 1 for each food premises of the chain, for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "BRAND_CHAIN_REQUALIFICATION",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus, Premis Makanan Berangkai",
+    "titre": "Minimum tiga (3) premis jenama sama — keperluan premis makanan berangkai",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_PREMISES_CATERING_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Premis Makanan, Katering dan/ atau Khidmat Penyajian Makanan dan Dapur Pusat Konvensyen)",
+    "titre": "Pekerja Muslim warganegara berjawatan tetap — minimum 2 bagi setiap dapur atau penyediaan makanan dan minuman (besar/sederhana), 1 bagi setiap premis makanan (kecil), sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent Malaysian Muslim employees — at least 2 for each kitchen or food and beverage preparation (large/medium), 1 for each food premises (small), for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_PREMISES_MOBILE_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Premis Makanan, Premis Bergerak)",
+    "titre": "Pekerja Muslim warganegara Malaysia berjawatan tetap — minimum 1 di kawasan pemprosesan, sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent Malaysian Muslim employees — at least 1 in the processing area, for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_PREMISES_FOOD_COURT_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Premis Makanan, Kafeteria di Medan Selera (Pengurusan Secara Berpusat))",
+    "titre": "Pekerja Muslim warganegara Malaysia berjawatan tetap — minimum 1 di kawasan pemprosesan, sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent Malaysian Muslim employees — at least 1 in the processing area, for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_PREMISES_KIOSK_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Premis Makanan, Kiosk)",
+    "titre": "Pekerja Muslim warganegara Malaysia berjawatan tetap — minimum 1 bagi setiap premis makanan, sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent Malaysian Muslim employees — at least 1 for each food premises, for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SLAUGHTERHOUSE_STAFF_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Rumah Sembelihan)",
+    "titre": "Penyembelih dan pemeriksa halal berjawatan tetap — minimum 2 penyembelih dan 1 pemeriksa halal (besar/sederhana), 1 penyembelih dan 1 pemeriksa halal (kecil), sepanjang tempoh operasi atau syif",
+    "titreEn": "Permanent slaughterers and halal inspectors — at least 2 slaughterers and 1 halal inspector (large/medium), 1 slaughterer and 1 halal inspector (small), for every operation or shift",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_SUPERVISOR",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus",
+    "titre": "Penyelia Halal hendaklah dilantik di premis — industri kecil",
+    "titreEn": "A Halal Supervisor must be appointed at the premises — small industry",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SLAUGHTERHOUSE_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Rumah Sembelihan)",
+    "titre": "Skim Rumah Sembelihan — kelayakan rumah sembelihan, Skim Pensijilan Veterinar atau surat JPV, pengendali makanan, penyembelih dan pemeriksa halal, premis, haiwan, alat sembelihan, pengendalian (haiwan masih bernyawa, tasmiyah dilafazkan, halkum, merih dan wadajain putus, pendarahan spontan dan sempurna), pelalian",
+    "titreEn": "Slaughterhouse scheme — slaughterhouse eligibility, Veterinary Certification Scheme or JPV letter, food handlers, slaughterers and halal inspectors, premises, animals, slaughter tools, handling (animal still alive, tasmiyah pronounced, trachea, oesophagus and wadajain severed, spontaneous and complete bleeding), stunning",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SLAUGHTERER_TAULIAH",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian XIV / Tauliah Penyembelih",
+    "titre": "Tauliah Penyembelih — sah, diuruskan oleh MAIN/ JAIN, dipamer atau ditunjukkan sekiranya diminta oleh pihak berkuasa berwibawa",
+    "titreEn": "Tauliah Penyembelih — valid, handled by MAIN/JAIN, displayed or shown when requested by the competent authority",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "DIRECT_DEALING_NO_INTERMEDIARY",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian V / Baharu",
+    "titre": "Pihak berkuasa berwibawa berurusan secara terus dengan syarikat, tanpa pihak ketiga atau orang tengah seperti konsultan",
+    "titreEn": "The competent authority deals directly with the company, without third parties or intermediaries such as consultants",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RENEWAL_APPLICATION",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian V / Pembaharuan",
+    "titre": "Pembaharuan SPHM — dikemukakan seawal 6 bulan dan selewat-lewatnya 3 bulan sebelum tamat tempoh; SPHM yang telah tamat tempoh dikategorikan sebagai permohonan baharu",
+    "titreEn": "SPHM renewal — filed at the earliest 6 months and at the latest 3 months before expiry; an expired SPHM is treated as a new application",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "CERT_VALIDITY",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian VIII / Tempoh sah laku",
+    "titre": "Tempoh sah laku SPHM — mengikut skim (1, 2 ou 3 tahun ; 5 tahun pada kelayakan). Table structurée : SPHM_VALIDITY_BY_SKIM.",
+    "titreEn": "SPHM validity — by scheme (1, 2 or 3 years ; 5 years under cumulative conditions)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_LOGO_USE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IX / Syarat penggunaan",
+    "titre": "Logo Halal Malaysia — digunakan oleh pemegang SPHM yang masih sah dengan kebenaran pihak berkuasa berwibawa",
+    "titreEn": "Halal Malaysia logo — used only by holders of a valid SPHM with the competent authority’s permission",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_PANEL_AUTHORITY",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian XI / Bidang kuasa",
+    "titre": "Panel Pengesahan Halal Malaysia — berkuasa memutuskan lulus, tidak berjaya, penggantungan, penarikan balik SPHM",
+    "titreEn": "Malaysia Halal Certification Panel — decides approval, rejection, suspension and withdrawal of the SPHM",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "CONFIDENTIALITY",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian XIV / Kerahsiaan",
+    "titre": "Kerahsiaan — dokumen, rekod dan maklumat Pensijilan Halal Malaysia adalah SULIT",
+    "titreEn": "Confidentiality — Malaysia Halal Certification documents, records and information are confidential",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SLAUGHTER_RECORDS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Rumah Sembelihan, Rekod Sembelihan)",
+    "titre": "Rekod sembelihan harian — disediakan dengan tepat, lengkap, dikemas kini dan mudah untuk dirujuk semasa pemeriksaan Pensijilan Halal Malaysia",
+    "titreEn": "Daily slaughter record — prepared accurately and completely, kept up to date and easy to refer to during the Malaysia Halal Certification inspection",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SPHM_DISPLAY",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian VIII / Syarat penggunaan",
+    "titre": "SPHM asal dan masih sah dipamerkan pada setiap masa di alamat seperti yang dinyatakan pada sijil",
+    "titreEn": "The original, valid SPHM is displayed at all times at the address stated on the certificate",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "INTERNAL_AUDIT_NCR_CORRECTION",
+    "document": "MHMS2020",
+    "clause": "§5(5)(f)",
+    "titre": "Penemuan ketidakakuran audit halal dalaman dan tindakan pembetulan — dilaksanakan dengan kadar segera dan disahkan oleh JKHD",
+    "titreEn": "Internal halal audit non-conformity findings and corrective actions — carried out promptly and confirmed by the JKHD",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RAW_MATERIAL_NO_DOUBTFUL",
+    "document": "MHMS2020",
+    "clause": "§5(7)(b)(i)",
+    "titre": "Prosedur kawalan bahan mentah memastikan tiada penggunaan dan/ atau penyimpanan bahan mentah yang diragui status halal",
+    "titreEn": "The raw material control procedure ensures no raw material of doubtful halal status is used or stored",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "PROCESSING_AREA",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Pemprosesan)",
+    "titre": "Kawasan pemprosesan — bebas daripada bahan mentah atau produk tidak halal atau diragui status halal; bersih dan teratur pada setiap masa",
+    "titreEn": "Processing area — free of non-halal or doubtful raw materials or products; clean and orderly at all times",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "STORAGE_HALAL_ONLY",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Penyimpanan)",
+    "titre": "Penyimpanan dikhususkan untuk bahan mentah dan produk halal sahaja, termasuk produk dagangan",
+    "titreEn": "Storage dedicated to halal raw materials and products only, including trading products",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SANITATION",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Sanitasi)",
+    "titre": "Sanitasi — pembersihan berjadual, kawalan makhluk perosak berkala dan direkodkan, kemudahan mencuci tangan, tandas bersih dan tidak terbuka secara langsung kepada kawasan pemprosesan",
+    "titreEn": "Sanitation — scheduled cleaning, periodic and recorded pest control, handwashing facilities, clean toilets not opening directly onto the processing area",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "WORKER_ATTIRE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Pekerja)",
+    "titre": "Pakaian pekerja bersih, sopan dan bersesuaian",
+    "titreEn": "Staff attire clean, modest and appropriate",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "PREMISES_NO_NON_HALAL",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Premis)",
+    "titre": "Kawasan premis, termasuk pejabat, kantin dan tempat tinggal pekerja, bebas daripada bahan mentah dan produk tidak halal seperti arak dan daging babi",
+    "titreEn": "Premises, including the office, canteen and workers' accommodation, free of non-halal raw materials and products such as arak and pork",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_COMPLAINTS_RECORDS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Dokumentasi dan Rekod)",
+    "titre": "Aduan pensijilan — rekod disimpan dan tersedia apabila diminta; tindakan yang sesuai diambil dan didokumenkan",
+    "titreEn": "Certification complaints — records kept and available on request; appropriate action taken and documented",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "WATER_QUALITY_ANALYSIS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Bahan Mentah)",
+    "titre": "Laporan analisis kualiti air dikemukakan sekiranya sumber air diperolehi selain daripada Jabatan Bekalan Air (jika berkaitan)",
+    "titreEn": "Water quality analysis report submitted where water is sourced other than from the Water Supply Department (if applicable)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "PRODUCT_MENU_NAME_DECLARATION",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Produk, Menu dan Perkhidmatan)",
+    "titre": "Nama produk atau menu yang diisytiharkan dalam borang permohonan MYeHALAL sama sepertimana label produk atau paparan menu",
+    "titreEn": "Product or menu names declared in the MYeHALAL application form are the same as on the product label or menu display",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FHCB_APPOINTMENT",
+    "document": "JAKIM_FHCB",
+    "clause": "JAKIM, Procedures for Appointment of Foreign Halal Certification Bodies (Issue 1, Rev. 6), § 1",
+    "titre": "Pour les produits fabriqués hors de Malaisie, JAKIM désigne des organismes de certification halal étrangers comme ses représentants",
+    "titreEn": "For products manufactured outside Malaysia, JAKIM appoints foreign halal certification bodies as its representatives",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "JKHD_ADDITIONAL_MEMBERS",
+    "document": "MHMS2020",
+    "clause": "§5(4)(g)",
+    "titre": "Keahlian tambahan JKHD dilantik berdasarkan keperluan khusus MHMS 2020 (jika berkaitan)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LOGISTICS_SPHM_PRIORITY",
+    "document": "MHMS2020",
+    "clause": "§5(6)(c)",
+    "titre": "Perkhidmatan logistik yang memiliki SPHM diberi keutamaan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RAW_MATERIAL_DECLARATION",
+    "document": "MHMS2020",
+    "clause": "§5(7)(b)(ii)",
+    "titre": "Penggunaan dan perubahan bahan mentah diisytihar kepada pihak berkuasa berwibawa",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RAW_MATERIAL_MASTERLIST",
+    "document": "MHMS2020",
+    "clause": "§5(7)(c)–(e)",
+    "titre": "Senarai Utama Bahan Mentah — kesemua bahan mentah termasuk bahan bantuan pemprosesan, sumber, pengeluar, maklumat sijil halal, sentiasa dikemaskini",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "HALAL_COMPETENCY_TRAINING_JKHD",
+    "document": "MHMS2020",
+    "clause": "§5(8)(g)",
+    "titre": "Latihan kompetensi halal ahli JKHD — sekurang-kurangnya 3 tahun sekali",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_PRODUCT_RND_JKHD",
+    "document": "MHMS2020",
+    "clause": "§7(1)(a)(i)",
+    "titre": "Skim produk (industri besar dan sederhana) — wakil Bahagian R&D sebagai ahli JKHD",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_PRODUCT_FLOWCHART",
+    "document": "MHMS2020",
+    "clause": "§7(1)(a)(ii)",
+    "titre": "Skim produk (industri besar dan sederhana) — carta alir bagi setiap aliran pemprosesan produk yang berbeza",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_PRODUCT_HE_PER_BRANCH",
+    "document": "MHMS2020",
+    "clause": "§7(1)(a)(iii)",
+    "titre": "Skim produk (industri besar dan sederhana) — Eksekutif Halal bagi setiap cawangan premis",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_PRODUCT_IHCS_POLICY",
+    "document": "MHMS2020",
+    "clause": "§7(1)(b)(i)",
+    "titre": "Skim produk (industri kecil dan mikro) — mewujudkan polisi halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_PRODUCT_IHCS_RAW_MATERIAL",
+    "document": "MHMS2020",
+    "clause": "§7(1)(b)(ii)",
+    "titre": "Skim produk (industri kecil dan mikro) — prosedur kawalan bahan mentah",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_PRODUCT_IHCS_TRACEABILITY",
+    "document": "MHMS2020",
+    "clause": "§7(1)(b)(iii)",
+    "titre": "Skim produk (industri kecil dan mikro) — prosedur kebolehkesanan (traceability)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "FOOD_SCHEME_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Produk Makanan dan Minuman)",
+    "titre": "Skim Produk Makanan dan Minuman — Perakuan Pendaftaran Premis Makanan BKKM, Sijil Latihan Pengendali Makanan, vaksinasi anti tifoid, surat pengkelasan NPRA (food-drug interphase, jika berkaitan), MS 1500:2019 dan perundangan berkaitan dipatuhi, Eksekutif Halal dan JKHD bagi setiap cawangan premis",
+    "titreEn": "Food and Beverage Products scheme — BKKM Food Premises Registration Certificate, Food Handler Training Certificate, anti-typhoid vaccination, NPRA classification letter (food-drug interphase, if applicable), MS 1500:2019 and related legislation complied with, Halal Executive and JKHD for each branch of the premises",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "COSMETIC_SCHEME_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Produk Kosmetik)",
+    "titre": "Skim Produk Kosmetik — produk bernotifikasi NPRA (atau surat kebenaran for export only), GMP kosmetik, MS 2634:2019, Notification Detail(s) NPRA bagi setiap produk",
+    "titreEn": "Cosmetic Products scheme — NPRA-notified products (or for-export-only letter), cosmetic GMP, MS 2634:2019, NPRA Notification Detail(s) for each product",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "PHARMA_SCHEME_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Produk Farmaseutikal)",
+    "titre": "Skim Produk Farmaseutikal — produk berdaftar dengan PBKD, Lesen Pengilang NPRA dan GMP, kategori produk yang layak, MS 2424:2019 dan perundangan berkaitan dipatuhi",
+    "titreEn": "Pharmaceutical Products scheme — products registered with the PBKD, NPRA Manufacturing Licence and GMP, eligible product categories, MS 2424:2019 and related legislation complied with",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "MEDICAL_DEVICE_SCHEME_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Produk Peranti Perubatan)",
+    "titre": "Skim Produk Peranti Perubatan — Sijil Pendaftaran Peranti Perubatan MDA (atau surat pengecualian), Lesen Establismen MDA, kriteria produk tertakluk kepada kelulusan pihak berkuasa berwibawa, MS 2636:2019 dan Akta 737 dipatuhi",
+    "titreEn": "Medical Device Products scheme — MDA Medical Device Registration Certificate (or exemption letter), MDA Establishment Licence, product criteria subject to the competent authority’s approval, MS 2636:2019 and Act 737 complied with",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "CONSUMABLE_GOODS_SCHEME_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Produk Barang Gunaan)",
+    "titre": "Skim Produk Barang Gunaan — produk siap dan/ atau separa siap selain skim produk lain, kriteria (keraguan sumber bahan atau bahan bantuan pemprosesan; tidak menimbulkan kekeliruan) tertakluk kepada kelulusan pihak berkuasa berwibawa, MS 2738:2023 dipatuhi",
+    "titreEn": "Consumable Goods Products scheme — finished and/or semi-finished products outside the other product schemes, criteria (doubtful material source or processing aid; no confusion) subject to the competent authority’s approval, MS 2738:2023 complied with",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "OEM_SCHEME_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Pengilangan Kontrak/ OEM)",
+    "titre": "Skim Pengilangan Kontrak/ OEM — SPHM skim OEM sebelum menawarkan perkhidmatan, produk halal sahaja, lesen berkaitan (jika berkaitan), kontrak atau perjanjian bertulis atau persetujuan bersama antara pengilang dan pelanggan atau pemilik jenama, permohonan berasingan, keperluan MS dipatuhi",
+    "titreEn": "Contract Manufacturing/OEM scheme — OEM-scheme SPHM before offering services, halal products only, relevant licences (if applicable), written contract, agreement or mutual consent between the manufacturer and the customer or brand owner, separate applications, relevant MS requirements complied with",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "OEM_GENERAL",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Pengilangan Kontrak/ OEM)",
+    "titre": "Pihak yang dilantik untuk pengilangan kontrak memiliki SPHM di bawah skim pengilangan kontrak/ OEM terlebih dahulu",
+    "titreEn": "A party appointed for contract manufacturing holds an SPHM under the contract manufacturing/OEM scheme beforehand",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "IHCS_MPPHM",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Sistem Kawalan Halal Dalaman (IHCS)",
+    "titre": "IHCS — prosedur menjelaskan proses kerja sepertimana yang diamalkan di lapangan, direkod, didokumenkan dan boleh disemak",
+    "titreEn": "IHCS — procedures describe the work as actually practised on site, and are recorded, documented and verifiable",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RAW_MATERIAL_ANIMAL_SOURCE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Bahan Mentah)",
+    "titre": "Bahan mentah bersumberkan haiwan — sijil halal yang masih sah; yang diimport daripada rumah sembelihan atau loji pemprosesan yang diluluskan JPV",
+    "titreEn": "Animal-sourced raw materials — valid halal certificate; imported ones from JPV-approved slaughterhouses or processing plants",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "RAW_MATERIAL_FURTHER_PROCESSED",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Bahan Mentah)",
+    "titre": "Bahan mentah yang menjalani proses tambahan oleh pihak ketiga memiliki pensijilan halal yang sah",
+    "titreEn": "Raw materials further processed by a third party hold valid halal certification",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "GENERAL_PROCESSING",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Pemprosesan)",
+    "titre": "Kawasan pemprosesan bebas daripada bahan tidak halal atau diragui, dan tidak digunakan untuk tujuan lain melainkan mekanisme kawalan halal dilaksanakan",
+    "titreEn": "Processing areas free of non-halal or doubtful materials, and not used for other purposes unless a halal control mechanism is in place",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "GENERAL_STORAGE",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Penyimpanan)",
+    "titre": "Penyimpanan — bahan mentah, produk siap, bahan R&D, reject item dan bahan kimia bukan makanan diasing dan dilabelkan; kontrak kawalan halal bagi pihak ketiga",
+    "titreEn": "Storage — raw materials, finished products, R&D materials, rejects and non-food chemicals segregated and labelled; halal control contract for third parties",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "GENERAL_EQUIPMENT",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Peralatan dan Perkakasan)",
+    "titre": "Peralatan dan perkakasan digunakan untuk bahan mentah, produk dan perkhidmatan halal sahaja; yang daripada sumber haiwan tidak digunakan kecuali yang dikenal pasti status halal",
+    "titreEn": "Equipment and utensils used for halal raw materials, products and services only; those of animal origin not used unless their halal status is identified",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "GENERAL_PACKAGING_LABELLING",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Pembungkusan, Pelabelan dan Pengiklanan)",
+    "titre": "Pembungkusan, pelabelan dan pengiklanan — bahan halal, tiada unsur keagamaan dan ketuhanan, tiada ilustrasi najis mughallazah, nama produk sama seperti di MYeHALAL",
+    "titreEn": "Packaging, labelling and advertising — halal materials, no religious or divine elements, no najis mughallazah illustrations, product name as declared in MYeHALAL",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "GENERAL_TRANSPORT",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Pengangkutan dan Pengedaran)",
+    "titre": "Pengangkutan dan pengedaran — kontrak kawalan halal bagi pihak ketiga, keutamaan kepada pemegang SPHM",
+    "titreEn": "Transport and distribution — halal control contract for third parties, priority to SPHM holders",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "WORSHIP_ITEMS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan umum (Alat dan Unsur Penyembahan)",
+    "titre": "Alat dan unsur penyembahan tidak berada di dalam kawasan pemprosesan",
+    "titreEn": "No objects or elements of worship in the processing area",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_SLAUGHTERHOUSE_JKHD",
+    "document": "MHMS2020",
+    "clause": "§7(3)(a)(i)",
+    "titre": "Skim Rumah Sembelihan (industri besar dan sederhana) — sekurang-kurangnya seorang penyelia dan/ atau penyembelih sebagai ahli JKHD",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_SLAUGHTERHOUSE_HE_PER_BRANCH",
+    "document": "MHMS2020",
+    "clause": "§7(3)(a)(ii)",
+    "titre": "Skim Rumah Sembelihan (industri besar dan sederhana) — Eksekutif Halal bagi setiap cawangan premis",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_SLAUGHTERHOUSE_IHCS_POLICY",
+    "document": "MHMS2020",
+    "clause": "§7(3)(b)(i)",
+    "titre": "Skim Rumah Sembelihan (industri kecil) — mewujudkan polisi halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_SLAUGHTERHOUSE_IHCS_RISK_CONTROL",
+    "document": "MHMS2020",
+    "clause": "§7(3)(b)(ii)",
+    "titre": "Skim Rumah Sembelihan (industri kecil) — prosedur kawalan risiko halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_SLAUGHTERHOUSE_IHCS_TRACEABILITY",
+    "document": "MHMS2020",
+    "clause": "§7(3)(b)(iii)",
+    "titre": "Skim Rumah Sembelihan (industri kecil) — prosedur kebolehkesanan (traceability)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_LOGISTICS_ADDITIONAL_ACTIVITIES",
+    "document": "MHMS2020",
+    "clause": "§7(4)(a)(i)",
+    "titre": "Skim Logistik (industri besar dan sederhana) — prosedur kawalan risiko halal bagi aktiviti tambahan di kawasan penggudangan dan/ atau peruncitan (cross docking, pecah pukal, consolidating)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_LOGISTICS_THIRD_PARTY",
+    "document": "MHMS2020",
+    "clause": "§7(4)(a)(ii)",
+    "titre": "Skim Logistik (industri besar dan sederhana) — prosedur kawalan risiko halal bagi kontrak pihak ketiga (jika berkaitan)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_LOGISTICS_TRADING_PRODUCTS",
+    "document": "MHMS2020",
+    "clause": "§7(4)(a)(iii)",
+    "titre": "Skim Logistik (industri besar dan sederhana) — prosedur kawalan halal bagi penerimaan atau pemilihan produk dagangan (peruncitan) beserta senarai produk (jika berkaitan)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_LOGISTICS_HE_PER_BRANCH",
+    "document": "MHMS2020",
+    "clause": "§7(4)(a)(iv)",
+    "titre": "Skim Logistik (industri besar dan sederhana) — Eksekutif Halal bagi setiap cawangan premis",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_LOGISTICS_IHCS_POLICY",
+    "document": "MHMS2020",
+    "clause": "§7(4)(b)(i)",
+    "titre": "Skim Logistik (industri kecil dan mikro) — mewujudkan polisi halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_LOGISTICS_IHCS_RISK_CONTROL",
+    "document": "MHMS2020",
+    "clause": "§7(4)(b)(ii)",
+    "titre": "Skim Logistik (industri kecil dan mikro) — prosedur kawalan risiko halal dan prosedur kawalan halal tambahan bagi keperluan khusus 7(4)(a)(i)–(iii) mana yang berkaitan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_LOGISTICS_IHCS_TRACEABILITY",
+    "document": "MHMS2020",
+    "clause": "§7(4)(b)(iii)",
+    "titre": "Skim Logistik (industri kecil dan mikro) — prosedur kebolehkesanan (traceability)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LOGISTICS_SCHEME_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Perkhidmatan Logistik)",
+    "titre": "Skim Perkhidmatan Logistik — maklumat perkhidmatan diisytiharkan secara terperinci di MYeHALAL; lesen dan permit berkaitan (Kastam, JPJ, JPV, jika berkaitan); MS 2400-1/2/3:2019 dipatuhi",
+    "titreEn": "Logistics Services scheme — services declared in detail in MYeHALAL; relevant licences and permits (Customs, JPJ, JPV, if applicable); MS 2400-1/2/3:2019 complied with",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LOGISTICS_MUSLIM_WORKERS_MIN",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Perkhidmatan Logistik)",
+    "titre": "Pekerja Muslim warganegara Malaysia berjawatan tetap di kawasan perkhidmatan logistik sepanjang operasi atau syif — minimum 2 (besar/sederhana), 1 (kecil/mikro)",
+    "titreEn": "Permanent Malaysian Muslim employees in the logistics service area for every operation or shift — at least 2 (large/medium), 1 (small/micro)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LOGISTICS_TRANSPORT_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Perkhidmatan Logistik, kategori Pengangkutan)",
+    "titre": "Kategori Pengangkutan — tiada najis mughallazah, produk halal sahaja, sistem pengesanan kenderaan, pengangkutan dikenal pasti dan ditandakan, pemandu tidak membawa bahan tidak halal",
+    "titreEn": "Transport category — no najis mughallazah, halal products only, vehicle tracking system, vehicles identified and marked, drivers carry no non-halal items",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LOGISTICS_WAREHOUSING_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Perkhidmatan Logistik, kategori Penggudangan)",
+    "titre": "Kategori Penggudangan — tiada najis mughallazah, lot dipersijilkan menyimpan produk halal sahaja, sistem pengurusan penggudangan, lot dikenal pasti dan diasingkan secara fizikal",
+    "titreEn": "Warehousing category — no najis mughallazah, certified lots hold halal products only, warehouse management system, lots identified and physically segregated",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "LOGISTICS_RETAIL_REQUIREMENTS",
+    "document": "MPPHM2020_P2026",
+    "clause": "Bahagian IV / Keperluan khusus (Skim Perkhidmatan Logistik, kategori Peruncitan)",
+    "titre": "Kategori Peruncitan — tiada najis mughallazah, produk halal sahaja (pengedar, pedagang, seksyen dipersijilkan), mekanisme kawalan seksyen tidak halal, sistem pengurusan peruncitan, susun atur mengikut kategori",
+    "titreEn": "Retail category — no najis mughallazah, halal products only (distributors, traders, certified section), control mechanism for the non-halal section, retail management system, layout by category",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_OEM_JKHD",
+    "document": "MHMS2020",
+    "clause": "§7(5)(a)(i)",
+    "titre": "Skim Pengilangan Kontrak/ OEM (industri besar dan sederhana) — bahagian R&D dan/ atau bahagian penerimaan bahan mentah sebagai ahli JKHD",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_OEM_CUSTOMER_CONTROL",
+    "document": "MHMS2020",
+    "clause": "§7(5)(a)(ii)",
+    "titre": "Skim Pengilangan Kontrak/ OEM (industri besar dan sederhana) — prosedur kawalan halal bagi penerimaan pelanggan serta penerimaan bahan mentah pelanggan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_OEM_LISTS",
+    "document": "MHMS2020",
+    "clause": "§7(5)(a)(iii)",
+    "titre": "Skim Pengilangan Kontrak/ OEM (industri besar dan sederhana) — senarai pelanggan, senarai bahan mentah dan produk yang dikilangkan",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_OEM_HE_PER_BRANCH",
+    "document": "MHMS2020",
+    "clause": "§7(5)(a)(iv)",
+    "titre": "Skim Pengilangan Kontrak/ OEM (industri besar dan sederhana) — Eksekutif Halal bagi setiap cawangan premis",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_OEM_IHCS_POLICY",
+    "document": "MHMS2020",
+    "clause": "§7(5)(b)(i)",
+    "titre": "Skim Pengilangan Kontrak/ OEM (industri kecil dan mikro) — mewujudkan polisi halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_OEM_IHCS_RAW_MATERIAL",
+    "document": "MHMS2020",
+    "clause": "§7(5)(b)(ii)",
+    "titre": "Skim Pengilangan Kontrak/ OEM (industri kecil dan mikro) — prosedur kawalan bahan mentah dan/ atau kawalan risiko halal",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_OEM_IHCS_ADDITIONAL",
+    "document": "MHMS2020",
+    "clause": "§7(5)(b)(iii)",
+    "titre": "Skim Pengilangan Kontrak/ OEM (industri kecil dan mikro) — prosedur kawalan halal tambahan bagi keperluan khusus 7(5)(a)(ii) dan (iii)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "SCHEME_OEM_IHCS_TRACEABILITY",
+    "document": "MHMS2020",
+    "clause": "§7(5)(b)(iv)",
+    "titre": "Skim Pengilangan Kontrak/ OEM (industri kecil dan mikro) — prosedur kebolehkesanan (traceability)",
+    "kind": "REGULATORY"
+  },
+  {
+    "key": "MOCK_RECALL_4H_SLA",
+    "document": "INTERNAL",
+    "clause": "",
+    "titre": "SLA interne Taqyid — objectif de 4 heures pour simulation recall (bonne pratique, non exigé JAKIM)",
+    "titreEn": "Taqyid internal SLA — a 4-hour target for recall simulation (best practice, not a JAKIM requirement)",
+    "titreMs": "SLA dalaman Taqyid — sasaran 4 jam untuk simulasi recall (amalan terbaik, tidak diwajibkan JAKIM)",
+    "kind": "INTERNAL_RULE"
+  },
+  {
+    "key": "HE_ADJUSTMENT_THRESHOLD",
+    "document": "INTERNAL",
+    "clause": "",
+    "titre": "HE obligatoire pour ajustements de stock >2% — règle métier interne Taqyid (thème §5(7))",
+    "kind": "INTERNAL_RULE"
+  },
+  {
+    "key": "EXPIRY_VALIDATION",
+    "document": "INTERNAL",
+    "clause": "",
+    "titre": "Vérification expiration matières premières avant mouvement de stock — règle interne (thème §5(7))",
+    "kind": "INTERNAL_RULE"
+  }
+]

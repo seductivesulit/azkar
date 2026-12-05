@@ -1,0 +1,585 @@
+{
+  "staticRoutes": 82,
+  "dynamicRoutes": 41,
+  "isrRoutes": 0,
+  "static": [
+    {
+      "path": "/",
+      "params": []
+    },
+    {
+      "path": "/admin/feedback",
+      "params": []
+    },
+    {
+      "path": "/super-admin",
+      "params": []
+    },
+    {
+      "path": "/accept-invitation",
+      "params": []
+    },
+    {
+      "path": "/forgot-password",
+      "params": []
+    },
+    {
+      "path": "/login",
+      "params": []
+    },
+    {
+      "path": "/reset-password",
+      "params": []
+    },
+    {
+      "path": "/reset-password/confirm",
+      "params": []
+    },
+    {
+      "path": "/reset-password/update",
+      "params": []
+    },
+    {
+      "path": "/signup",
+      "params": []
+    },
+    {
+      "path": "/signup/complete",
+      "params": []
+    },
+    {
+      "path": "/alerts",
+      "params": []
+    },
+    {
+      "path": "/audits",
+      "params": []
+    },
+    {
+      "path": "/audits/new",
+      "params": []
+    },
+    {
+      "path": "/audits/preparation",
+      "params": []
+    },
+    {
+      "path": "/audits/readiness-reports",
+      "params": []
+    },
+    {
+      "path": "/audits/schedule",
+      "params": []
+    },
+    {
+      "path": "/calendar",
+      "params": []
+    },
+    {
+      "path": "/certificates",
+      "params": []
+    },
+    {
+      "path": "/certificates/drafts",
+      "params": []
+    },
+    {
+      "path": "/certificates/import",
+      "params": []
+    },
+    {
+      "path": "/certificates/new",
+      "params": []
+    },
+    {
+      "path": "/dashboard",
+      "params": []
+    },
+    {
+      "path": "/documents",
+      "params": []
+    },
+    {
+      "path": "/documents/new",
+      "params": []
+    },
+    {
+      "path": "/has",
+      "params": []
+    },
+    {
+      "path": "/has/committee",
+      "params": []
+    },
+    {
+      "path": "/has/committee/meetings",
+      "params": []
+    },
+    {
+      "path": "/has/committee/meetings/new",
+      "params": []
+    },
+    {
+      "path": "/has/committee/members/new",
+      "params": []
+    },
+    {
+      "path": "/has/hcp",
+      "params": []
+    },
+    {
+      "path": "/has/hcp/new",
+      "params": []
+    },
+    {
+      "path": "/has/manual",
+      "params": []
+    },
+    {
+      "path": "/has/manual/new",
+      "params": []
+    },
+    {
+      "path": "/has/policy",
+      "params": []
+    },
+    {
+      "path": "/has/policy/new",
+      "params": []
+    },
+    {
+      "path": "/has/review",
+      "params": []
+    },
+    {
+      "path": "/has/review/new",
+      "params": []
+    },
+    {
+      "path": "/has/sertu",
+      "params": []
+    },
+    {
+      "path": "/has/sertu/new",
+      "params": []
+    },
+    {
+      "path": "/has/training",
+      "params": []
+    },
+    {
+      "path": "/has/training/matrix",
+      "params": []
+    },
+    {
+      "path": "/has/training/new",
+      "params": []
+    },
+    {
+      "path": "/help",
+      "params": []
+    },
+    {
+      "path": "/help/changelog",
+      "params": []
+    },
+    {
+      "path": "/help/contact",
+      "params": []
+    },
+    {
+      "path": "/help/faq",
+      "params": []
+    },
+    {
+      "path": "/help/guides",
+      "params": []
+    },
+    {
+      "path": "/ihcs/manual",
+      "params": []
+    },
+    {
+      "path": "/ihcs/manual/new",
+      "params": []
+    },
+    {
+      "path": "/ihcs/procedures",
+      "params": []
+    },
+    {
+      "path": "/ihcs/procedures/new",
+      "params": []
+    },
+    {
+      "path": "/import",
+      "params": []
+    },
+    {
+      "path": "/mfa",
+      "params": []
+    },
+    {
+      "path": "/ncrs",
+      "params": []
+    },
+    {
+      "path": "/ncrs/new",
+      "params": []
+    },
+    {
+      "path": "/personnel",
+      "params": []
+    },
+    {
+      "path": "/personnel/new",
+      "params": []
+    },
+    {
+      "path": "/products",
+      "params": []
+    },
+    {
+      "path": "/products/new",
+      "params": []
+    },
+    {
+      "path": "/raw-materials",
+      "params": []
+    },
+    {
+      "path": "/raw-materials/import",
+      "params": []
+    },
+    {
+      "path": "/raw-materials/movements",
+      "params": []
+    },
+    {
+      "path": "/raw-materials/movements/new",
+      "params": []
+    },
+    {
+      "path": "/raw-materials/new",
+      "params": []
+    },
+    {
+      "path": "/raw-materials/reception",
+      "params": []
+    },
+    {
+      "path": "/raw-materials/reception/new",
+      "params": []
+    },
+    {
+      "path": "/raw-materials/supplier-links",
+      "params": []
+    },
+    {
+      "path": "/settings",
+      "params": []
+    },
+    {
+      "path": "/suppliers",
+      "params": []
+    },
+    {
+      "path": "/suppliers/drafts",
+      "params": []
+    },
+    {
+      "path": "/suppliers/new",
+      "params": []
+    },
+    {
+      "path": "/suppliers/requests",
+      "params": []
+    },
+    {
+      "path": "/suppliers/requests/review",
+      "params": []
+    },
+    {
+      "path": "/traceability",
+      "params": []
+    },
+    {
+      "path": "/traceability/batches",
+      "params": []
+    },
+    {
+      "path": "/traceability/batches/new",
+      "params": []
+    },
+    {
+      "path": "/traceability/recall",
+      "params": []
+    },
+    {
+      "path": "/traceability/recall/simulate",
+      "params": []
+    },
+    {
+      "path": "/traceability/reports",
+      "params": []
+    },
+    {
+      "path": "/training-plan",
+      "params": []
+    },
+    {
+      "path": "/email/unsubscribe",
+      "params": []
+    }
+  ],
+  "dynamic": [
+    {
+      "path": "/invite/:token",
+      "params": [
+        "token"
+      ]
+    },
+    {
+      "path": "/audits/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/audits/:id/checklists",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/audits/:id/checklists/:checklistId",
+      "params": [
+        "id",
+        "checklistId"
+      ]
+    },
+    {
+      "path": "/audits/:id/checklists/new",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/audits/:id/edit",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/audits/:id/ncrs",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/audits/:id/ncrs/:ncrId",
+      "params": [
+        "id",
+        "ncrId"
+      ]
+    },
+    {
+      "path": "/audits/:id/ncrs/new",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/audits/:id/report",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/audits/readiness-reports/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/certificates/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/certificates/:id/edit",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/certificates/:id/renew",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/certificates/import/:batchId",
+      "params": [
+        "batchId"
+      ]
+    },
+    {
+      "path": "/documents/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/has/committee/meetings/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/has/committee/members/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/has/hcp/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/has/manual/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/has/policy/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/has/review/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/has/sertu/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/has/training/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/help/guides/:slug",
+      "params": [
+        "slug"
+      ]
+    },
+    {
+      "path": "/ihcs/manual/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/ihcs/procedures/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/ncrs/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/personnel/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/personnel/:id/edit",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/products/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/raw-materials/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/raw-materials/:id/edit",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/suppliers/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/suppliers/:id/edit",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/traceability/batches/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/traceability/recall/:id",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "path": "/readiness/r/:token",
+      "params": [
+        "token"
+      ]
+    },
+    {
+      "path": "/register/:token",
+      "params": [
+        "token"
+      ]
+    },
+    {
+      "path": "/s/:token",
+      "params": [
+        "token"
+      ]
+    },
+    {
+      "path": "/verify/:id",
+      "params": [
+        "id"
+      ]
+    }
+  ]
+}

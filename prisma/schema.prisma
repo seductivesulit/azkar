@@ -1,0 +1,2418 @@
+// Taqyid data model — reconstructed from REA evidence.
+//
+// SOURCE OF TRUTH
+//   ../taqyid_re/prisma_extract.txt (78 models, 91 enums, extracted from the
+//   deployed Prisma client bundle on 2026-12-05).
+//
+// RECONSTRUCTION NOTES
+//   * Enum names and values are EXACT — they came from the leaked
+//     OrganizationsScalarFieldEnum-style enum tables.
+//   * Model names and scalar field names are EXACT.
+//   * Scalar TYPES are INFERRED from field names (Prisma type metadata is not
+//     present in the client bundle). Nullable columns keep the reconstruction
+//     tolerant of real-world data.
+//   * Relations are represented as plain scalar foreign keys; the opposite
+//     relation fields were not recoverable from the bundle.
+//   * JSON-shaped columns are stored as TEXT; the original used JSON columns.
+//   * Provider is SQLite for a zero-dependency local run. To target the
+//     production Supabase/Postgres deployment, change the provider to
+//     "postgresql", set DATABASE_URL, and run `npx prisma migrate dev`.
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+
+enum UserRole {
+  ADMIN
+  AUDITOR
+  CERTIFIER
+  COMPANY_USER
+  SUPPLIER
+  SUPER_ADMIN
+}
+
+enum InvitationStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  CANCELLED
+  REVOKED
+}
+
+enum OrgInviteStatus {
+  PENDING
+  ACCEPTED
+  EXPIRED
+  REVOKED
+}
+
+enum ComplianceStatus {
+  COMPLIANT
+  NON_COMPLIANT
+  OBSERVATION
+  NOT_APPLICABLE
+}
+
+enum AuditAction {
+  CREATED
+  UPDATED
+  DELETED
+  STATUS_CHANGED
+  RENEWED
+  ARCHIVED
+  RESTORED
+  LINKED
+  UNLINKED
+  LOGIN
+  LOGOUT
+  ALERT_SENT
+  ALERT_UNDELIVERABLE
+  REVISED
+  INVITATION_ACCEPTED
+  HE_DESIGNATED
+  HE_REMOVED
+  CERTIFICATE_REACTIVATED
+  COMPLIANCE_MODE_CHANGED
+  HAS_TRAINING_EXPIRY_ALERT
+  HAS_IHC_MEETING_ALERT
+  HAS_REVIEW_DUE_ALERT
+  HAS_HCP_OVERDUE_ALERT
+  HAS_NEW_EMPLOYEE_TRAINING_ALERT
+  SUBSIDIARY_CREATED
+  SUBSIDIARY_LINKED
+  SUBSIDIARY_UNLINKED
+  POLICY_PUSHED
+  INHERITANCE_REVOKED
+  IMPERSONATION_STARTED
+  IMPERSONATION_ENDED
+  PERSONNEL_HE_EXPIRY_ALERT
+  PERSONNEL_AWARENESS_MISSING
+  AUTO_NCR_CREATED
+  DOCUMENT_ACCESSED
+  DOCUMENT_DOWNLOADED
+  DATA_EXPORT
+  AUDIT_BIANNUAL_DUE_ALERT
+  SUPPLIER_CERT_EXPIRY_WARNING
+  PURGE_BATCH
+  PASSWORD_RESET_REQUESTED
+  PASSWORD_RESET_COMPLETED
+  RECALL_FREQUENCY_ALERT
+  SIGNATURE_WORKFLOW_CREATED
+  SIGNATURE_SIGNED
+  SIGNATURE_DECLINED
+  SIGNATURE_WORKFLOW_COMPLETED
+  SIGNATURE_WORKFLOW_VOIDED
+  SIGNATURE_IHCS_SELF_VALIDATED
+  ROLE_ASSIGNMENT_CREATED
+  ROLE_ASSIGNMENT_UPDATED
+  INDUSTRY_CATEGORY_CHANGED
+  PRODUCT_BOM_ADDED
+  PRODUCT_BOM_REMOVED
+  PRODUCT_CERT_LINKED
+  PRODUCT_CERT_UNLINKED
+  PERSONAL_DATA_ANONYMIZED
+  ERASURE_REQUESTED
+  SUPPLIER_REQUEST_SENT
+  SUPPLIER_PORTAL_OPENED
+  SUPPLIER_SUBMISSION_RECEIVED
+  SUPPLIER_SUBMISSION_APPROVED
+  SUPPLIER_SUBMISSION_REJECTED
+  SUPPLIER_REQUEST_EXPIRED
+}
+
+enum AuditSeverity {
+  INFO
+  WARNING
+  CRITICAL
+}
+
+enum AuditType {
+  INTERNAL
+  EXTERNAL
+  SUPPLIER
+  JAKIM
+  JAKIM_OFFICIAL
+  SURVEILLANCE
+  RECERTIFICATION
+  FOLLOW_UP
+  UNANNOUNCED
+  PRE_CERTIFICATION
+}
+
+enum AuditStatus {
+  DRAFT
+  PLANNED
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  REPORT_PENDING
+  CLOSED
+  CANCELLED
+  PENDING_REVIEW
+}
+
+enum CertificateType {
+  HALAL_PRODUCTION
+  HALAL_PREMISES
+  HALAL_SUPPLY_CHAIN
+  HALAL_RESTAURANT
+  HALAL_SLAUGHTERHOUSE
+  HALAL_LOGISTICS
+  SUPPLIER_CERTIFICATE
+  HALAL_FOOD_PREMISES
+  HALAL_FOOD_PREPARATION
+  HALAL_CONSUMER_GOODS
+  HALAL_FOOD_INGREDIENT
+  HALAL_COSMETICS
+  HALAL_PHARMACEUTICAL
+}
+
+enum CertificateStatus {
+  DRAFT
+  ACTIVE
+  SUSPENDED
+  REVOKED
+  EXPIRED
+  PENDING_RENEWAL
+  ARCHIVED
+}
+
+enum DocumentStatus {
+  ACTIVE
+  ARCHIVED
+  EXPIRED
+  OUTDATED
+}
+
+enum DocumentType {
+  HALAL_CERTIFICATE
+  HAS_MANUAL
+  AUDIT_REPORT
+  TRAINING_CERTIFICATE
+  SUPPLIER_CERTIFICATE
+  LAB_ANALYSIS
+  INGREDIENT_SPEC
+  PRODUCT_SPEC
+  INVOICE
+  CONTRACT
+  PROCEDURE
+  NCR_REPORT
+  CORRECTIVE_ACTION
+  SERTU_RECORD
+  OTHER
+  LABORATORY_ANALYSIS
+  IHCS_PROCEDURE
+  NCR_EVIDENCE
+  SUPPLIER_DOCUMENT
+  HACCP_PLAN
+  TRAINING_RECORD
+  SERTU_CERTIFICATE
+  PRODUCT_SPECIFICATION
+  MSDS
+  IMPORT_PERMIT
+  HALAL_POLICY
+  INTERNAL_MEMO
+  PEST_CONTROL_RECORD
+}
+
+enum DocumentCategory {
+  CERTIFICATION
+  AUDIT
+  TRAINING
+  SUPPLIER
+  RAW_MATERIAL
+  PRODUCTION
+  TRACEABILITY
+  HYGIENE
+  INFRASTRUCTURE
+  QUALITY_MANAGEMENT
+  AUDIT_COMPLIANCE
+  PERSONNEL_TRAINING
+  LABORATORY
+  REGULATORY
+  INTERNAL_PROCEDURES
+  OTHER
+}
+
+enum DocumentApprovalStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+  DRAFT
+  ARCHIVED
+}
+
+enum JakimDocumentClass {
+  HALAL_CERTIFICATE
+  HALAL_POLICY
+  HAS_MANUAL
+  IHCS_MANUAL
+  AUDIT_REPORT
+  AUDIT_EVIDENCE
+  TRAINING_CERTIFICATE
+  TRAINING_RECORD
+  SUPPLIER_CERTIFICATE
+  SUPPLIER_DOCUMENT
+  PROCEDURE
+  IHCS_PROCEDURE
+  NCR_REPORT
+  NCR_EVIDENCE
+  SERTU_RECORD
+  SERTU_CERTIFICATE
+  LABORATORY_ANALYSIS
+  HACCP_PLAN
+  HACCP_RECORD
+  PRODUCT_SPECIFICATION
+  INTERNAL_PROCEDURES
+}
+
+enum FeedbackType {
+  BUG
+  FEATURE
+  UX
+  OTHER
+}
+
+enum FeedbackModule {
+  DASHBOARD
+  CERTIFICATS
+  AUDITS
+  FOURNISSEURS
+  DOCUMENTS
+  PARAMETRES
+  AUTRE
+}
+
+enum FeedbackStatus {
+  NEW
+  IN_PROGRESS
+  RESOLVED
+  IGNORED
+}
+
+enum NCRSeverity {
+  MINOR
+  MAJOR
+  CRITICAL
+  OBSERVATION
+}
+
+enum NCRStatus {
+  OPEN
+  IN_PROGRESS
+  RESOLVED
+  VERIFIED
+  CLOSED
+  ARCHIVED
+}
+
+enum OrganizationIndustrySize {
+  SMALL_INDUSTRY_IHCS
+  LARGE_INDUSTRY_HAS
+}
+
+enum IndustryCategory {
+  BESAR
+  SEDERHANA
+  KECIL
+  MIKRO
+}
+
+enum ComplianceMode {
+  STANDARD
+  STRICT
+}
+
+enum MhmsMode {
+  HAS
+  IHCS
+  STANDARD
+  STRICT
+}
+
+enum HasRating {
+  A
+  B
+  C
+  D
+}
+
+enum JakimScheme {
+  PM01
+  PM02
+  PM03
+  PM04
+  PM05
+  PM06
+  PM07
+  PM08
+  PM09
+  PM10
+  LOG01
+  LOG02
+  LOG03
+  MM
+  KOS
+  FAR
+  BG
+  RS
+  OEM
+  PP
+}
+
+enum PricingPlan {
+  STARTER
+  PROFESSIONAL
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  TRIALING
+  ACTIVE
+  PAST_DUE
+  INVOICE_PENDING
+  TRIAL_EXPIRED
+  CANCELED
+}
+
+enum BillingMethod {
+  CARD
+  INVOICE
+}
+
+enum BillingInterval {
+  MONTHLY
+  YEARLY
+}
+
+enum AuthEmailRequestKind {
+  SIGNUP
+  PASSWORD_RECOVERY
+}
+
+enum SupplierApprovalStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+  SUSPENDED
+  UNDER_REVIEW
+}
+
+enum SupplierType {
+  RAW_MATERIAL
+  PACKAGING
+  LOGISTICS
+  SLAUGHTERHOUSE
+  INGREDIENT
+  ADDITIVE
+  CLEANING
+  MAINTENANCE
+  LABORATORY
+  OTHER
+  FLAVORING
+  PROCESSING
+  EQUIPMENT
+  CLEANING_AGENT
+  UTILITIES
+}
+
+enum RawMaterialCategory {
+  INGREDIENT
+  ADDITIVE
+  PACKAGING
+  CLEANING_AGENT
+  PROCESSING_AID
+  OTHER
+}
+
+enum MeasurementUnit {
+  KG
+  G
+  L
+  ML
+  UNIT
+  BOX
+  BAG
+  PACK
+  PALLET
+}
+
+enum RawMaterialHalalStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  CONDITIONAL
+  EXPIRED
+  UNDER_REVIEW
+}
+
+enum RawMaterialRiskLevel {
+  VERY_HIGH
+  HIGH
+  MEDIUM
+  LOW
+}
+
+enum RawMaterialSource {
+  ANIMAL
+  ANIMAL_DERIVED
+  PLANT
+  CHEMICAL
+  NATURAL
+  OTHER
+}
+
+enum StockMovementType {
+  IN
+  OUT
+  ADJUST
+  TRANSFER
+  RETURN
+  WASTE
+}
+
+enum ImportStatus {
+  PENDING_REVIEW
+  PROCESSING
+  COMPLETED
+  COMPLETED_WITH_ERRORS
+  FAILED
+}
+
+enum StorageLocationType {
+  HALAL
+  NON_HALAL
+  DOUBTFUL
+}
+
+enum DocumentAcknowledgementStatus {
+  PENDING
+  ACKNOWLEDGED
+  OVERDUE
+}
+
+enum ProductionStatus {
+  IN_PRODUCTION
+  COMPLETED
+  QUARANTINE
+  RELEASED
+  RECALLED
+  DISPOSED
+}
+
+enum SnapshotSource {
+  CAPTURED
+  BACKFILLED_ESTIMATE
+}
+
+enum RecallTriggerType {
+  CONTAMINATED_RAW_MATERIAL
+  CONTAMINATED_PRODUCTION_BATCH
+  SUPPLIER_ISSUE
+  QUALITY_DEFECT
+  REGULATORY_REQUIREMENT
+  CUSTOMER_COMPLAINT
+  OTHER
+}
+
+enum HasManualStatus {
+  DRAFT
+  UNDER_REVIEW
+  APPROVED
+  PUBLISHED
+  OUTDATED
+  ARCHIVED
+}
+
+enum IhcsManualStatus {
+  DRAFT
+  UNDER_REVIEW
+  APPROVED
+  PUBLISHED
+  OUTDATED
+  ARCHIVED
+}
+
+enum IhcsProcedureKind {
+  RAW_MATERIAL_CONTROL
+  HALAL_RISK_CONTROL
+  TRACEABILITY
+}
+
+enum HalalPolicyStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+enum IhcRole {
+  CHAIRPERSON
+  HALAL_EXECUTIVE
+  PROCUREMENT_REP
+  OPERATIONS_REP
+  MEMBER
+}
+
+enum CompetencyLevel {
+  BASIC
+  INTERMEDIATE
+  ADVANCED
+  CERTIFIED_AUDITOR
+}
+
+enum IhcMemberStatus {
+  ACTIVE
+  INACTIVE
+  RESIGNED
+  TERMINATED
+}
+
+enum MeetingStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum TrainingType {
+  AWARENESS
+  COMPETENCY
+  INTERNAL_AUDIT
+  EXECUTIVE
+  SLAUGHTERING
+  OTHER
+}
+
+enum TrainingCategory {
+  HALAL_AWARENESS
+  HALAL_COMPETENCY
+  HALAL_AUDIT
+  SHARIAH_FATWA
+  MALAYSIAN_STANDARDS
+  MPPHM
+  MHMS
+  HALAL_LEGISLATION
+  CRITICAL_INGREDIENTS
+  SERTU
+  OTHER_TRAINING
+}
+
+enum TrainingStatus {
+  PLANNED
+  TRAINING_IN_PROGRESS
+  TRAINING_COMPLETED
+  TRAINING_CANCELLED
+}
+
+enum HcpStatus {
+  HCP_ACTIVE
+  SUSPENDED
+  HCP_UNDER_REVIEW
+  HCP_ARCHIVED
+}
+
+enum HcpCheckResult {
+  CONFORMING
+  NON_CONFORMING
+  OBSERVATION
+}
+
+enum HasReviewStatus {
+  HAS_REVIEW_DRAFT
+  HAS_REVIEW_UNDER_REVIEW
+  HAS_REVIEW_APPROVED
+  HAS_REVIEW_ARCHIVED
+}
+
+enum SertuStatus {
+  SERTU_IN_PROGRESS
+  SERTU_COMPLETED
+  VERIFIED
+  SERTU_REJECTED
+  SERTU_ARCHIVED
+}
+
+enum HelpCategory {
+  GETTING_STARTED
+  CERTIFICATES
+  DOCUMENTS
+  AUDITS_NCR
+  SUPPLIERS
+  TRACEABILITY
+  RAW_MATERIALS
+  PERSONNEL_TRAINING
+  HAS_SYSTEM
+  DASHBOARD
+  SETTINGS
+  ALERTS
+  JAKIM_COMPLIANCE
+  TROUBLESHOOTING
+  FAQ
+  CHANGELOG
+}
+
+enum TicketCategory {
+  BUG_REPORT
+  FEATURE_REQUEST
+  COMPLIANCE_QUESTION
+  ACCOUNT_ISSUE
+  BILLING
+  OTHER
+}
+
+enum TicketPriority {
+  LOW
+  MEDIUM
+  HIGH
+  URGENT
+}
+
+enum TicketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_USER
+  RESOLVED
+  CLOSED
+}
+
+enum Department {
+  PRODUCTION
+  QUALITY_ASSURANCE
+  PURCHASING
+  LOGISTICS
+  WAREHOUSE
+  R_AND_D
+  KITCHEN
+  MANAGEMENT
+  MAINTENANCE
+  HALAL_MANAGEMENT
+  OTHER
+}
+
+enum EmploymentType {
+  PERMANENT
+  CONTRACT
+  TEMPORARY
+  INTERN
+}
+
+enum PersonnelHalalRole {
+  HALAL_EXECUTIVE
+  IHC_CHAIRMAN
+  IHC_MEMBER
+  IHC_SECRETARY
+  HALAL_AUDITOR
+  HALAL_SUPERVISOR
+  NONE
+}
+
+enum HalalQualification {
+  NONE
+  AWARENESS_BASIC
+  AWARENESS_CERTIFIED
+  COMPETENCY_CERTIFIED
+  HE_CERTIFIED
+  AUDITOR_CERTIFIED
+}
+
+enum PersonnelStatus {
+  ACTIVE
+  INACTIVE
+  ON_LEAVE
+  TERMINATED
+}
+
+enum TrainingPlanStatus {
+  DRAFT
+  PUBLISHED
+  UNDER_REVIEW
+  ARCHIVED
+}
+
+enum SignatureOrgRole {
+  HALAL_EXECUTIVE
+  INTERNAL_HALAL_COMMITTEE
+  QA_MANAGER
+  TOP_MANAGEMENT
+  AUDITOR
+  HALAL_SUPERVISOR
+}
+
+enum SignatureDocumentType {
+  PERIOD_SUMMARY
+  NCR_CAPA
+  MOCK_RECALL
+  JAKIM_AUDIT_DOSSIER
+  UPSTREAM_TRACEABILITY
+  DOWNSTREAM_TRACEABILITY
+  TRAINING_PLAN
+}
+
+enum SignerType {
+  INTERNAL_USER
+  EXTERNAL_GUEST
+}
+
+enum SignatureStepMode {
+  SEQUENTIAL_SINGLE
+  PARALLEL_GROUP
+}
+
+enum SignatureWorkflowStatus {
+  DRAFT
+  IN_PROGRESS
+  COMPLETED
+  VOIDED
+}
+
+enum SignatureStepStatus {
+  PENDING
+  ACTIVE
+  SIGNED
+  DECLINED
+  SKIPPED
+}
+
+enum SignatureLOA {
+  AUTHENTICATED_SESSION
+  EMAIL_OTP_VERIFIED
+  DSA_QUALIFIED
+}
+
+enum SignatureMethod {
+  APP_ESIGN
+  GUEST_OTP_LINK
+  DSA_DIGITAL
+}
+
+enum ProductHalalRollup {
+  EMPTY
+  PENDING
+  READY
+  BLOCKED
+}
+
+enum RamuanStatus {
+  RAMUAN_BAHARU
+  SEDIA_ADA
+  TUKAR_PENGELUAR
+  TAMBAH_PENGELUAR
+}
+
+enum SupplierRequestType {
+  NEW_CERTIFICATE
+  RENEWAL
+  SUPPORTING_DOCUMENTS
+  CORRECTION
+}
+
+enum SupplierRequestStatus {
+  SENT
+  OPENED
+  SUBMITTED
+  APPROVED
+  REJECTED
+  EXPIRED
+  CANCELLED
+}
+
+enum SubmissionKind {
+  HALAL_CERTIFICATE
+  SUPPORTING_DOCUMENTS
+}
+
+enum SubmissionStatus {
+  PENDING_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum SubmissionFileType {
+  HALAL_CERTIFICATE
+  PRODUCT_SPEC
+  INGREDIENT_COMPOSITION
+  PROCESS_FLOWCHART
+  MSDS
+  COA
+  COO
+  IMPORT_PERMIT
+  OTHER
+}
+
+enum FileScanStatus {
+  PENDING
+  CLEAN
+  INFECTED
+  FAILED
+}
+
+enum ImportSource {
+  UPLOAD
+  ZIP
+  SPREADSHEET
+  EXISTING_DOCUMENTS
+  EMAIL
+}
+
+enum ImportBatchStatus {
+  OPEN
+  PROCESSING
+  REVIEW
+  COMPLETED
+  CANCELLED
+}
+
+enum ImportItemStatus {
+  QUEUED
+  PROCESSING
+  NEEDS_REVIEW
+  READY
+  CONFIRMED
+  REJECTED
+  DUPLICATE
+  FAILED
+}
+
+enum ImportTarget {
+  ORG_CERTIFICATE
+  SUPPLIER_CERTIFICATE
+  UNKNOWN
+}
+
+enum ExtractionMethod {
+  TEXT_TEMPLATE
+  CLIENT_OCR_TEMPLATE
+  LLM
+  SPREADSHEET
+  MANUAL
+}
+
+model Invitation {
+  id String @id @default(uuid())
+  email String?
+  role UserRole?
+  status InvitationStatus?
+  token String?
+  expiresAt DateTime?
+  invitedById String?
+  organizationId String?
+  acceptedAt DateTime?
+  acceptedById String?
+  personnelId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model OrganizationInvitation {
+  id String @id @default(uuid())
+  email String?
+  organizationName String?
+  plan String?
+  token String?
+  status OrgInviteStatus?
+  expiresAt DateTime?
+  createdAt DateTime? @default(now())
+  usedAt DateTime?
+  createdByEmail String?
+}
+
+model Audit_checklists {
+  id String @id @default(uuid())
+  auditId String?
+  templateId String?
+  categoryName String?
+  completedAt DateTime?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  archivedAt DateTime?
+  mhmsClause String?
+  mhmsRequirement String?
+  checkCategory String?
+  severity AuditSeverity?
+  evidenceRequired String?
+  evidenceDescription String?
+  autoGenerateNcr Boolean?
+  checkOrder Int?
+}
+
+model Checklist_items {
+  id String @id @default(uuid())
+  checklistId String?
+  question String?
+  requirement String?
+  category String?
+  status ComplianceStatus?
+  severity AuditSeverity?
+  isCritical Boolean?
+  isCompliant Boolean?
+  evidence String?
+  comment String?
+  mediaUrls String?
+  createdAt DateTime? @default(now())
+}
+
+model Checklist_stats {
+  id String @id @default(uuid())
+  checklistId String?
+  totalItems Int?
+  compliantItems Int?
+  nonCompliantItems Int?
+  observationItems Int?
+  notApplicableItems Int?
+  criticalNc Int?
+  majorNc Int?
+  minorNc Int?
+  score Float?
+}
+
+model Audit_logs {
+  id String @id @default(uuid())
+  action AuditAction?
+  severity AuditSeverity?
+  entityType String?
+  entityId String?
+  userId String?
+  organizationId String?
+  metadata String?
+  ipAddress String?
+  userAgent String?
+  createdAt DateTime? @default(now())
+}
+
+model Audits {
+  id String @id @default(uuid())
+  auditNumber String?
+  title String?
+  type AuditType?
+  status AuditStatus?
+  scheduledDate DateTime?
+  completedDate DateTime?
+  auditorId String?
+  location String?
+  scope String?
+  findings String?
+  recommendations String?
+  organizationId String?
+  supplierId String?
+  archivedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  completedAt DateTime?
+  documentUrl String?
+  userId String?
+  audited_departments String?
+  auditSubType String?
+  mhmsClausesAudited String?
+  auditorCertNumber String?
+  auditorQualification String?
+  plannedDate DateTime?
+  actualStartDate DateTime?
+  actualEndDate DateTime?
+  departments String?
+  productsCovered String?
+  auditCycleNumber Int?
+  auditYear Int?
+  reportGeneratedAt DateTime?
+  reportUrl String?
+  reportSignedById String?
+  reportSignedAt DateTime?
+  followUpRequired String?
+  followUpDueDate DateTime?
+  followUpAuditId String?
+  parentAuditId String?
+  overallScore Float?
+  conformityRate Float?
+  objectives String?
+  auditResult String?
+}
+
+model AuditReadinessReport {
+  id String @id @default(uuid())
+  organizationId String?
+  auditId String?
+  generatedBy String?
+  auditType AuditType?
+  language String?
+  companyScheme String?
+  companySize String?
+  overallScore Float?
+  scopeScores String?
+  criticalGaps String?
+  openNcrCount String?
+  actionItems String?
+  reportContent String?
+  reportUrl String?
+  validationScore Float?
+  metadata String?
+  createdAt DateTime? @default(now())
+  archivedAt DateTime?
+}
+
+model Certificates {
+  id String @id @default(uuid())
+  number String?
+  issuedAt DateTime?
+  expiresAt DateTime?
+  organizationId String?
+  documentUrl String?
+  notes String?
+  revokedAt DateTime?
+  revokedReason String?
+  revoked_by String?
+  siteAddress String?
+  siteName String?
+  suspendedAt DateTime?
+  suspendedReason String?
+  suspendedUntil String?
+  alertSent30Days String?
+  alertSent7Days String?
+  alertSent90Days String?
+  archivedAt DateTime?
+  createdAt DateTime? @default(now())
+  qrCodeUrl String?
+  renewalOfId String?
+  scope String?
+  updatedAt DateTime? @updatedAt
+  userId String?
+  validityPeriod Int?
+  validityDays Int?
+  type CertificateType?
+  status CertificateStatus?
+  issuingBody String?
+  revisedAt DateTime?
+  revisedBy String?
+  revisionReason String?
+  reactivated_at String?
+  reactivated_by String?
+  suspended_by String?
+  suspension_reason String?
+  activated_at String?
+  activated_by_id String?
+  spmNumber String?
+  issuingBodyName String?
+  issuingBodyRef String?
+  issuingBodyId String?
+  issuingOfficerName String?
+  certifiedProducts String?
+  certifiedSites String?
+  jakimProductCategory String?
+  specialConditions String?
+  restrictions String?
+  jakimPortalVerified Boolean?
+  jakimPortalVerifiedAt DateTime?
+  renewalFiledAt DateTime?
+  renewalFilingReference String?
+  jakimRefNo String?
+  sphmSerialNumbers String?
+  manufacturerName String?
+  lastVerifiedAt DateTime?
+  verificationSource String?
+}
+
+model Certificate_documents {
+  id String @id @default(uuid())
+  certificateId String?
+  documentId String?
+  linkedAt DateTime?
+  note String?
+  linkedBy String?
+}
+
+model CertificateRevision {
+  id String @id @default(uuid())
+  certificateId String?
+  revision_number String?
+  revisionReason String?
+  revisedAt DateTime?
+  revised_by String?
+  previous_data String?
+  changedFields String?
+}
+
+model Documents {
+  id String @id @default(uuid())
+  name String?
+  description String?
+  fileUrl String?
+  fileName String?
+  fileSize Int?
+  mimeType String?
+  uploadedById String?
+  organizationId String?
+  expiresAt DateTime?
+  archivedAt DateTime?
+  tags String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  filePath String?
+  deletedAt DateTime?
+  status String?
+  lifecycleAnchorAt DateTime?
+  type DocumentType?
+  category DocumentCategory?
+  previewUrl String?
+  version String?
+  versionNote String?
+  language String?
+  confidentialityLevel String?
+  retentionUntil String?
+  approvedById String?
+  approvedAt DateTime?
+  approvalStatus DocumentApprovalStatus?
+  linkedNcrId String?
+  linkedAuditId String?
+  jakimDocumentClass JakimDocumentClass?
+  isTemplate Boolean?
+}
+
+model DocumentVersion {
+  id String @id @default(uuid())
+  documentId String?
+  versionNumber String?
+  fileUrl String?
+  filePath String?
+  fileSize Int?
+  mimeType String?
+  uploadedById String?
+  uploadedAt DateTime?
+  versionNote String?
+  previousFileUrl String?
+}
+
+model Feedbacks {
+  id String @id @default(uuid())
+  userId String?
+  type FeedbackType?
+  module FeedbackModule?
+  mood String?
+  message String?
+  rating String?
+  pageUrl String?
+  browserInfo String?
+  screenshotUrl String?
+  status FeedbackStatus?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model Ncrs {
+  id String @id @default(uuid())
+  ncrNumber String?
+  auditId String?
+  title String?
+  description String?
+  severity NCRSeverity?
+  status NCRStatus?
+  identifiedBy String?
+  identifiedAt DateTime?
+  rootCause String?
+  correctiveAction String?
+  preventiveAction String?
+  assignedTo String?
+  assignedAt DateTime?
+  assignedById String?
+  assignmentNote String?
+  dueDate DateTime?
+  resolvedAt DateTime?
+  verifiedBy String?
+  verifiedAt DateTime?
+  closedAt DateTime?
+  evidenceUrl String?
+  organizationId String?
+  archivedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  escalatedAt DateTime?
+  escalatedReason String?
+  supplierId String?
+  verification_photos String?
+  is_recurrence String?
+  recurrence_reason String?
+  jakimReference String?
+  rootCauseCategory String?
+  rootCauseAnalysis String?
+  correctiveActionDetail String?
+  preventiveActionDetail String?
+  verificationMethod String?
+  evidenceUrls String?
+  escalationHistory String?
+  daysOverdue Int?
+  reminderSentAt DateTime?
+  sertuRecordId String?
+  titleKey String?
+  descriptionKey String?
+  i18nParams String?
+}
+
+model Organizations {
+  id String @id @default(uuid())
+  name String?
+  slug String?
+  address String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  email String?
+  phone String?
+  logoUrl String?
+  country String?
+  halalExecutiveId String?
+  industry String?
+  siteCount Int?
+  industry_size OrganizationIndustrySize?
+  industryCategory IndustryCategory?
+  compliance_mode ComplianceMode?
+  custom_permissions String?
+  mhmsMode MhmsMode?
+  hasRating HasRating?
+  lastHasReviewDate DateTime?
+  ihcMeetingFrequency Int?
+  jakimScheme JakimScheme?
+  brandEstablishmentCount Int?
+  kitchenCount Int?
+  annualRevenue Float?
+  slaughterPoultryCount Int?
+  slaughterSmallRuminantCount Int?
+  slaughterLargeRuminantCount Int?
+  parentOrganizationId String?
+  isHeadquarters Boolean?
+  supplierPortalEnabled Boolean?
+  supplierPortalSettings String?
+  active_certificate_count Int?
+  pricingPlan PricingPlan?
+  planStartedAt DateTime?
+  planExpiresAt DateTime?
+  isEarlyAccess Boolean?
+  isDemo Boolean?
+  maxUsers Int?
+  maxSites Int?
+  planConfirmedAt DateTime?
+  billingEmail String?
+  billingCycle String?
+  lockedRate Int?
+  lockedDiscountPct Int?
+  lastComplianceScore Float?
+  registrationNumber String?
+  llmOnboardingUntil DateTime?
+  llmBonusCredit Float?
+}
+
+model Subscription {
+  id String @id @default(uuid())
+  organizationId String?
+  plan PricingPlan?
+  status SubscriptionStatus?
+  billingMethod BillingMethod?
+  billingInterval BillingInterval?
+  trialEndsAt DateTime?
+  trialEndingNotifiedAt DateTime?
+  suspensionNotifiedAt DateTime?
+  closureNotifiedAt DateTime?
+  currentPeriodEnd String?
+  cancelAtPeriodEnd String?
+  stripeCustomerId String?
+  stripeSubscriptionId String?
+  invoiceRef String?
+  invoiceRequestedAt DateTime?
+  requestedPlan PricingPlan?
+  preInvoiceStatus String?
+  preInvoiceBillingMethod BillingMethod?
+  preInvoiceBillingInterval BillingInterval?
+  invoicePendingAlertedAt DateTime?
+  invoiceGraceRemindedAt DateTime?
+  signupPlan PricingPlan?
+  signupInterval String?
+  activatedByUserId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model StripeWebhookEvent {
+  id String @id @default(uuid())
+  type String?
+  processedAt DateTime?
+  payload String?
+}
+
+model AuthEmailRequest {
+  id String @id @default(uuid())
+  kind AuthEmailRequestKind?
+  email String?
+  tokenHash String?
+  userId String?
+  language String?
+  expiresAt DateTime?
+  consumedAt DateTime?
+  createdAt DateTime? @default(now())
+  ipHash String?
+  sourcePath String?
+  sourceCta String?
+  intendedPlan String?
+  intendedInterval String?
+}
+
+model CronRun {
+  id String @id @default(uuid())
+  cronName String?
+  startedAt DateTime?
+  completedAt DateTime?
+  success String?
+  itemsProcessed Int?
+  errorCount Int?
+  errorSample String?
+  createdAt DateTime? @default(now())
+}
+
+model StoragePurgeQueue {
+  id String @id @default(uuid())
+  organizationId String?
+  objectPath String?
+  source String?
+  attempts Int?
+  lastAttemptAt DateTime?
+  createdAt DateTime? @default(now())
+}
+
+model PolicyInheritance {
+  id String @id @default(uuid())
+  sourceOrgId String?
+  targetOrgId String?
+  entityType String?
+  entityId String?
+  inheritedAt DateTime?
+  inheritedById String?
+  revokedAt DateTime?
+  revokedById String?
+}
+
+model Suppliers {
+  id String @id @default(uuid())
+  name String?
+  code String?
+  email String?
+  phone String?
+  address String?
+  city String?
+  country String?
+  rating Float?
+  approvalStatus SupplierApprovalStatus?
+  approvalDate DateTime?
+  approvedBy String?
+  approvalRevokedAt DateTime?
+  approvalRevokedBy String?
+  contactName String?
+  contactEmail String?
+  contactPhone String?
+  preferredLocale String?
+  notes String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  createdBy String?
+  halalCertified Boolean?
+  halalCertificationRequired Boolean?
+  type SupplierType?
+  approved_ingredients String?
+  risk_score Float?
+  risk_score_calculated_at String?
+  archivedAt DateTime?
+  taxId String?
+  registrationNumber String?
+  originCountry String?
+  website String?
+  jakimSupplierCategory String?
+  isCriticalSupplier Boolean?
+  importSupplier String?
+  importCertificateRef String?
+  myeHalalRegistered Boolean?
+  myeHalalCode String?
+  myeHalalVerifiedAt DateTime?
+  productsCovered String?
+  performanceScore Float?
+  performanceData String?
+  evaluationFrequency String?
+  nextEvaluationDate DateTime?
+  lastEvaluationDate DateTime?
+  isInherited Boolean?
+  inheritedFromOrgId String?
+}
+
+model ReceiptInspection {
+  id String @id @default(uuid())
+  supplierId String?
+  organizationId String?
+  inspectionDate DateTime?
+  inspectedById String?
+  batchReference String?
+  deliveryNoteRef String?
+  productName String?
+  quantityReceived Float?
+  unit String?
+  result String?
+  halalCertValid String?
+  documentationOk String?
+  physicalConditionOk String?
+  labelingOk String?
+  sealIntact String?
+  notes String?
+  evidenceUrl String?
+  quarantineRef String?
+  ncrCreated String?
+  linkedNcrId String?
+  rawMaterialId String?
+  stockMovementId String?
+  deletedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model SupplierEvaluation {
+  id String @id @default(uuid())
+  supplierId String?
+  organizationId String?
+  evaluationDate DateTime?
+  evaluatedById String?
+  evaluationPeriod String?
+  halalCertScore Float?
+  ncrScore Float?
+  responseTimeScore Float?
+  documentScore Float?
+  deliveryScore Float?
+  totalScore Float?
+  grade String?
+  evaluationResult String?
+  validUntil String?
+  comments String?
+  actionRequired String?
+  nextEvaluationDate DateTime?
+  deletedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model Users {
+  id String @id @default(uuid())
+  email String? @unique
+  name String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  isActive Boolean?
+  role UserRole?
+  deletedAt DateTime?
+  firstName String?
+  preferences String?
+  halal_executive_designated_at String?
+  halal_executive_designated_by_id String?
+  isHalalExecutive Boolean?
+  department String?
+  anonymizedAt DateTime?
+  erasureRequestedAt DateTime?
+}
+
+model RawMaterial {
+  id String @id @default(uuid())
+  name String?
+  sku String?
+  description String?
+  category RawMaterialCategory?
+  unit MeasurementUnit?
+  currentStock Float?
+  minStockThreshold Float?
+  reorderPoint Float?
+  isHalalCompliant Boolean?
+  halalStatus RawMaterialHalalStatus?
+  isCritical Boolean?
+  riskLevel RawMaterialRiskLevel?
+  halalCertExpiresAt DateTime?
+  supplierId String?
+  organizationId String?
+  createdById String?
+  lastValidatedById String?
+  lastValidatedAt DateTime?
+  archivedAt DateTime?
+  archivedById String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  certificateId String?
+  defaultStorageLocationId String?
+  storageLocation String?
+  claimedSupplierName String?
+  claimedCertNumber String?
+  source RawMaterialSource?
+  processedByThirdParty Boolean?
+  isInherited Boolean?
+  inheritedFromOrgId String?
+}
+
+model StockMovement {
+  id String @id @default(uuid())
+  type StockMovementType?
+  quantity Float?
+  unitPrice Float?
+  totalValue Float?
+  batchNumber String?
+  expiryDate DateTime?
+  reason String?
+  reference String?
+  notes String?
+  rawMaterialId String?
+  supplierId String?
+  organizationId String?
+  performedById String?
+  validatedById String?
+  validatedAt DateTime?
+  createdAt DateTime? @default(now())
+  currency String?
+  destinationLocationId String?
+}
+
+model InventoryLayer {
+  id String @id @default(uuid())
+  rawMaterialId String?
+  organizationId String?
+  quantityInitial Float?
+  quantityRemaining Float?
+  unitPrice Float?
+  currency String?
+  sourceMovementId String?
+  priceMissing Boolean?
+  isReconciliation Boolean?
+  createdAt DateTime? @default(now())
+  exhaustedAt DateTime?
+}
+
+model RawMaterialImport {
+  id String @id @default(uuid())
+  organizationId String?
+  uploadedById String?
+  sourceFilename String?
+  fileUrl String?
+  sourceProofMissing Boolean?
+  status ImportStatus?
+  columnMapping String?
+  totalRows String?
+  importedRows String?
+  skippedRows String?
+  errorReport String?
+  createdAt DateTime? @default(now())
+  completedAt DateTime?
+}
+
+model Storage_locations {
+  id String @id @default(uuid())
+  name String?
+  type StorageLocationType?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+  archivedAt DateTime?
+}
+
+model AuditBiannualTracking {
+  id String @id @default(uuid())
+  organizationId String?
+  year Int?
+  audit1Id String?
+  audit1Date DateTime?
+  audit1Status String?
+  audit2Id String?
+  audit2Date DateTime?
+  audit2Status String?
+  isCompliant Boolean?
+  complianceNote String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model Document_acknowledgements {
+  id String @id @default(uuid())
+  document_id String?
+  user_id String?
+  status DocumentAcknowledgementStatus?
+  due_date String?
+  blocking String?
+  acknowledged_at String?
+  created_at String?
+}
+
+model ProductionBatch {
+  id String @id @default(uuid())
+  batchNumber String?
+  productName String?
+  productSku String?
+  productionDate DateTime?
+  expiryDate DateTime?
+  quantity Float?
+  unit MeasurementUnit?
+  status ProductionStatus?
+  notes String?
+  organizationId String?
+  createdById String?
+  releasedById String?
+  releasedAt DateTime?
+  quarantinedById String?
+  quarantineReason String?
+  archivedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model RawMaterialUsage {
+  id String @id @default(uuid())
+  productionBatchId String?
+  rawMaterialId String?
+  stockMovementId String?
+  quantityUsed Float?
+  unit MeasurementUnit?
+  batchNumber String?
+  usedAt DateTime?
+  notes String?
+  organizationId String?
+  halalStatusAtUsage String?
+  certIdAtUsage String?
+  certStatusAtUsage String?
+  certExpiresAtSnapshot String?
+  supplierStatusAtUsage String?
+  snapshotSource SnapshotSource?
+}
+
+model BatchDistribution {
+  id String @id @default(uuid())
+  productionBatchId String?
+  clientName String?
+  clientCode String?
+  clientEmail String?
+  clientPhone String?
+  clientAddress String?
+  quantityDistributed Float?
+  unit MeasurementUnit?
+  distributionDate DateTime?
+  invoiceNumber String?
+  deliveryNoteNumber String?
+  notes String?
+  organizationId String?
+  createdById String?
+  createdAt DateTime? @default(now())
+}
+
+model RecallSimulation {
+  id String @id @default(uuid())
+  simulationNumber String?
+  triggerType RecallTriggerType?
+  triggerEntityId String?
+  triggerEntityType String?
+  reason String?
+  simulatedAt DateTime?
+  simulatedById String?
+  executionTimeMs Float?
+  affectedBatchesCount String?
+  affectedClientsCount String?
+  totalQuantityAffected String?
+  results String?
+  organizationId String?
+  ncrId String?
+  createdAt DateTime? @default(now())
+}
+
+model HasManual {
+  id String @id @default(uuid())
+  version String?
+  status HasManualStatus?
+  title String?
+  companyProfile String?
+  objectiveAndScope String?
+  effectiveDate DateTime?
+  reviewDate DateTime?
+  preparedById String?
+  verifiedById String?
+  approvedById String?
+  approvedAt DateTime?
+  documentUrl String?
+  notes String?
+  organizationId String?
+  archivedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model IhcsManual {
+  id String @id @default(uuid())
+  version String?
+  status HasManualStatus?
+  title String?
+  companyProfile String?
+  objectiveAndScope String?
+  effectiveDate DateTime?
+  reviewDate DateTime?
+  preparedById String?
+  verifiedById String?
+  approvedById String?
+  approvedAt DateTime?
+  documentUrl String?
+  notes String?
+  organizationId String?
+  archivedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model IhcsProcedure {
+  id String @id @default(uuid())
+  kind String?
+  version String?
+  status HasManualStatus?
+  title String?
+  content String?
+  effectiveDate DateTime?
+  reviewDate DateTime?
+  preparedById String?
+  verifiedById String?
+  approvedById String?
+  approvedAt DateTime?
+  documentUrl String?
+  notes String?
+  organizationId String?
+  archivedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model HalalPolicy {
+  id String @id @default(uuid())
+  version String?
+  status HasManualStatus?
+  content String?
+  signedById String?
+  signedAt DateTime?
+  createdById String?
+  effectiveDate DateTime?
+  title String?
+  displayedAt DateTime?
+  disseminationNote String?
+  documentUrl String?
+  organizationId String?
+  archivedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model HalalCommitteeMember {
+  id String @id @default(uuid())
+  userId String?
+  role String?
+  designation String?
+  department String?
+  appointmentDate DateTime?
+  appointmentLetterUrl String?
+  isMuslim Boolean?
+  isPermanentEmployee Boolean?
+  competencyLevel String?
+  status String?
+  endDate DateTime?
+  endReason String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model CommitteeMeeting {
+  id String @id @default(uuid())
+  meetingNumber String?
+  date String?
+  location String?
+  agenda String?
+  minutes String?
+  decisions String?
+  attendees String?
+  quorumMet Boolean?
+  minutesUrl String?
+  status String?
+  chairmanId String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model HalalTraining {
+  id String @id @default(uuid())
+  title String?
+  type String?
+  category String?
+  description String?
+  trainer String?
+  trainerOrganization String?
+  isHpbRegistered Boolean?
+  trainingProvider String?
+  isJakimApproved Boolean?
+  jakimApprovalRef String?
+  date String?
+  duration Int?
+  validityYears Int?
+  expiresAt DateTime?
+  location String?
+  materialUrl String?
+  certificateUrl String?
+  status String?
+  organizationId String?
+  createdById String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model TrainingRecord {
+  id String @id @default(uuid())
+  trainingId String?
+  userId String?
+  attended Boolean?
+  assessmentScore Float?
+  assessmentPassed String?
+  certificateUrl String?
+  certificateExpiry String?
+  notes String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  personnelId String?
+}
+
+model HalalControlPoint {
+  id String @id @default(uuid())
+  name String?
+  code String?
+  processStage String?
+  halalRisk String?
+  controlMechanism String?
+  controlFrequency String?
+  responsibleRole String?
+  correctiveAction String?
+  monitoringStatus String?
+  lastCheckedAt DateTime?
+  lastCheckedById String?
+  nextCheckDue String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model HcpMonitoringLog {
+  id String @id @default(uuid())
+  hcpId String?
+  checkedAt DateTime?
+  checkedById String?
+  result String?
+  findings String?
+  correctiveAction String?
+  evidenceUrl String?
+  ncrId String?
+  organizationId String?
+}
+
+model HasReview {
+  id String @id @default(uuid())
+  reviewNumber String?
+  reviewDate DateTime?
+  conductedById String?
+  hasEffectiveness Boolean?
+  ihcEffectiveness String?
+  findings String?
+  recommendations String?
+  approvedById String?
+  approvedAt DateTime?
+  status String?
+  reportUrl String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model SertuRecord {
+  id String @id @default(uuid())
+  incidentDate DateTime?
+  contaminationType String?
+  affectedArea String?
+  sertuDate DateTime?
+  washCount String?
+  soilUsedOnWash String?
+  performedById String?
+  supervisedById String?
+  witnessedById String?
+  verifiedById String?
+  verifiedAt DateTime?
+  status String?
+  evidenceUrls String?
+  notes String?
+  reportUrl String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model Help_articles {
+  id String @id @default(uuid())
+  slug String?
+  title String?
+  summary String?
+  content String?
+  titleEn String?
+  summaryEn String?
+  contentEn String?
+  titleMs String?
+  summaryMs String?
+  contentMs String?
+  category String?
+  module String?
+  targetRoles String?
+  mhmsReference String?
+  sortOrder Int?
+  isPublished Boolean?
+  viewCount String?
+  helpfulYes String?
+  helpfulNo String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model Help_article_feedback {
+  id String @id @default(uuid())
+  articleId String?
+  userId String?
+  helpful String?
+  comment String?
+  createdAt DateTime? @default(now())
+}
+
+model User_onboardings {
+  id String @id @default(uuid())
+  userId String?
+  completedSteps String?
+  dismissed Boolean?
+  lastChangelogReadAt DateTime?
+  organizationId String?
+  orgProfileCompleted String?
+  heDesignated String?
+  teamInvited String?
+  firstCertificate String?
+  firstDocument String?
+  firstSupplier String?
+  firstAudit String?
+  dashboardViewed String?
+  ihcsManualCreated String?
+  halalPolicyActive String?
+  rawMaterialsMapped String?
+  firstBatchTraced String?
+  phase1CompletedAt DateTime?
+  fullyCompletedAt DateTime?
+  dismissedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model Support_tickets {
+  id String @id @default(uuid())
+  ticketNumber String?
+  subject String?
+  description String?
+  category String?
+  priority String?
+  status String?
+  module String?
+  screenshotUrl String?
+  browserInfo String?
+  pageUrl String?
+  userId String?
+  organizationId String?
+  resolvedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model Personnel {
+  id String @id @default(uuid())
+  employeeId String?
+  fullName String?
+  email String?
+  department String?
+  position String?
+  employmentType String?
+  startDate DateTime?
+  endDate DateTime?
+  isMuslim Boolean?
+  isMalaysianCitizen Boolean?
+  isSlaughterer Boolean?
+  isHalalInspector Boolean?
+  tauliahNumber String?
+  tauliahExpiresAt DateTime?
+  halalRole String?
+  halalQualification String?
+  heExpiresAt DateTime?
+  heCertificateNumber String?
+  status String?
+  photoUrl String?
+  notes String?
+  organizationId String?
+  userId String?
+  createdById String?
+  deletedAt DateTime?
+  anonymizedAt DateTime?
+  erasureRequestedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model TrainingPlan {
+  id String @id @default(uuid())
+  year Int?
+  title String?
+  status String?
+  approvedBy String?
+  approvedAt DateTime?
+  version String?
+  notes String?
+  organizationId String?
+  createdById String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model TrainingPlanItem {
+  id String @id @default(uuid())
+  trainingPlanId String?
+  trainingId String?
+  targetRole String?
+  targetDepartment String?
+  scheduledMonth String?
+  frequency String?
+  targetParticipantCount Int?
+  completedCount Int?
+  isCompleted Boolean?
+  notes String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+}
+
+model PersonnelDocument {
+  id String @id @default(uuid())
+  personnelId String?
+  documentId String?
+  organizationId String?
+  linkedAt DateTime?
+  linkedById String?
+}
+
+model OrganizationRoleAssignment {
+  id String @id @default(uuid())
+  organizationId String?
+  role String?
+  primaryUserId String?
+  deputyUserId String?
+  effectiveFrom String?
+  effectiveTo String?
+  createdAt DateTime? @default(now())
+  createdById String?
+}
+
+model SignatureWorkflowTemplate {
+  id String @id @default(uuid())
+  documentType String?
+  regime MhmsMode?
+  isActive Boolean?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model SignatureStepTemplate {
+  id String @id @default(uuid())
+  templateId String?
+  order Int?
+  requiredRole String?
+  signerType String?
+  mode String?
+  quorum Int?
+  required Boolean?
+  slaDays Int?
+}
+
+model DocumentSignatureWorkflow {
+  id String @id @default(uuid())
+  organizationId String?
+  documentType String?
+  documentId String?
+  frozenPdfBlobRef String?
+  documentHash String?
+  documentVersion String?
+  status String?
+  currentStepOrder String?
+  createdById String?
+  createdAt DateTime? @default(now())
+  completedAt DateTime?
+  voidReason String?
+  verificationId String?
+  regime MhmsMode?
+  frozenSignedPdfBlobRef String?
+  signedDocumentHash String?
+  documentLocale String?
+}
+
+model SignatureStep {
+  id String @id @default(uuid())
+  workflowId String?
+  order Int?
+  requiredRole String?
+  signerType String?
+  mode String?
+  quorum Int?
+  required Boolean?
+  status String?
+  assignedUserId String?
+  deputyUserId String?
+  signedCount String?
+}
+
+model SignatureEvent {
+  id String @id @default(uuid())
+  stepId String?
+  workflowId String?
+  signerUserId String?
+  signerRole String?
+  isDelegate Boolean?
+  documentHashAtSigning String?
+  timestamp String?
+  levelOfAssurance String?
+  method String?
+  ipAddress String?
+  userAgent String?
+  consentAccepted String?
+  consentTextVersion String?
+  declined String?
+  declineReason String?
+  selfValidated String?
+}
+
+model Product {
+  id String @id @default(uuid())
+  name String?
+  code String?
+  description String?
+  organizationId String?
+  halalRollup String?
+  archivedAt DateTime?
+  archivedById String?
+  createdById String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model ProductRawMaterial {
+  id String @id @default(uuid())
+  productId String?
+  rawMaterialId String?
+  ramuanStatus String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+}
+
+model CertificateProduct {
+  id String @id @default(uuid())
+  certificateId String?
+  productId String?
+  organizationId String?
+  createdAt DateTime? @default(now())
+}
+
+model ComplianceScoreSnapshot {
+  id String @id @default(uuid())
+  organizationId String?
+  capturedFor String?
+  score Int?
+  rawScore String?
+  grade String?
+  cappedBy String?
+  pillars String?
+  snapshotSource String?
+  createdAt DateTime? @default(now())
+}
+
+model SupplierDocumentRequest {
+  id String @id @default(uuid())
+  organizationId String?
+  supplierId String?
+  requestedById String?
+  batchId String?
+  previousId String?
+  renewsCertificateId String?
+  type String?
+  status String?
+  recipientEmail String?
+  recipientName String?
+  locale String?
+  message String?
+  dueDate DateTime?
+  expiresAt DateTime?
+  sentAt DateTime?
+  firstOpenedAt DateTime?
+  submittedAt DateTime?
+  closedAt DateTime?
+  reminderCount String?
+  lastReminderAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model SupplierRequestRawMaterial {
+  requestId String
+  rawMaterialId String
+  @@id([requestId, rawMaterialId])
+}
+
+model SupplierPortalToken {
+  id String @id @default(uuid())
+  requestId String?
+  tokenHash String?
+  expiresAt DateTime?
+  revokedAt DateTime?
+  lastUsedAt DateTime?
+  createdAt DateTime? @default(now())
+}
+
+model SupplierSubmission {
+  id String @id @default(uuid())
+  organizationId String?
+  requestId String?
+  kind String?
+  status String?
+  certificateNumber String?
+  issuingBodyId String?
+  issuingBodyFreeText String?
+  issuedAt DateTime?
+  expiresAt DateTime?
+  coveredRawMaterialIds String?
+  originalManufacturer String?
+  submitterName String?
+  submitterEmail String?
+  declarationAcceptedAt DateTime?
+  ipHash String?
+  userAgent String?
+  rejectionReason String?
+  reviewedById String?
+  reviewedAt DateTime?
+  createdCertificateId String?
+  warnings String?
+  feedbackScore String?
+  feedbackAt DateTime?
+  extractionModelVersion String?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model SupplierSubmissionFile {
+  id String @id @default(uuid())
+  submissionId String?
+  storagePath String?
+  fileType String?
+  mimeType String?
+  sizeBytes Int?
+  sha256 String?
+  scanStatus String?
+  documentId String?
+  purgedAt DateTime?
+  createdAt DateTime? @default(now())
+}
+
+model HalalCertificationBody {
+  id String @id @default(uuid())
+  name String?
+  acronym String?
+  country String?
+  aliases String?
+  recognizedByJakim String?
+  scopes String?
+  sourceUrl String?
+  lastVerifiedAt DateTime?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model ImportBatch {
+  id String @id @default(uuid())
+  organizationId String?
+  source RawMaterialSource?
+  status ImportStatus?
+  createdById String?
+  inboundEmailId String?
+  label String?
+  createdAt DateTime? @default(now())
+  completedAt DateTime?
+}
+
+model ImportItem {
+  id String @id @default(uuid())
+  batchId String?
+  organizationId String?
+  status ImportItemStatus?
+  storagePath String?
+  sourceDocumentId String?
+  spreadsheetRow Int?
+  fileHash String?
+  mimeType String?
+  pageFrom Int?
+  pageTo Int?
+  target ImportTarget?
+  method ExtractionMethod?
+  templateId String?
+  extractedData String?
+  fieldConfidence String?
+  fieldProvenance String?
+  warnings String?
+  matchedSupplierId String?
+  matchCandidates String?
+  createdCertificateId String?
+  confirmedById String?
+  confirmedAt DateTime?
+  attempts Int?
+  lockedUntil String?
+  errorCode String?
+  reviewReason String?
+  llmModel String?
+  llmTokensIn Int?
+  llmTokensOut Int?
+  pdfMetadata String?
+  siteId String?
+  deliveredViaSupplierId String?
+  isRepacker Boolean?
+  sourcePurgedAt Boolean?
+  createdAt DateTime? @default(now())
+  updatedAt DateTime? @updatedAt
+}
+
+model ExtractionUsage {
+  organizationId String
+  month Int
+  llmDocs Int?
+  tokensIn Int?
+  tokensOut Int?
+  @@id([organizationId, month])
+}
+
+model InboundAddress {
+  id String @id @default(uuid())
+  organizationId String?
+  localPart String?
+  allowedSenders String?
+  createdAt DateTime? @default(now())
+  rotatedAt DateTime?
+}
+
+model TemplateMissLog {
+  id String @id @default(uuid())
+  issuerLabel String?
+  country String?
+  count Int?
+  lastSeenAt DateTime?
+}
