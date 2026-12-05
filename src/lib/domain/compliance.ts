@@ -51,12 +51,13 @@ export function levelForScore(score: number): "A" | "B" | "C" | "D" {
   return LEVEL_THRESHOLDS.find((threshold) => score >= threshold.min)?.level ?? "D";
 }
 
-export function weightedScore(breakdown: Record<CompliancePillar, number>): number {
+export function weightedScore(breakdown: Record<CompliancePillar, number>, excluded: CompliancePillar[] = []): number {
   const total = COMPLIANCE_PILLARS.reduce(
-    (sum, pillar) => sum + breakdown[pillar] * PILLAR_WEIGHTS[pillar],
+    (sum, pillar) => sum + (excluded.includes(pillar) ? 0 : Math.max(0, Math.min(100, breakdown[pillar])) * PILLAR_WEIGHTS[pillar]),
     0
   );
-  return Math.round(total * 100) / 100;
+  const weight=COMPLIANCE_PILLARS.filter(p=>!excluded.includes(p)).reduce((n,p)=>n+PILLAR_WEIGHTS[p],0);
+  return weight>0 ? Math.round(total / weight * 100) / 100 : 0;
 }
 
 export interface ReadinessRecommendation {
@@ -83,10 +84,11 @@ export interface ReadinessPayload {
 }
 
 export const READINESS_DISCLAIMER =
-  "Estimation basée sur MHMS 2020. Le niveau officiel est déterminé lors de l'audit JAKIM.";
+  "AZKAR internal operational evidence score; see Preparation Centre for scheme-specific assessment.";
 
 export interface ReadinessInput {
   activeCertificates: number;
+  certificateTrackingApplicable?: boolean;
   approvedDocuments: number;
   requiredDocuments: number;
   completedAudits: number;
@@ -104,7 +106,7 @@ export interface ReadinessInput {
   openBlockingNcrs: number;
 }
 
-const ratio = (part: number, whole: number) => (whole <= 0 ? 0 : Math.round((part / whole) * 100));
+const ratio = (part: number, whole: number) => (!Number.isFinite(part)||!Number.isFinite(whole)||whole<=0?0:Math.max(0,Math.min(100,Math.round((part/whole)*100))));
 
 export function computeReadiness(input: ReadinessInput): ReadinessPayload {
   const breakdown: Record<CompliancePillar, number> = {
@@ -119,16 +121,20 @@ export function computeReadiness(input: ReadinessInput): ReadinessPayload {
     personnel: ratio(input.trainedPersonnel, input.totalPersonnel),
   };
 
-  const score = Math.round(weightedScore(breakdown));
+  const neutralizedPillars: CompliancePillar[] = [];
+  if(input.certificateTrackingApplicable===false)neutralizedPillars.push("certificates");
+  if(input.requiredAudits===0)neutralizedPillars.push("audits");
+  const rawScore=Math.round(weightedScore(breakdown,neutralizedPillars));
+  const score=input.openBlockingNcrs>0?Math.min(rawScore,49):rawScore;
   const recommendations: ReadinessRecommendation[] = [];
 
-  if (input.activeCertificates === 0) {
+  if (input.activeCertificates === 0 && input.certificateTrackingApplicable!==false) {
     recommendations.push({
       id: "cert-none",
       pilier: "certificates",
-      description: "Aucun certificat Halal actif — conformité bloquée",
-      descriptionKey: "Aucun certificat Halal actif — conformité bloquée",
-      impact: 20,
+      description: "No active certificate in the register — review certificate status",
+      descriptionKey: "No active certificate in the register — review certificate status",
+      impact: 25,
       action: "Ajouter un certificat Halal",
       href: "/certificates",
       urgency: "CRITICAL",
@@ -140,7 +146,7 @@ export function computeReadiness(input: ReadinessInput): ReadinessPayload {
       pilier: "has",
       description: "Manuel HAS non encore approuvé — requis par MHMS",
       descriptionKey: "Manuel HAS non encore approuvé — requis par MHMS",
-      impact: 8,
+      impact: 4,
       action: "Créer le manuel HAS",
       href: "/has/manual",
       urgency: "HIGH",
@@ -153,7 +159,7 @@ export function computeReadiness(input: ReadinessInput): ReadinessPayload {
       pilier: "has",
       description: "Politique Halal non encore active — requise par MHMS",
       descriptionKey: "Politique Halal non encore active — requise par MHMS",
-      impact: 7,
+      impact: 4,
       action: "Activer la politique Halal",
       href: "/has/policy",
       urgency: "HIGH",
@@ -178,7 +184,7 @@ export function computeReadiness(input: ReadinessInput): ReadinessPayload {
       pilier: "audits",
       description: "Audit interne halal non enregistré — requis par MHMS",
       descriptionKey: "Audit interne halal non enregistré — requis par MHMS",
-      impact: 9,
+      impact: 15,
       action: "Planifier l'audit interne",
       href: "/audits/new",
       urgency: "HIGH",
@@ -192,7 +198,7 @@ export function computeReadiness(input: ReadinessInput): ReadinessPayload {
     levelBlocked: input.openBlockingNcrs > 0,
     blockingNcrs: input.openBlockingNcrs,
     scoreBreakdown: breakdown,
-    neutralizedPillars: [],
+    neutralizedPillars,
     recommendations,
     disclaimer: READINESS_DISCLAIMER,
   };

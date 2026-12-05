@@ -1,5 +1,5 @@
 import { prisma } from "@/lib/db";
-import { computeReadiness, type CompliancePillar, type ReadinessRecommendation } from "@/lib/domain/compliance";
+import { computeReadiness, weightedScore, PILLAR_WEIGHTS, type CompliancePillar, type ReadinessRecommendation } from "@/lib/domain/compliance";
 import { deriveEffectiveRegime } from "@/lib/domain/regime";
 import { parseStepFlag } from "@/lib/domain/onboarding";
 import type { DocumentType } from "@prisma/client";
@@ -93,7 +93,7 @@ function countBy<T extends Record<string, unknown>>(items: T[], key: keyof T): R
 export async function buildDashboardStats(organizationId: string): Promise<DashboardStats> {
   const now = new Date();
   const weekAgo = new Date(now.getTime() - 7 * DAY_MS);
-  const monthAgo = new Date(now.getTime() - 30 * DAY_MS);
+  const monthAgo = new Date(now.getTime() - 90 * DAY_MS);
   const in30Days = new Date(now.getTime() + 30 * DAY_MS);
 
   const [certificates, documents, audits, ncrs, suppliers] = await Promise.all([
@@ -145,7 +145,7 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
     return identifiedAt && identifiedAt.getTime() >= monthAgo.getTime();
   }).length;
   ncrTrend90d.resolutionRate.current =
-    openedLast30 > 0 ? Math.round((resolvedLast30 / openedLast30) * 100) : 0;
+    openedLast30 > 0 ? Math.min(100,Math.round((resolvedLast30 / openedLast30) * 100)) : 0;
 
   const byRequirement = DOCUMENT_REQUIREMENTS.map((requirement) => {
     const count = documents.filter((document) => document.type === requirement.key).length;
@@ -224,59 +224,46 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
 }
 
 export async function buildReadiness(organizationId: string) {
-  const [certificates, documents, audits, suppliers, rawMaterials, batches, personnel, trainingRecords, manual, policy, ncrs, organization] =
-    await Promise.all([
-      prisma.certificates.count({ where: { organizationId, status: "ACTIVE", archivedAt: null } }),
-      prisma.documents.count({ where: { organizationId, deletedAt: null } }),
-      prisma.audits.count({ where: { organizationId, status: { in: ["COMPLETED", "CLOSED"] } } }),
-      prisma.suppliers.findMany({ where: { organizationId, archivedAt: null }, select: { approvalStatus: true } }),
-      prisma.rawMaterial.findMany({ where: { organizationId, archivedAt: null }, select: { halalStatus: true } }),
-      prisma.productionBatch.findMany({ where: { organizationId, archivedAt: null }, select: { status: true } }),
-      prisma.personnel.count({ where: { organizationId, deletedAt: null } }),
-      prisma.trainingRecord.findMany({ where: { organizationId }, select: { attended: true, assessmentPassed: true } }),
-      prisma.hasManual.findFirst({ where: { organizationId, archivedAt: null }, select: { status: true } }),
-      prisma.halalPolicy.findFirst({ where: { organizationId, archivedAt: null }, select: { status: true } }),
-      prisma.ncrs.count({ where: { organizationId, status: { in: ["OPEN", "IN_PROGRESS"] }, severity: "CRITICAL" } }),
-      prisma.organizations.findUnique({
-        where: { id: organizationId },
-        select: { mhmsMode: true, jakimScheme: true, industryCategory: true, brandEstablishmentCount: true },
-      }),
-    ]);
-
-  const requiredAudits = 1;
-  const trainedPersonnel = trainingRecords.filter(
-    (record) => record.attended === true && parseStepFlag(record.assessmentPassed)
-  ).length;
-
-  const readiness = computeReadiness({
-    activeCertificates: certificates,
-    approvedDocuments: documents,
-    requiredDocuments: 6,
-    completedAudits: audits,
-    requiredAudits,
-    approvedSuppliers: suppliers.filter((supplier) => supplier.approvalStatus === "APPROVED").length,
-    totalSuppliers: suppliers.length,
-    validatedRawMaterials: rawMaterials.filter((material) => material.halalStatus === "APPROVED").length,
-    totalRawMaterials: rawMaterials.length,
-    tracedBatches: batches.length,
-    totalBatches: batches.length,
-    hasManualApproved: manual?.status === "APPROVED" || manual?.status === "PUBLISHED",
-    halalPolicyActive: policy?.status === "PUBLISHED",
-    trainedPersonnel,
-    totalPersonnel: personnel,
-    openBlockingNcrs: ncrs,
+  const now=new Date(),yearStart=new Date(now.getFullYear(),0,1);
+  const [certificates, documents, audits, suppliers, rawMaterials, batches, usages, distributions, personnel, trainingRecords, manual, ihcs, policy, ncrs, organization] = await Promise.all([
+    prisma.certificates.findMany({where:{organizationId,archivedAt:null},select:{status:true,expiresAt:true}}),
+    prisma.documents.findMany({where:{organizationId,deletedAt:null,archivedAt:null},select:{approvalStatus:true,approvedAt:true,fileUrl:true,filePath:true,expiresAt:true,isTemplate:true}}),
+    prisma.audits.findMany({where:{organizationId,archivedAt:null,type:"INTERNAL",status:{in:["COMPLETED","CLOSED"]}},select:{completedAt:true,completedDate:true,location:true}}),
+    prisma.suppliers.findMany({where:{organizationId,archivedAt:null},select:{approvalStatus:true}}),
+    prisma.rawMaterial.findMany({where:{organizationId,archivedAt:null},select:{halalStatus:true}}),
+    prisma.productionBatch.findMany({where:{organizationId,archivedAt:null},select:{id:true,status:true}}),
+    prisma.rawMaterialUsage.findMany({where:{organizationId},select:{productionBatchId:true,rawMaterialId:true,batchNumber:true,quantityUsed:true}}),
+    prisma.batchDistribution.findMany({where:{organizationId},select:{productionBatchId:true,quantityDistributed:true,distributionDate:true}}),
+    prisma.personnel.findMany({where:{organizationId,deletedAt:null},select:{id:true}}),
+    prisma.trainingRecord.findMany({where:{organizationId},select:{personnelId:true,attended:true,assessmentPassed:true}}),
+    prisma.hasManual.findFirst({where:{organizationId,archivedAt:null,status:{in:["APPROVED","PUBLISHED"]}},select:{status:true}}),
+    prisma.ihcsManual.findFirst({where:{organizationId,archivedAt:null,status:{in:["APPROVED","PUBLISHED"]}},select:{status:true}}),
+    prisma.halalPolicy.findFirst({where:{organizationId,archivedAt:null,status:"PUBLISHED"},select:{status:true}}),
+    prisma.ncrs.count({where:{organizationId,archivedAt:null,severity:"CRITICAL",status:{notIn:["VERIFIED","CLOSED","ARCHIVED"]}}}),
+    prisma.organizations.findUnique({where:{id:organizationId},select:{mhmsMode:true,jakimScheme:true,industryCategory:true,brandEstablishmentCount:true,siteCount:true}}),
+  ]);
+  const regime=organization?deriveEffectiveRegime(organization):"HAS";
+  const requiredAudits=regime==="IHCS"?0:Math.max(1,organization?.siteCount??1);
+  const completedSites=new Set(audits.filter(a=>{const date=a.completedAt??a.completedDate;return date&&date>=yearStart&&date<=now&&a.location?.trim();}).map(a=>a.location!.trim().toLowerCase()));
+  const ids=new Set(personnel.map(p=>p.id));
+  const trainedPersonnel=new Set(trainingRecords.filter(r=>r.personnelId&&ids.has(r.personnelId)&&r.attended===true&&parseStepFlag(r.assessmentPassed)).map(r=>r.personnelId)).size;
+  const validDocuments=documents.filter(d=>!d.isTemplate);
+  const approved=validDocuments.filter(d=>d.approvalStatus==="APPROVED"&&d.approvedAt&&(d.fileUrl||d.filePath)&&(!d.expiresAt||d.expiresAt>=now)).length;
+  const linkedInputs=new Set(usages.filter(u=>u.productionBatchId&&u.rawMaterialId&&u.batchNumber&&(u.quantityUsed??0)>0).map(u=>u.productionBatchId));
+  const linkedDispatches=new Set(distributions.filter(u=>u.productionBatchId&&u.distributionDate&&(u.quantityDistributed??0)>0).map(u=>u.productionBatchId));
+  const traced=batches.filter(b=>linkedInputs.has(b.id)&&(b.status!=="RELEASED"||linkedDispatches.has(b.id))).length;
+  const readiness=computeReadiness({
+   activeCertificates:certificates.filter(c=>c.status==="ACTIVE"&&c.expiresAt&&c.expiresAt>=now).length,
+   certificateTrackingApplicable:certificates.length>0,
+   approvedDocuments:approved,requiredDocuments:validDocuments.length,
+   completedAudits:Math.min(completedSites.size,requiredAudits),requiredAudits,
+   approvedSuppliers:suppliers.filter(x=>x.approvalStatus==="APPROVED").length,totalSuppliers:suppliers.length,
+   validatedRawMaterials:rawMaterials.filter(x=>x.halalStatus==="APPROVED").length,totalRawMaterials:rawMaterials.length,
+   tracedBatches:traced,totalBatches:batches.length,
+   hasManualApproved:Boolean(regime==="IHCS"?ihcs:manual),halalPolicyActive:Boolean(policy),
+   trainedPersonnel,totalPersonnel:personnel.length,openBlockingNcrs:ncrs
   });
-
-  const regime = organization
-    ? deriveEffectiveRegime({
-        mhmsMode: organization.mhmsMode,
-        jakimScheme: organization.jakimScheme,
-        industryCategory: organization.industryCategory,
-        brandEstablishmentCount: organization.brandEstablishmentCount,
-      })
-    : "HAS";
-
-  return { ...readiness, effectiveRegime: regime };
+  return {...readiness,effectiveRegime:regime};
 }
 
 export interface Deadline {
@@ -483,72 +470,24 @@ export interface BiannualStatus {
 }
 
 export async function buildBiannualStatus(organizationId: string): Promise<BiannualStatus> {
-  const year = new Date().getFullYear();
-  const organization = await prisma.organizations.findUnique({
-    where: { id: organizationId },
-    select: { industry_size: true, siteCount: true, mhmsMode: true },
-  });
-  const audits = await prisma.audits.findMany({
-    where: { organizationId, archivedAt: null },
-    select: { id: true, auditNumber: true, status: true, completedAt: true, scheduledDate: true, auditCycleNumber: true },
-  });
-
-  const size = organization?.industry_size ?? "LARGE_INDUSTRY_HAS";
-  const isHas = size === "LARGE_INDUSTRY_HAS";
-  const requiredCount = isHas ? 4 : 2;
-  const completed = audits.filter(
-    (audit) =>
-      (audit.status === "COMPLETED" || audit.status === "CLOSED") &&
-      (audit.completedAt ?? audit.scheduledDate)?.getFullYear() === year
-  );
-
-  const nextDue = new Date(year, 11, 31);
-  const daysUntilDue = Math.ceil((nextDue.getTime() - Date.now()) / DAY_MS);
-
-  const cycles = [
-    {
-      cycle: 1,
-      label: isHas ? "Semestriel 1" : "Annuel",
-      period: isHas ? "Janvier–Juin" : "Janvier–Décembre",
-      minMonth: 0,
-      maxMonth: isHas ? 5 : 11,
-      dueDateMonth: isHas ? 5 : 11,
-      audit: null as unknown,
-    },
-  ];
-  if (isHas) {
-    cycles.push({
-      cycle: 2,
-      label: "Semestriel 2",
-      period: "Juillet–Décembre",
-      minMonth: 6,
-      maxMonth: 11,
-      dueDateMonth: 11,
-      audit: null as unknown,
-    });
-  }
-
+  const now=new Date(),year=now.getFullYear();
+  const organization=await prisma.organizations.findUnique({where:{id:organizationId},select:{industry_size:true,siteCount:true,mhmsMode:true,jakimScheme:true,industryCategory:true,brandEstablishmentCount:true}});
+  const regime=organization?deriveEffectiveRegime(organization):"HAS";
+  const audits=await prisma.audits.findMany({where:{organizationId,archivedAt:null,type:"INTERNAL"},select:{id:true,auditNumber:true,status:true,completedAt:true,completedDate:true,scheduledDate:true,auditCycleNumber:true,location:true}});
+  const siteCount=organization?.siteCount??null;
+  const requiredCount=regime==="IHCS"?0:Math.max(1,siteCount??1);
+  const completed=audits.filter(a=>{const date=a.completedAt??a.completedDate;return (a.status==="COMPLETED"||a.status==="CLOSED")&&date&&date.getFullYear()===year&&date<=now&&a.location?.trim();});
+  const locations=new Set(completed.map(a=>a.location!.trim().toLowerCase()));
+  const completedCount=Math.min(requiredCount,locations.size);
+  const perSiteAssessable=regime!=="IHCS"&&siteCount===1;
+  const nextDue=new Date(year,11,31);
+  const cycles=requiredCount?[{cycle:1,label:"Annual minimum",period:"January–December",minMonth:0,maxMonth:11,dueDateMonth:11,audit:completed[0]??null}]:[];
   return {
-    year,
-    size,
-    audits: completed,
-    cyclesWithAudits: cycles,
-    hasEverAudited: audits.length > 0,
-    isCompliant: completed.length >= requiredCount,
-    perSiteAssessable: true,
-    siteCount: organization?.siteCount ?? null,
-    requiredCount,
-    completedCount: completed.length,
-    missingCount: Math.max(0, requiredCount - completed.length),
-    audit1: completed[0] ?? null,
-    audit2: completed[1] ?? null,
-    nextDueDate: nextDue.toISOString(),
-    daysUntilDue,
-    tracking: null,
-    message:
-      completed.length >= requiredCount
-        ? `✅ ${completed.length}/${requiredCount} audits internes enregistrés pour ${year}`
-        : `❌ Aucun audit interne enregistré pour ${year}`,
+   year,size:organization?.industry_size??"UNDETERMINED",audits:completed,cyclesWithAudits:cycles,hasEverAudited:audits.length>0,
+   isCompliant:perSiteAssessable&&completedCount>=requiredCount,perSiteAssessable,siteCount,requiredCount,completedCount,missingCount:Math.max(0,requiredCount-completedCount),
+   audit1:completed[0]??null,audit2:completed[1]??null,nextDueDate:nextDue.toISOString(),daysUntilDue:Math.ceil((nextDue.getTime()-now.getTime())/DAY_MS),
+   tracking:null,
+   message:regime==="IHCS"?"IHCS: review any scheme-specific audit obligations and internal audit plan.":completedCount+"/"+requiredCount+" site audit records for "+year+". MHMS 2020 §5(5)(b) annual minimum; Appendix D sample SOP uses six-month planning. Verify site identity and applicable additional requirements."
   };
 }
 
@@ -568,38 +507,18 @@ export interface ComplianceScorePayload {
 
 export async function buildComplianceScore(organizationId: string): Promise<ComplianceScorePayload> {
   const readiness = await buildReadiness(organizationId);
-  const certificates = await prisma.certificates.count({
-    where: { organizationId, status: "ACTIVE", archivedAt: null },
-  });
-
-  if (certificates === 0) {
-    return {
-      effectiveRegime: readiness.effectiveRegime,
-      score: null,
-      rawScore: null,
-      potentialScore: null,
-      status: "NO_DATA",
-      grade: null,
-      cappedBy: null,
-      pillars: [],
-      topActions: [],
-      jakimPenalties: [],
-      provisional: null,
-    };
-  }
-
   return {
     effectiveRegime: readiness.effectiveRegime,
     score: readiness.score,
-    rawScore: readiness.score,
-    potentialScore: readiness.score,
+    rawScore: Math.round(weightedScore(readiness.scoreBreakdown,readiness.neutralizedPillars)),
+    potentialScore: Math.round(weightedScore(readiness.scoreBreakdown,readiness.neutralizedPillars)),
     status: "COMPUTED",
     grade: readiness.level,
-    cappedBy: null,
+    cappedBy: readiness.levelBlocked ? "OPEN_CRITICAL_NCR" : null,
     pillars: (Object.keys(readiness.scoreBreakdown) as CompliancePillar[]).map((pillar) => ({
       key: pillar,
       score: readiness.scoreBreakdown[pillar],
-      weight: 1,
+      weight: readiness.neutralizedPillars.includes(pillar)?0:PILLAR_WEIGHTS[pillar],
     })),
     topActions: readiness.recommendations,
     jakimPenalties: [],
