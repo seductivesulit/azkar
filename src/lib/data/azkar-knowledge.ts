@@ -4,8 +4,8 @@ import path from "node:path";
 import {createHash} from "node:crypto";
 type Source={id:string;title:string;file:string;kind:string;url:string;sha256:string;bytes:number;reviewStatus:string;ingestedAt:string};
 export type Passage={id:string;source:string;title:string;locator:string;kind:string;reviewStatus:string;url:string;text:string};
-const dir=path.join(process.cwd(),"knowledge","azkar");
-export async function sources():Promise<Source[]>{return JSON.parse(await fs.readFile(path.join(dir,"manifest.json"),"utf8"));}
+const dir=process.env.AZKAR_KNOWLEDGE_DIR||path.join(process.cwd(),"knowledge","azkar");
+export async function sources():Promise<Source[]>{try{return JSON.parse(await fs.readFile(path.join(dir,"manifest.json"),"utf8"));}catch(e){if((e as NodeJS.ErrnoException).code==="ENOENT")return [];throw e;}}
 async function read(s:Source){const b=await fs.readFile(path.join(dir,s.id+".txt"));if(createHash("sha256").update(b).digest("hex")!==s.sha256)throw Error("Knowledge integrity mismatch");return b.toString("utf8");}
 export async function course(id:string){const s=(await sources()).find(x=>x.id===id&&x.kind==="training");if(!s)return null;return {source:s,content:await read(s)};}
 function words(s:string){return s.toLowerCase().normalize("NFKC").match(/[\p{L}\p{N}]{3,}/gu)??[];}

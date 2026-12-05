@@ -944,6 +944,7 @@ async function seedExtendedRecords(organizationId: string, adminId: string) {
 }
 
 async function main() {
+  if (process.env.AZKAR_ALLOW_DEMO_RESET !== "1") throw new Error("Demo seed is destructive. Set AZKAR_ALLOW_DEMO_RESET=1 only for a disposable database.");
   await applyReconstructionSchema();
   await reset();
   await seedHelpArticles();

@@ -16,3 +16,11 @@ prisma/dev.db-journal
 *.log
 
 .env.local
+
+# Local confidential source corpus, backups and generated evidence
+knowledge/
+*.bak
+*.db
+*.db-*
+.env.*
+!.env.example

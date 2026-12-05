@@ -1,0 +1,35 @@
+name: AZKAR build and acceptance
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acceptance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: file:./dev.db
+      SUPABASE_PROJECT_REF: azkar-ci
+      SESSION_SIGNING_SECRET: ci-only-not-for-deployment-000000000000000000000000
+      SESSION_COOKIE_LEGACY_ATTRIBUTES: "false"
+      SEED_ADMIN_EMAIL: demo-admin@demo.taqyid.local
+      SEED_ADMIN_PASSWORD: Demo!2026
+      AZKAR_ALLOW_DEMO_RESET: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npx prisma db push
+      - run: npm run db:seed
+      - run: npm run typecheck
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+      - run: node scripts/test-preparation-http.mjs

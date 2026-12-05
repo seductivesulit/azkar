@@ -6,7 +6,7 @@ import {spawn} from "node:child_process";
 import JSZip from "jszip";
 
 const temp=mkdtempSync(path.join(tmpdir(),"taqyid-prep-test-"));
-const db=path.join(temp,"test.db");copyFileSync(path.resolve("prisma/dev.db"),db);
+const db=path.join(temp,"test.db");copyFileSync(path.resolve(process.env.AZKAR_TEST_FIXTURE_DB||"prisma/dev.db"),db);
 const port=3219,base="http://127.0.0.1:"+port;
 const child=spawn(process.execPath,[path.resolve("node_modules/next/dist/bin/next"),"start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,DATABASE_URL:"file:"+db.replaceAll("\\","/"),NODE_ENV:"production"},stdio:["ignore","pipe","pipe"],windowsHide:true});
 let log="";child.stdout.on("data",b=>log+=b);child.stderr.on("data",b=>log+=b);
