@@ -20,5 +20,5 @@ export async function POST(req:Request){
  if(n!==1)return NextResponse.json({error:"AI request limit reached; try again shortly"},{status:429});
  const result=await askAzkar(b.persona as Persona,b.question.trim(),b.language,b.difficulty,b.context??"",organizationId);
  return NextResponse.json(result,{headers:{"Cache-Control":"no-store"}});
- }catch(e){const code=e instanceof Error?e.message:"";return NextResponse.json({error:code==="AI_NOT_CONFIGURED"?"AI provider is not configured":code.startsWith("AI_PROVIDER_")?"AI provider unavailable ("+code.slice(12)+")":"Unable to generate a grounded response"},{status:503});}
+ }catch(e){const code=e instanceof Error?e.message:"";if(code==="AI_PROVIDER_429")return NextResponse.json({error:"Groq request limit reached. Please retry after the provider limit resets."},{status:429,headers:{"Retry-After":"60"}});return NextResponse.json({error:code==="AI_NOT_CONFIGURED"?"AI provider is not configured":code.startsWith("AI_PROVIDER_")?"AI provider unavailable ("+code.slice(12)+")":"Unable to generate a grounded response"},{status:503});}
 }

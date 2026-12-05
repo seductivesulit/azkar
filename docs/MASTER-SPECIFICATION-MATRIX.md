@@ -23,7 +23,7 @@ Baseline: user-supplied 1,141-line master specification, sections 1–15. This i
 
 | Component | Implementation | Further acceptance |
 |---|---|---|
-| Professional responses | Groq GPT-OSS strict schema; validated headings, paragraphs, bullets, evidence tables, prioritized actions, uncertainties and follow-ups; safe React rendering, cited source anchors, copy and Markdown export | Expert score regulatory answer quality, test both languages and screen-reader flows. |
+| Professional responses | Groq GPT-OSS professional Markdown adapter by default, optional strict schema; validated headings, paragraphs, bullets, evidence tables, action-plan formatting, uncertainties and follow-ups; safe React rendering, cited source anchors, copy and Markdown export | Expert score regulatory answer quality, test both languages and screen-reader flows. |
 | Context | Last two question/summary exchanges in the same page, bounded context, explicit provider consent | Persist opt-in conversations with retention/delete controls; safely include scoped assessment metadata only when authorized. |
 | Retrieval | SHA-256 source validation, manifest-driven cache invalidation, BM25-style relevance, bilingual synonym expansion, source diversification | Semantic embeddings, vector/hybrid retrieval, gold-standard evaluation and document intelligence. |
 | Regulatory review | 18 publisher register entries; internal review status, version, effective date, scope and history keyed to the exact local digest; superseded/needs-revision copies excluded from retrieval per organization | Full official source texts and amendments; expert validation; automated publisher change detection with human approval. |
