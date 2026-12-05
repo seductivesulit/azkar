@@ -15,6 +15,9 @@ export const NAV_GROUPS: NavGroup[] = [
     title: "Overview",
     items: [
       { href: "/command-centre", label: "Command Centre", icon: "LayoutDashboard" },
+      { href: "/regulatory", label: "Regulatory Library", icon: "BookOpen" },
+      { href: "/team-compliance", label: "Team & Maintenance", icon: "Users" },
+      { href: "/simulator", label: "Audit Simulator", icon: "ClipboardCheck" },
       { href: "/academy", label: "Learning Academy", icon: "BookOpen" },
       { href: "/intelligence", label: "AI Intelligence", icon: "CircleHelp" },
       { href: "/preparation", label: "Preparation & Mock Audit", icon: "ClipboardCheck" },

@@ -5,10 +5,12 @@ import path from "node:path";
 import {spawn} from "node:child_process";
 import JSZip from "jszip";
 import {createHash} from "node:crypto";
+import {PrismaClient} from "@prisma/client";
 
 const temp=mkdtempSync(path.join(tmpdir(),"taqyid-prep-test-"));
 const db=path.join(temp,"test.db");copyFileSync(path.resolve(process.env.AZKAR_TEST_FIXTURE_DB||"prisma/dev.db"),db);
 const knowledge=path.join(temp,"knowledge");mkdirSync(knowledge);const fixture="# UNIT 1 - Test training\nSynthetic receiving control exercise.\n# UNIT 2 - Evidence review\nSynthetic traceability scenario.";writeFileSync(path.join(knowledge,"fixture.txt"),fixture);writeFileSync(path.join(knowledge,"manifest.json"),JSON.stringify([{id:"fixture",title:"Synthetic training",file:"fixture.txt",kind:"training",url:"",sha256:createHash("sha256").update(fixture).digest("hex"),bytes:Buffer.byteLength(fixture),reviewStatus:"test",ingestedAt:"2026-01-01"}]));
+const fixturePrisma=new PrismaClient({datasourceUrl:"file:"+db.replaceAll("\\","/")});const adminFixture=await fixturePrisma.users.findUnique({where:{email:"demo-admin@demo.taqyid.local"},select:{id:true,organizationId:true}});const auditorFixture=await fixturePrisma.users.findUnique({where:{email:"demo-auditor@demo.taqyid.local"},select:{id:true,organizationId:true}});assert(adminFixture?.organizationId&&adminFixture.organizationId===auditorFixture?.organizationId);const fixtureDocument=await fixturePrisma.documents.create({data:{organizationId:adminFixture.organizationId,name:"SYNTHETIC TEST EVIDENCE",fileUrl:"https://example.test/synthetic.pdf",isTemplate:false,approvalStatus:"APPROVED",approvedAt:new Date()}});await fixturePrisma.$disconnect();
 const port=3219,base="http://127.0.0.1:"+port;
 const child=spawn(process.execPath,[path.resolve("node_modules/next/dist/bin/next"),"start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,DATABASE_URL:"file:"+db.replaceAll("\\","/"),NODE_ENV:"production",AZKAR_KNOWLEDGE_DIR:knowledge},stdio:["ignore","pipe","pipe"],windowsHide:true});
 let log="";child.stdout.on("data",b=>log+=b);child.stderr.on("data",b=>log+=b);
@@ -57,7 +59,32 @@ try{
   assert((await req("/api/azkar/command").then(r=>r.json())).tasks.some(t=>t.id===task.id&&t.status==="done"));
   for(const f of ["docx","xlsx","pdf"]){r=await req("/api/preparation/export?"+caseQuery+"&template=application&format="+f);assert.equal(r.status,200,await r.clone().text());assert((await r.arrayBuffer()).byteLength>100);}
   assert(czip.file("document-studio/management-system.docx"));assert(czip.file("document-studio/capa.docx"));
+  assert.equal((await req("/simulator")).status,200);assert.equal((await req("/team-compliance")).status,200);assert.equal((await req("/regulatory")).status,200);
+  const post=async(url,body)=>req(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  r=await post("/api/azkar/simulations",{kind:"audit",scheme:"logistics",track:"executive",level:"advanced",title:"Synthetic audit"});assert.equal(r.status,201,await r.clone().text());const sim=await r.json();assert(sim.questions.length>=14);assert(sim.questions.every(q=>!("correct" in q)));
+  r=await post("/api/azkar/simulations?id="+sim.id,{revision:0,responses:{},finish:true});assert.equal(r.status,400);
+  const answers=Object.fromEntries(sim.questions.map(q=>[q.id,{choice:0,evidence:"Synthetic exercise",notes:""}]));
+  r=await post("/api/azkar/simulations?id="+sim.id,{revision:0,responses:answers,finish:false});assert.equal(r.status,200);const draft=await r.json();assert.equal(draft.revision,1);assert.equal(draft.result,null);
+  r=await post("/api/azkar/simulations?id="+sim.id,{revision:1,responses:answers,finish:true});assert.equal(r.status,200,await r.clone().text());const finished=await r.json();assert.equal(finished.status,"completed");assert(finished.result.criticalErrors>0);
+  assert.equal((await post("/api/azkar/simulations?id="+sim.id,{revision:2,responses:answers,finish:false})).status,409);
+  const rb=await req("/api/azkar/regulatory").then(r=>r.json());assert(rb.publishers.length>=15);const source=rb.sources.find(s=>s.id==="fixture");assert(source);
+  r=await post("/api/azkar/regulatory",{sourceId:"fixture",sha256:"0".repeat(64),status:"reviewed",version:"test",effectiveDate:"",scope:"Synthetic",note:"Synthetic review"});assert.equal(r.status,400);
+  r=await post("/api/azkar/regulatory",{sourceId:"fixture",sha256:source.sha256,status:"reviewed",version:"test",effectiveDate:"",scope:"Synthetic",note:"Synthetic review"});assert.equal(r.status,201,await r.clone().text());
+  assert.equal((await req("/api/azkar/regulatory").then(r=>r.json())).sources.find(s=>s.id==="fixture").reviewStatus,"reviewed");
+  const team=await req("/api/azkar/team").then(r=>r.json());assert(team.canAssign);assert(team.members.some(m=>m.id===auditorFixture.id));
+  r=await post("/api/azkar/team",{title:"Synthetic CAPA",category:"CAPA",ownerId:adminFixture.id,reviewerId:auditorFixture.id,priority:"critical",dueDate:"2026-12-31",dependencyId:""});assert.equal(r.status,201,await r.clone().text());const teamTask=await r.json();
+  const taskUrl="/api/azkar/team?id="+teamTask.id;
+  assert.equal((await post(taskUrl,{action:"submit",revision:0,evidenceId:"invalid",evidenceNote:"Test"})).status,400);
+  r=await post(taskUrl,{action:"submit",revision:0,evidenceId:fixtureDocument.id,evidenceNote:"Synthetic evidence only"});assert.equal(r.status,200,await r.clone().text());assert.equal((await r.json()).status,"submitted");
+  assert.equal((await post(taskUrl,{action:"approve",revision:1,note:"Self review"})).status,403);
+  assert.equal((await req("/api/azkar/team?maintenance=1")).status,200);
   await login("demo-auditor@demo.taqyid.local");
+  assert.equal((await req("/api/azkar/simulations?id="+sim.id)).status,404);
+  assert.equal((await post("/api/azkar/regulatory",{sourceId:"fixture",sha256:source.sha256,status:"reviewed",version:"test",scope:"Test",note:"Test"})).status,403);
+  r=await post(taskUrl,{action:"approve",revision:1,note:"Synthetic evidence verified"});assert.equal(r.status,200,await r.clone().text());assert.equal((await r.json()).status,"approved");
+  assert((await req(taskUrl).then(r=>r.json())).some(e=>e.action==="approve"));
+  console.log("PASS persistent simulation, server scoring, review conflict and user isolation; regulatory version review; independent team approval and maintenance");
+
   assert.equal((await req("/api/azkar/learning").then(r=>r.json()))[0].completed,0);
   assert(!(await req("/api/azkar/command").then(r=>r.json())).tasks.some(t=>t.id===task.id));
   assert.equal((await req("/api/azkar/command",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({id:task.id,status:"open"})})).status,404);
