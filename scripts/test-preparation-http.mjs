@@ -130,6 +130,24 @@ try{
   const updateRecurring=async status=>req("/api/azkar/command",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({id:recurring.id,status})});assert.equal((await updateRecurring("done")).status,200);assert.equal((await updateRecurring("open")).status,200);assert.equal((await updateRecurring("done")).status,200);
   const nextTasks=(await req("/api/azkar/command").then(x=>x.json())).tasks.filter(t=>t.title==="Synthetic recurring review"&&t.dueDate==="2028-02-29");assert.equal(nextTasks.length,1);assert.equal(nextTasks[0].cadence,"monthly");
   assert.equal((await req("/notifications")).status,200);const noticeList=await req("/api/azkar/notifications").then(x=>x.json());const notice=noticeList.find(x=>x.title==="Synthetic recurring review");assert(notice&&!notice.read);assert.equal((await post("/api/azkar/notifications",{ids:[notice.id]})).status,200);assert((await req("/api/azkar/notifications").then(x=>x.json())).find(x=>x.id===notice.id).read);assert.equal((await post("/api/azkar/notifications",{ids:["0".repeat(64)]})).status,400);const calendar=await req("/api/azkar/notifications?format=ics");assert.equal(calendar.status,200);assert((await calendar.text()).includes("DTSTART;VALUE=DATE:20280229"));console.log("PASS recurring action, leap-year scheduling, idempotent completion, notifications and calendar");
+  assert.equal((await req("/controlled-documents")).status,200);
+  const docApi="/api/azkar/controlled-documents";
+  const df=new FormData();df.append("requirementId","AZ-logistics-1");df.append("file",new Blob(["%PDF-1.4\nControlled synthetic evidence\n%%EOF"],{type:"application/pdf"}),"controlled.pdf");
+  r=await req("/api/preparation/evidence?"+caseQuery,{method:"POST",body:df});assert.equal(r.status,201);const docFile=await r.json();
+  assert.equal((await post(docApi,{caseId:named.id,templateId:"policy",reviewerId:adminFixture.id})).status,400);
+  r=await post(docApi,{caseId:named.id,templateId:"policy",reviewerId:auditorFixture.id});assert.equal(r.status,201,await r.clone().text());let cd=await r.json();const docUrl=docApi+"?id="+cd.id;
+  assert.equal((await post(docUrl,{action:"submit",version:0})).status,400);
+  r=await post(docUrl,{action:"save",version:0,title:"Synthetic controlled policy",applicant:"CASE TEST",premises:"Synthetic site",source:"Synthetic test clause",rows:[["Test policy","Scope","Team","Pending",""]],fileIds:[docFile.id]});assert.equal(r.status,200,await r.clone().text());cd=await r.json();
+  assert.equal((await post(docUrl,{action:"save",version:0})).status,409);
+  r=await post(docUrl,{action:"submit",version:cd.version});assert.equal(r.status,200);cd=await r.json();
+  assert.equal((await post(docUrl,{action:"approve",version:cd.version,note:"Self approval"})).status,403);
+  await login("demo-auditor@demo.taqyid.local");assert.equal((await req(docUrl+"&file="+docFile.id)).status,200);assert.equal((await req(docUrl+"&file="+evidence.id)).status,404);
+  r=await post(docUrl,{action:"approve",version:cd.version,note:"Synthetic reviewed evidence"});assert.equal(r.status,200,await r.clone().text());cd=await r.json();assert.equal(cd.state,"approved");
+  await login("demo-admin@demo.taqyid.local");r=await post(docUrl,{action:"publish",version:cd.version});assert.equal(r.status,200);cd=await r.json();assert.equal(cd.state,"published");const issued=cd.version;
+  for(const format of ["docx","xlsx","pdf"]){r=await req(docUrl+"&format="+format);assert.equal(r.status,200,await r.clone().text());assert((await r.arrayBuffer()).byteLength>100);}
+  r=await post(docUrl,{action:"revise",version:issued,note:"Synthetic process change"});assert.equal(r.status,200);cd=await r.json();assert.equal(cd.revision,2);assert.equal(cd.content.approval,null);assert(cd.history.some(h=>h.version===issued&&h.state==="published"));
+  assert.equal((await req(docUrl+"&format=docx&version="+issued)).status,200);
+  console.log("PASS controlled document drafting, independent evidence review, publication, revision history and three export formats");
   const priorCookie=cookie;assert.equal((await req("/api/auth/logout",{method:"POST"})).status,200);cookie=priorCookie;assert.equal((await req("/api/auth/me")).status,401);console.log("PASS server-side logout revocation");
 }catch(e){console.error(e,log);process.exitCode=1;}
 finally{child.kill();await pause(1000);try{rmSync(temp,{recursive:true,force:true});}catch(e){console.warn("Temporary test database cleanup failed",e.message);}}

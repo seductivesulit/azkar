@@ -49,6 +49,7 @@ export const NAV_GROUPS: NavGroup[] = [
   {
     title: "Resources",
     items: [
+      { href: "/controlled-documents", label: "Controlled Document Studio", icon: "FileText" },
       { href: "/documents", label: "Documents", icon: "FileText" },
       { href: "/personnel", label: "Workers", icon: "Users" },
     ],
