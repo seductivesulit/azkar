@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import {safeInternalPath} from "@/lib/domain/safe-navigation";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Alert, Button, Card, CardContent, CardHeader, CardTitle, Input, Label } from "@/components/ui/primitives";
@@ -13,7 +14,7 @@ export function LoginForm() {
   const [error, setError] = useState<string | null>(null);
   const [pending, setPending] = useState(false);
 
-  const redirectTo = searchParams.get("redirectTo") ?? "/dashboard";
+  const redirectTo = safeInternalPath(searchParams.get("redirectTo"));
 
   const submit = async (event: React.FormEvent) => {
     event.preventDefault();

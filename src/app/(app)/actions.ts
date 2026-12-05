@@ -11,6 +11,7 @@ import {
   updateResourceRecord,
 } from "@/lib/data/registry";
 import { RESOURCE_PERMISSIONS } from "@/config/resources";
+import {safeInternalPath} from "@/lib/domain/safe-navigation";
 
 export interface CreateResourceState {
   error: string | null;
@@ -40,6 +41,8 @@ function assertPermission(role: string, resourceKey: string, action: "create" | 
  */
 async function resolveParentValues(
   formData: FormData,
+  resourceKey:string,
+  role:string,
   organizationId: string,
   userId: string
 ): Promise<Record<string, string | null>> {
@@ -47,7 +50,8 @@ async function resolveParentValues(
   const parentId = formData.get("parentId");
   const childFilterKey = formData.get("childFilterKey");
 
-  if (!parentResourceKey || !parentId || !childFilterKey) return {};
+  if (!parentResourceKey && !parentId && !childFilterKey) return {};
+  if(parentResourceKey!=="audits"||childFilterKey!=="auditId"||typeof parentId!=="string"||!["auditChecklists","ncrs"].includes(resourceKey)||!can(role,"audits:view"))throw Error("Invalid parent relation");
 
   const parent = await loadResourceRow(
     String(parentResourceKey),
@@ -67,7 +71,7 @@ export async function createResourceAction(
   const { user, organizationId, role } = await requireUser();
 
   const resourceKey = String(formData.get("resourceKey") ?? "");
-  const returnPath = String(formData.get("returnPath") ?? "/dashboard");
+  const returnPath = safeInternalPath(String(formData.get("returnPath") ?? "/dashboard"));
   const values = collectValues(formData, [
     "resourceKey",
     "returnPath",
@@ -79,7 +83,7 @@ export async function createResourceAction(
 
   try {
     assertPermission(role, resourceKey, "create");
-    const extraValues = await resolveParentValues(formData, organizationId, user.id);
+    const extraValues = await resolveParentValues(formData, resourceKey, role, organizationId, user.id);
     await createResourceRecord({
       resourceKey,
       organizationId,
@@ -105,7 +109,7 @@ export async function updateResourceAction(
 
   const resourceKey = String(formData.get("resourceKey") ?? "");
   const recordId = String(formData.get("recordId") ?? "");
-  const returnPath = String(formData.get("returnPath") ?? "/dashboard");
+  const returnPath = safeInternalPath(String(formData.get("returnPath") ?? "/dashboard"));
   const values = collectValues(formData, ["resourceKey", "returnPath", "recordId"]);
 
   try {
@@ -132,7 +136,7 @@ export async function archiveResourceAction(formData: FormData): Promise<void> {
 
   const resourceKey = String(formData.get("resourceKey") ?? "");
   const recordId = String(formData.get("recordId") ?? "");
-  const returnPath = String(formData.get("returnPath") ?? "/dashboard");
+  const returnPath = safeInternalPath(String(formData.get("returnPath") ?? "/dashboard"));
 
   assertPermission(role, resourceKey, "archive");
   await archiveResourceRecord({

@@ -7,6 +7,7 @@ const AUDIENCE = "taqyid-web";
 
 export interface AccessTokenClaims {
   sub: string;
+  exp?: number;
   email: string;
   role: string;
   organization_id: string | null;
@@ -56,10 +57,13 @@ export async function verifyAccessToken(token: string): Promise<AccessTokenClaim
     const { payload } = await jwtVerify(token, signingKey(), {
       issuer: ISSUER,
       audience: AUDIENCE,
+      algorithms: [ALGORITHM],
+      requiredClaims: ["sub", "exp", "iat"],
     });
     if (!payload.sub) throw new InvalidTokenError("Access token has no subject");
     return {
       sub: payload.sub,
+      exp: payload.exp,
       email: String(payload.email ?? ""),
       role: String(payload.role ?? "COMPANY_USER"),
       organization_id: payload.organization_id ? String(payload.organization_id) : null,

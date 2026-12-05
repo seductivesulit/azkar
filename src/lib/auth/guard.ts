@@ -18,7 +18,7 @@ export async function getAuthenticatedContext(): Promise<AuthenticatedContext | 
   if (resolution.status !== "authenticated") return null;
 
   const user = await prisma.users.findUnique({ where: { id: resolution.session.claims.sub } });
-  if (!user || user.isActive === false) return null;
+  if (!user || user.isActive === false || user.deletedAt !== null) return null;
 
   return {
     user,
@@ -80,7 +80,7 @@ export async function requireApiUser(): Promise<
   }
 
   const user = await prisma.users.findUnique({ where: { id: resolution.session.claims.sub } });
-  if (!user || user.isActive === false) {
+  if (!user || user.isActive === false || user.deletedAt !== null) {
     return {
       status: "unauthorized",
       clearCookie: false,

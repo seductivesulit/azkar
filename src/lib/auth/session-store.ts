@@ -10,7 +10,7 @@ export interface RefreshSessionRecord {
   revokedAt: Date | null;
 }
 
-const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 400;
+const REFRESH_TOKEN_TTL_SECONDS = 60 * 60 * 24 * 30;
 
 export function createRefreshToken(): string {
   return `${randomUUID()}.${randomUUID().replace(/-/g, "")}`;
@@ -59,14 +59,13 @@ export async function rotateRefreshSession(
   previous: RefreshSessionRecord,
   nextToken: string
 ): Promise<RefreshSessionRecord> {
-  const next = await storeRefreshSession(previous.userId, nextToken);
-  await prisma.$executeRawUnsafe(
-    `UPDATE "TqyidRefreshSession" SET "revokedAt" = ?, "rotatedTo" = ? WHERE "id" = ?`,
-    new Date().toISOString(),
-    next.id,
-    previous.id
-  );
-  return next;
+  const now=new Date(),id=randomUUID(),expiresAt=previous.expiresAt;
+  return prisma.$transaction(async tx=>{
+    const changed=await tx.$executeRaw`UPDATE "TqyidRefreshSession" SET "revokedAt"=${now.toISOString()},"rotatedTo"=${id} WHERE "id"=${previous.id} AND "userId"=${previous.userId} AND "revokedAt" IS NULL AND "expiresAt">${now.toISOString()}`;
+    if(changed!==1)throw new Error("Refresh session already used or expired");
+    await tx.$executeRaw`INSERT INTO "TqyidRefreshSession" ("id","userId","tokenHash","issuedAt","expiresAt") VALUES (${id},${previous.userId},${hashToken(nextToken)},${now.toISOString()},${expiresAt.toISOString()})`;
+    return {id,userId:previous.userId,issuedAt:now,expiresAt,revokedAt:null};
+  });
 }
 
 export async function revokeRefreshSession(token: string): Promise<void> {

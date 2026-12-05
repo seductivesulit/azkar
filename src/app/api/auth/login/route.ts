@@ -21,12 +21,12 @@ export async function POST(request: NextRequest) {
   const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
 
-  if (!email || !password) {
+  if (!email || email.length>254 || !password || password.length>1024) {
     return NextResponse.json({ error: "INVALID_PAYLOAD" }, { status: 400 });
   }
 
   const user = await prisma.users.findFirst({ where: { email } });
-  if (!user || user.isActive === false) {
+  if (!user || user.isActive === false || user.deletedAt !== null) {
     return NextResponse.json({ error: "INVALID_CREDENTIALS" }, { status: 401 });
   }
 

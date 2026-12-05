@@ -119,5 +119,6 @@ try{
   assert.equal((await req("/api/preparation/evidence?mode=practice").then(x=>x.json())).some(x=>x.id===evidence.id),false);
   assert.equal((await req("/api/preparation/export?mode=practice&format=zip")).status,403);
   console.log("PASS authentication, page render, revision conflict, mode isolation, user isolation, evidence upload, export permissions and ZIP attachment");
+  const priorCookie=cookie;assert.equal((await req("/api/auth/logout",{method:"POST"})).status,200);cookie=priorCookie;assert.equal((await req("/api/auth/me")).status,401);console.log("PASS server-side logout revocation");
 }catch(e){console.error(e,log);process.exitCode=1;}
 finally{child.kill();await pause(1000);try{rmSync(temp,{recursive:true,force:true});}catch(e){console.warn("Temporary test database cleanup failed",e.message);}}

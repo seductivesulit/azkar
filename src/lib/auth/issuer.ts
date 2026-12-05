@@ -88,31 +88,30 @@ export type RefreshOutcome =
  * identity provider, the API route refreshes the stored refresh token and
  * re-issues the cookie. The refresh token rotates on every refresh.
  */
-export async function refreshSessionIfNeeded(envelope: SessionEnvelope): Promise<RefreshOutcome> {
-  const secondsRemaining = envelope.expires_at - Math.floor(Date.now() / 1000);
+export async function refreshSessionIfNeeded(envelope: SessionEnvelope,user:Users,verifiedExpiry:number): Promise<RefreshOutcome> {
+  const secondsRemaining = verifiedExpiry - Math.floor(Date.now() / 1000);
   if (secondsRemaining > REFRESH_WINDOW_SECONDS) {
     return { status: "not_needed", envelope };
   }
 
   const stored = await findRefreshSession(envelope.refresh_token);
-  if (!stored) return { status: "failed", reason: "refresh_token_not_found" };
+  if (!stored || stored.userId!==user.id) return { status: "failed", reason: "refresh_token_not_found" };
   if (stored.revokedAt) return { status: "failed", reason: "refresh_token_revoked" };
   if (stored.expiresAt.getTime() < Date.now()) return { status: "failed", reason: "refresh_token_expired" };
 
   const issuedAt = Math.floor(Date.now() / 1000);
-  const organizationId = envelope.user?.user_metadata?.organization_id;
   const accessToken = await signAccessToken(
     {
       sub: stored.userId,
-      email: envelope.user?.email ?? "",
-      role: envelope.user?.role ?? "COMPANY_USER",
-      organization_id: typeof organizationId === "string" ? organizationId : null,
+      email: user.email ?? "",
+      role: user.role ?? "COMPANY_USER",
+      organization_id: user.organizationId,
     },
     issuedAt
   );
 
   const nextRefreshToken = createRefreshToken();
-  await rotateRefreshSession(stored, nextRefreshToken);
+  try{await rotateRefreshSession(stored, nextRefreshToken);}catch{return {status:"failed",reason:"refresh_conflict"};}
 
   return {
     status: "refreshed",
@@ -122,7 +121,7 @@ export async function refreshSessionIfNeeded(envelope: SessionEnvelope): Promise
       expires_in: accessTokenTtlSeconds(),
       expires_at: issuedAt + accessTokenTtlSeconds(),
       refresh_token: nextRefreshToken,
-      ...(envelope.user ? { user: envelope.user } : {}),
+      user: toSessionUser(user,new Date(issuedAt*1000).toISOString()),
     },
   };
 }

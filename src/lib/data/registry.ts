@@ -45,6 +45,7 @@ function buildWhere(
   if (resource.softDeleteField) where[resource.softDeleteField] = null;
 
   for (const [key, value] of Object.entries(filter ?? {})) {
+    if (["organizationId","userId","id","AND","OR","NOT"].includes(key)||key===resource.softDeleteField) continue;
     if (key === "scheduled") {
       if (value === true) where.scheduledDate = { not: null };
       continue;
@@ -152,6 +153,8 @@ export async function createResourceRecord(input: CreateRecordInput): Promise<Ro
 
   for (const [key, raw] of Object.entries(input.extraValues ?? {})) {
     if (raw === null || raw === undefined || raw === "") continue;
+    if(key!=="auditId"||!["auditChecklists","ncrs"].includes(resource.key))throw Error("Invalid parent relation");
+    const parent=await prisma.audits.findFirst({where:{id:raw,organizationId:input.organizationId,archivedAt:null},select:{id:true}});if(!parent)throw Error("Parent record unavailable");
     data[key] = raw;
   }
 

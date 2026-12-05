@@ -104,6 +104,7 @@ export function decodeSessionEnvelope(value: string | undefined | null): Envelop
     }
   }
 
+  if (typeof candidate.access_token !== "string" || typeof candidate.refresh_token !== "string" || typeof candidate.expires_at !== "number" || !Number.isFinite(candidate.expires_at) || candidate.access_token.length > 8192 || candidate.refresh_token.length > 512) return {status:"malformed",reason:"invalid_field_type"};
   return { status: "ok", envelope: candidate as unknown as SessionEnvelope };
 }
 
@@ -163,6 +164,9 @@ export async function resolveSession(): Promise<SessionResolution> {
 
   try {
     const claims = await verifyAccessToken(decoded.envelope.access_token);
+    const {findRefreshSession}=await import("./session-store");
+    const stored=await findRefreshSession(decoded.envelope.refresh_token);
+    if(!stored||stored.userId!==claims.sub||stored.revokedAt||stored.expiresAt.getTime()<=Date.now())return {status:"invalid_token",reason:"inactive_session"};
     return { status: "authenticated", session: { envelope: decoded.envelope, claims } };
   } catch (error) {
     const reason = error instanceof InvalidTokenError ? error.message : "token_verification_failed";
