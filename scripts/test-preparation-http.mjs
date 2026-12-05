@@ -119,6 +119,13 @@ try{
   assert.equal((await req("/api/preparation/evidence?mode=practice").then(x=>x.json())).some(x=>x.id===evidence.id),false);
   assert.equal((await req("/api/preparation/export?mode=practice&format=zip")).status,403);
   console.log("PASS authentication, page render, revision conflict, mode isolation, user isolation, evidence upload, export permissions and ZIP attachment");
+  await login("demo-admin@demo.taqyid.local");
+  const aiBody={persona:"knowledge",language:"en",difficulty:"beginner",question:"zzqvvxyzz",confirmExternal:true,saveConversation:true};
+  r=await post("/api/azkar/ai",aiBody);assert.equal(r.status,200,await r.clone().text());const savedChat=(await r.json()).conversation;assert(savedChat?.id&&savedChat.revision===1);
+  const chatUrl="/api/azkar/conversations?id="+savedChat.id;assert.equal((await req(chatUrl).then(x=>x.json())).turns.length,1);
+  r=await post("/api/azkar/ai",{...aiBody,threadId:savedChat.id,threadRevision:0});assert.equal(r.status,409);
+  await login("demo-auditor@demo.taqyid.local");assert.equal((await req(chatUrl)).status,404);assert.equal((await req(chatUrl,{method:"DELETE"})).status,404);
+  await login("demo-admin@demo.taqyid.local");assert.equal((await req(chatUrl,{method:"DELETE"})).status,200);assert.equal((await req(chatUrl)).status,404);console.log("PASS opt-in AI history, ownership, revision conflicts and deletion");
   const priorCookie=cookie;assert.equal((await req("/api/auth/logout",{method:"POST"})).status,200);cookie=priorCookie;assert.equal((await req("/api/auth/me")).status,401);console.log("PASS server-side logout revocation");
 }catch(e){console.error(e,log);process.exitCode=1;}
 finally{child.kill();await pause(1000);try{rmSync(temp,{recursive:true,force:true});}catch(e){console.warn("Temporary test database cleanup failed",e.message);}}
