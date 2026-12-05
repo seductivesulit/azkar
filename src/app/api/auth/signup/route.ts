@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
+import {isSameOrigin} from "@/lib/api/preparation-origin";
+import {permitAuthAttempt} from "@/lib/auth/throttle";
 import { issueSessionForUser } from "@/lib/auth/issuer";
 import { setSessionCookie } from "@/lib/auth/session";
 import { setCredential } from "@/lib/auth/credential-store";
@@ -26,6 +28,8 @@ function slugify(value: string): string {
 }
 
 export async function POST(request: NextRequest) {
+  if(!isSameOrigin(request))return NextResponse.json({error:"FORBIDDEN_ORIGIN"},{status:403});
+  if(Number(request.headers.get("content-length")||0)>16384)return NextResponse.json({error:"PAYLOAD_TOO_LARGE"},{status:413});
   let body: SignupBody;
   try {
     body = (await request.json()) as SignupBody;
@@ -41,10 +45,11 @@ export async function POST(request: NextRequest) {
   const industrySize =
     body.industrySize === "SMALL_INDUSTRY_IHCS" ? "SMALL_INDUSTRY_IHCS" : "LARGE_INDUSTRY_HAS";
 
-  if (!organizationName || !name || !email || password.length < 8) {
+  if (!organizationName || organizationName.length>200 || !name || name.length>150 || country.length>100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length>254 || password.length < 8 || password.length>1024) {
     return NextResponse.json({ error: "INVALID_PAYLOAD" }, { status: 400 });
   }
 
+  if(!await permitAuthAttempt("signup-total","all",30)||!await permitAuthAttempt("signup",email,5))return NextResponse.json({error:"TRY_LATER"},{status:429});
   const existing = await prisma.users.findFirst({ where: { email } });
   if (existing) {
     return NextResponse.json({ error: "EMAIL_TAKEN" }, { status: 409 });

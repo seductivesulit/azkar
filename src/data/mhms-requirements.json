@@ -24,7 +24,7 @@
     "key": "HALAL_EXECUTIVE_QUALIFICATIONS",
     "document": "MHMS2020",
     "clause": "§5(3)(a)",
-    "titre": "Kelayakan Eksekutif Halal (Muslim, warganegara, jawatan tetap, diploma halal, sijil HPB)",
+    "titre": "Kelayakan Eksekutif Halal: Muslim, warganegara Malaysia tertakluk MPPHM, jawatan tetap, Diploma Pengurusan Halal atau setaraf ATAU pengalaman pengurusan halal sekurang-kurangnya lima tahun, dan sijil Eksekutif Halal daripada PLH berdaftar HPB.",
     "kind": "REGULATORY"
   },
   {
@@ -101,8 +101,8 @@
   {
     "key": "INTERNAL_AUDIT_CERTIFICATION",
     "document": "MHMS2020",
-    "clause": "§5(5)(c)",
-    "titre": "Juruaudit halal dalaman — mesti ada Sijil Internal Halal Auditing daripada PLH berdaftar di bawah HPB",
+    "clause": "§5(5)(c), (j)",
+    "titre": "Juruaudit dalaman: Sijil Internal Halal Auditing ATAU Sijil Eksekutif Halal daripada PLH berdaftar HPB. Juruaudit pihak ketiga: Sijil Internal Halal Auditing.",
     "kind": "REGULATORY"
   },
   {
@@ -131,9 +131,9 @@
     "key": "INTERNAL_AUDIT_BEST_PRACTICE_2PER_YEAR",
     "document": "MHMS2020",
     "clause": "Lampiran D",
-    "titre": "Bonne pratique : 2 audits/an (S1+S2) — Lampiran D SOP ; minimum légal = §5(5)(b) = 1/an",
+    "titre": "Contoh amalan audit tambahan; minimum MHMS 2020 ialah sekali setahun bagi setiap cawangan/rangkaian premis (§5(5)(b)).",
     "lampiran": "Lampiran D",
-    "kind": "REGULATORY"
+    "kind": "GUIDANCE"
   },
   {
     "key": "HALAL_RISK_CONTROL",
@@ -159,16 +159,16 @@
   {
     "key": "HCP_DETERMINATION",
     "document": "MHMS2020",
-    "clause": "§5(6), Penentuan HCP",
-    "titre": "Penentuan Halal Control Point (HCP)",
+    "clause": "§5(6.1)",
+    "titre": "Penentuan HCP berdasarkan carta alir pemprosesan/perkhidmatan dan pelan lantai.",
     "lampiran": "Lampiran G",
     "kind": "REGULATORY"
   },
   {
     "key": "HALAL_RISK_PLAN",
     "document": "MHMS2020",
-    "clause": "§5(6), Pelan Pengurusan Risiko Halal",
-    "titre": "Pelan Pengurusan Risiko Halal",
+    "clause": "§5(6.2)",
+    "titre": "Pelan pengurusan risiko halal berasaskan HCP, risiko, mekanisme kawalan, pembetulan dan rekod.",
     "lampiran": "Lampiran H",
     "kind": "REGULATORY"
   },
@@ -208,7 +208,7 @@
     "key": "HALAL_TRAINING_FREQUENCY",
     "document": "MHMS2020",
     "clause": "§5(8)(d)",
-    "titre": "Latihan kesedaran halal — sekurang-kurangnya setiap 3 tahun kepada semua pekerja",
+    "titre": "Latihan kesedaran halal sekurang-kurangnya setiap tiga tahun kepada pekerja yang terlibat dalam pemprosesan dan/atau perkhidmatan.",
     "kind": "REGULATORY"
   },
   {
@@ -253,8 +253,8 @@
   {
     "key": "HAS_REVIEW",
     "document": "MHMS2020",
-    "clause": "§5(10)(c)",
-    "titre": "Semakan HAS (HAS Review) — sekurang-kurangnya 1 kali setahun oleh JKHD",
+    "clause": "§5(10)(c)–(d)",
+    "titre": "Semakan HAS sekurang-kurangnya sekali setahun oleh JKHD, melibatkan pengurusan tertinggi; pengesahan dan perakuan bertulis pengurusan tertinggi.",
     "kind": "REGULATORY"
   },
   {
@@ -268,7 +268,7 @@
     "key": "LAB_ANALYSIS",
     "document": "MHMS2020",
     "clause": "§5(11)",
-    "titre": "Analisis Makmal Halal (MyHAC / Jabatan Kimia Malaysia)",
+    "titre": "Analisis makmal jika berkaitan: MyHAC, Jabatan Kimia Malaysia atau makmal panel halal yang dilantik; utamakan produk mengandungi bahan kritikal halal.",
     "kind": "REGULATORY"
   },
   {
@@ -282,7 +282,7 @@
     "key": "SERTU_COMPLIANCE",
     "document": "MHMS2020",
     "clause": "§5(12)(b)",
-    "titre": "Prosedur sertu selari dengan Garis Panduan Sertu Menurut Perspektif Islam (JAKIM)",
+    "titre": "Prosedur sertu selari dengan garis panduan JAKIM serta peraturan MAIN/JAIN.",
     "kind": "REGULATORY"
   },
   {

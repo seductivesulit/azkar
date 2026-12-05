@@ -1,0 +1,55 @@
+name: AZKAR isolated security assessment
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      DATABASE_URL: file:./security-fixture.db
+      SUPABASE_PROJECT_REF: azkar-security-ci
+      SESSION_SIGNING_SECRET: ci-synthetic-security-fixture-not-production-0000000000
+      SESSION_COOKIE_LEGACY_ATTRIBUTES: "false"
+      SEED_ADMIN_EMAIL: demo-admin@demo.taqyid.local
+      SEED_ADMIN_PASSWORD: Demo!2026
+      AZKAR_ALLOW_DEMO_RESET: "1"
+      AZKAR_SEMANTIC: "0"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - run: npm audit --audit-level=low
+      - run: npx prisma generate
+      - run: npx prisma db push
+      - run: npm run db:seed
+      - run: npm run build
+      - name: Authenticated security and workflow regression
+        run: AZKAR_TEST_FIXTURE_DB=prisma/security-fixture.db node scripts/test-preparation-http.mjs
+      - name: Start isolated production build
+        run: |
+          npm start -- -H 127.0.0.1 -p 3220 > /tmp/azkar-security.log 2>&1 &
+          for i in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:3220/api/health; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: OWASP ZAP baseline (synthetic localhost only)
+        run: |
+          mkdir -p security-results
+          chmod 777 security-results
+          docker run --rm --network host -v "$PWD/security-results:/zap/wrk/:rw" ghcr.io/zaproxy/zaproxy:stable zap-baseline.py -t http://127.0.0.1:3220/login -m 1 -r zap.html -J zap.json -I
+      - name: Retain scanner evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: azkar-zap-baseline
+          path: security-results/
+          if-no-files-found: warn

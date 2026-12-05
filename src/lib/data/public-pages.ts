@@ -1,4 +1,6 @@
 import { prisma } from "@/lib/db";
+import {getAuthenticatedContext} from "@/lib/auth/guard";
+import {hashToken} from "@/lib/auth/password";
 
 type Row = Record<string, unknown>;
 
@@ -56,6 +58,7 @@ export interface PublicCertificatePayload {
 export async function loadInvitation(token: string): Promise<InvitationPayload | null> {
   const memberInvitation = await prisma.invitation.findFirst({ where: { token } });
   if (memberInvitation) {
+    if(!memberInvitation.expiresAt||memberInvitation.expiresAt<=new Date()||memberInvitation.acceptedAt)return null;
     return {
       kind: "member",
       email: memberInvitation.email ?? null,
@@ -69,6 +72,7 @@ export async function loadInvitation(token: string): Promise<InvitationPayload |
 
   const organizationInvitation = await prisma.organizationInvitation.findFirst({ where: { token } });
   if (organizationInvitation) {
+    if(!organizationInvitation.expiresAt||organizationInvitation.expiresAt<=new Date()||organizationInvitation.usedAt)return null;
     return {
       kind: "organization",
       email: organizationInvitation.email ?? null,
@@ -103,8 +107,9 @@ export async function loadGuideArticle(slug: string): Promise<GuideArticlePayloa
 export async function loadSharedReadinessReport(
   token: string
 ): Promise<SharedReadinessPayload | null> {
+  const ctx=await getAuthenticatedContext();if(!ctx?.organizationId)return null;
   const report = await prisma.auditReadinessReport.findFirst({
-    where: { OR: [{ id: token }, { reportUrl: { contains: token } }] },
+    where: {id:token,organizationId:ctx.organizationId,archivedAt:null},
   });
   if (!report) return null;
 
@@ -118,7 +123,7 @@ export async function loadSharedReadinessReport(
 }
 
 export async function loadSupplierPortal(token: string): Promise<SupplierPortalPayload | null> {
-  const portalToken = await prisma.supplierPortalToken.findFirst({ where: { tokenHash: token } });
+  const portalToken = await prisma.supplierPortalToken.findFirst({ where: { tokenHash: hashToken(token),revokedAt:null,expiresAt:{gt:new Date()} } });
   if (!portalToken) return null;
 
   const request = portalToken.requestId
@@ -145,8 +150,9 @@ export async function loadSupplierPortal(token: string): Promise<SupplierPortalP
 }
 
 export async function loadPublicCertificate(id: string): Promise<PublicCertificatePayload | null> {
+  const ctx=await getAuthenticatedContext();if(!ctx?.organizationId)return null;
   const certificate = await prisma.certificates.findFirst({
-    where: { OR: [{ id }, { number: id }], archivedAt: null },
+    where: { organizationId:ctx.organizationId, OR: [{ id }, { number: id }], archivedAt: null },
   });
   if (!certificate) return null;
 

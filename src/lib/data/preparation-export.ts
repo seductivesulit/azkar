@@ -82,9 +82,10 @@ async function makePdf(r:Report):Promise<Buffer>{
     doc.end();
   });
 }
-export async function generatePreparation(w:Workspace,mode:Mode,format:Format,evidence: {id:string;requirementId:string;name:string;sha256:string;content:Uint8Array}[]=[] , independentReview?:{revision:number;current:boolean;accepted:number;excluded:number;changes:number;pending:number;highPriorityOpen:number;complete:boolean}|null){
+export async function generatePreparation(w:Workspace,mode:Mode,format:Format,evidence: {id:string;requirementId:string;name:string;sha256:string;content:Uint8Array}[]=[] , independentReview?:{revision:number;current:boolean;accepted:number;excluded:number;changes:number;pending:number;highPriorityOpen:number;complete:boolean}|null,clauseAssurance?:{total:number;validated:number;excluded:number;unresolved:number;complete:boolean}|null){
   const r=report(w,mode);
   if(mode==="application")r.profile.push(["Independent evidence review",independentReview?.current?(independentReview.complete?"Complete for this revision":"Incomplete — "+independentReview.accepted+" accepted, "+independentReview.pending+" pending, "+independentReview.changes+" changes required"):independentReview?"Previous review superseded":"Not assigned"]);
+  if(clauseAssurance)r.profile.push(["Source clause assurance",clauseAssurance.validated+" internally validated, "+clauseAssurance.excluded+" excluded, "+clauseAssurance.unresolved+" unresolved of "+clauseAssurance.total+" candidate regulatory controls; "+(clauseAssurance.complete?"catalogue review complete; current authority requirements still apply":"source validation incomplete")]);
   if(format==="docx")return makeDocx(r);
   if(format==="xlsx")return makeXlsx(r);
   if(format==="pdf")return makePdf(r);
@@ -93,6 +94,6 @@ export async function generatePreparation(w:Workspace,mode:Mode,format:Format,ev
   for(const f of evidence){const name="evidence/"+f.requirementId+"/"+f.id+"-"+f.name;const bytes=Buffer.from(f.content);if(createHash("sha256").update(bytes).digest("hex")!==f.sha256)throw Error("Evidence integrity mismatch");entries[name]=bytes;}
   for(const [name,bytes] of Object.entries(entries))zip.file(name,bytes);
   zip.file("READ-ME.txt",r.label+"\n"+r.notice+"\nEvidence attachments: see manifest.json.\nOfficial portal: https://myehalal.halal.gov.my/");
-  zip.file("manifest.json",JSON.stringify({mode,revision:w.revision,generatedAt:r.generatedAt,internalReview:r.summary,independentReview:independentReview??null,files:Object.entries(entries).map(([name,b])=>({name,sha256:createHash("sha256").update(b).digest("hex"),bytes:b.length}))},null,2));
+  zip.file("manifest.json",JSON.stringify({mode,revision:w.revision,generatedAt:r.generatedAt,internalReview:r.summary,independentReview:independentReview??null,clauseAssurance:clauseAssurance??null,files:Object.entries(entries).map(([name,b])=>({name,sha256:createHash("sha256").update(b).digest("hex"),bytes:b.length}))},null,2));
   return zip.generateAsync({type:"nodebuffer",compression:"DEFLATE"});
 }

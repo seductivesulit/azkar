@@ -63,8 +63,8 @@ export function sessionCookieName(): string {
 }
 
 export function sessionMaxAgeSeconds(): number {
-  const configured = Number(process.env.SESSION_MAX_AGE_SECONDS ?? 34560000);
-  return Number.isFinite(configured) && configured > 0 ? configured : 34560000;
+  const configured = Number(process.env.SESSION_MAX_AGE_SECONDS ?? 2592000);
+  return Number.isFinite(configured) && configured > 0 ? Math.min(configured,2592000) : 2592000;
 }
 
 export function usesLegacyCookieAttributes(): boolean {
@@ -117,7 +117,6 @@ export async function setSessionCookie(envelope: SessionEnvelope): Promise<void>
   const cookieStore = await cookies();
   const maxAge = sessionMaxAgeSeconds();
   const expires = new Date(Date.now() + maxAge * 1000);
-  const legacy = usesLegacyCookieAttributes();
 
   cookieStore.set({
     name: sessionCookieName(),
@@ -126,8 +125,8 @@ export async function setSessionCookie(envelope: SessionEnvelope): Promise<void>
     maxAge,
     expires,
     sameSite: "lax",
-    httpOnly: !legacy,
-    secure: legacy ? false : process.env.NODE_ENV === "production",
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
   });
 }
 

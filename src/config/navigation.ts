@@ -20,6 +20,7 @@ export const NAV_GROUPS: NavGroup[] = [
       { href: "/regulatory", label: "Regulatory Library", icon: "BookOpen" },
       { href: "/team-compliance", label: "Team & Maintenance", icon: "Users" },
       { href: "/simulator", label: "Audit Simulator", icon: "ClipboardCheck" },
+      { href: "/curriculum", label: "Curriculum & Competency", icon: "BookOpen" },
       { href: "/academy", label: "Learning Academy", icon: "BookOpen" },
       { href: "/intelligence", label: "AI Intelligence", icon: "CircleHelp" },
       { href: "/preparation", label: "Preparation & Mock Audit", icon: "ClipboardCheck" },

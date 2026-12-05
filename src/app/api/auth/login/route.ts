@@ -1,5 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { prisma } from "@/lib/db";
+import {isSameOrigin} from "@/lib/api/preparation-origin";
+import {permitAuthAttempt} from "@/lib/auth/throttle";
 import { issueSessionForUser } from "@/lib/auth/issuer";
 import { setSessionCookie } from "@/lib/auth/session";
 import { verifyPassword } from "@/lib/auth/password";
@@ -11,6 +13,8 @@ interface LoginBody {
 }
 
 export async function POST(request: NextRequest) {
+  if(!isSameOrigin(request))return NextResponse.json({error:"FORBIDDEN_ORIGIN"},{status:403});
+  if(Number(request.headers.get("content-length")||0)>16384)return NextResponse.json({error:"PAYLOAD_TOO_LARGE"},{status:413});
   let body: LoginBody;
   try {
     body = (await request.json()) as LoginBody;
@@ -25,6 +29,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "INVALID_PAYLOAD" }, { status: 400 });
   }
 
+  if(!await permitAuthAttempt("login-total","all",300)||!await permitAuthAttempt("login",email,20))return NextResponse.json({error:"TRY_LATER"},{status:429,headers:{"Retry-After":"900"}});
   const user = await prisma.users.findFirst({ where: { email } });
   if (!user || user.isActive === false || user.deletedAt !== null) {
     return NextResponse.json({ error: "INVALID_CREDENTIALS" }, { status: 401 });

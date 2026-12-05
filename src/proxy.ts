@@ -43,7 +43,6 @@ function buildContentSecurityPolicy(nonce: string, isSecureRequest: boolean): st
   const scriptSources = [
     "'self'",
     `'nonce-${nonce}'`,
-    "https://app.posthog.com",
     ...(process.env.NODE_ENV === "development" ? ["'unsafe-eval'"] : []),
   ];
 
@@ -53,7 +52,7 @@ function buildContentSecurityPolicy(nonce: string, isSecureRequest: boolean): st
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' blob: data:",
     "font-src 'self' data:",
-    "connect-src 'self' https://*.ingest.de.sentry.io https://app.posthog.com",
+    "connect-src 'self'",
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",
@@ -101,6 +100,8 @@ export function proxy(request: NextRequest) {
   }
 
   response.headers.set("Content-Security-Policy", policy);
+  if(pathname.startsWith("/api/")||!isPublic(pathname)||pathname.startsWith("/readiness/")||pathname.startsWith("/verify/")||pathname.startsWith("/invite/")||pathname.startsWith("/register/")||pathname.startsWith("/s/"))response.headers.set("Cache-Control","no-store");
+  response.headers.set("Referrer-Policy","no-referrer");
   return response;
 }
 
