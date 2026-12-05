@@ -16,7 +16,7 @@ export const mime:Record<Format,string>={docx:"application/vnd.openxmlformats-of
 export function report(w:Workspace,mode:Mode){
   const label=mode==="practice"?"Mock audit and training":"Halal certification application preparation";
   const summary=evaluate(w);
-  const profile:ReportRow[]=[["Applicant",w.applicant],["Registration",w.registration],["Premises",w.premises],["Scheme",selectedScheme(w.scheme)?.name??w.scheme],["Industry category",w.journey.industrySize],["Business type",w.journey.businessType],["Application type",w.journey.applicationType],["Person in charge",w.journey.picName],["PIC email",w.journey.picEmail],["Logistics scope",w.journey.logisticsScope],["MHMS system",derivePreparationRegime(w.scheme,w.journey)],["Review due date",w.journey.reviewDueDate],["Estimated preparation cost (RM)",w.journey.estimatedCost],["Cost basis",w.journey.costBasis],["Scope",w.scope],["Revision",String(w.revision)],["Internal evidence review",summary.reviewComplete?"Recorded complete":"Incomplete"],["Review coverage",summary.score+"%"],["Open gaps",String(summary.gaps)],["Pending",String(summary.pending)]];
+  const profile:ReportRow[]=[["Applicant",w.applicant],["Registration",w.registration],["Premises",w.premises],["Scheme",selectedScheme(w.scheme)?.name??w.scheme],["Industry category",w.journey.industrySize],["Business type",w.journey.businessType],["Application type",w.journey.applicationType],["Person in charge",w.journey.picName],["PIC email",w.journey.picEmail],["Logistics scope",w.journey.logisticsScope],["MHMS system",derivePreparationRegime(w.scheme,w.journey)],["Review due date",w.journey.reviewDueDate],["Estimated preparation cost (RM)",w.journey.estimatedCost],["Cost basis",w.journey.costBasis],["Scope",w.scope],["Revision",String(w.revision)],["Self-assessment review",summary.reviewComplete?"Recorded complete":"Incomplete"],["Self-assessment coverage",summary.score+"%"],["Open gaps",String(summary.gaps)],["Pending",String(summary.pending)]];
   const headings=["ID","Requirement","Recovered reference","Status","Authoritative source / edition","Evidence reference","CAPA / rationale"];
   const rows=activeCatalogue(w).map(r=>{const c=w.checks[r.id]??blankCheck;return [r.id,r.title,r.document+" "+r.clause,c.status,c.source,c.evidence,c.action];});
   const papers:ReportRow[]=[["Site inspection",w.inspection],["Interviews",w.interview],["Sampling / traceability",w.sampling],["Training and competency",w.training],["Scenario exercise result",JSON.stringify(trainingResult(selectedScheme(w.scheme)?.id??"",w.journey.trainingAnswers))],["Corrective actions and effectiveness",w.corrective]];
@@ -82,8 +82,9 @@ async function makePdf(r:Report):Promise<Buffer>{
     doc.end();
   });
 }
-export async function generatePreparation(w:Workspace,mode:Mode,format:Format,evidence: {id:string;requirementId:string;name:string;sha256:string;content:Uint8Array}[]=[]){
+export async function generatePreparation(w:Workspace,mode:Mode,format:Format,evidence: {id:string;requirementId:string;name:string;sha256:string;content:Uint8Array}[]=[] , independentReview?:{revision:number;current:boolean;accepted:number;excluded:number;changes:number;pending:number;highPriorityOpen:number;complete:boolean}|null){
   const r=report(w,mode);
+  if(mode==="application")r.profile.push(["Independent evidence review",independentReview?.current?(independentReview.complete?"Complete for this revision":"Incomplete — "+independentReview.accepted+" accepted, "+independentReview.pending+" pending, "+independentReview.changes+" changes required"):independentReview?"Previous review superseded":"Not assigned"]);
   if(format==="docx")return makeDocx(r);
   if(format==="xlsx")return makeXlsx(r);
   if(format==="pdf")return makePdf(r);
@@ -92,6 +93,6 @@ export async function generatePreparation(w:Workspace,mode:Mode,format:Format,ev
   for(const f of evidence){const name="evidence/"+f.requirementId+"/"+f.id+"-"+f.name;const bytes=Buffer.from(f.content);if(createHash("sha256").update(bytes).digest("hex")!==f.sha256)throw Error("Evidence integrity mismatch");entries[name]=bytes;}
   for(const [name,bytes] of Object.entries(entries))zip.file(name,bytes);
   zip.file("READ-ME.txt",r.label+"\n"+r.notice+"\nEvidence attachments: see manifest.json.\nOfficial portal: https://myehalal.halal.gov.my/");
-  zip.file("manifest.json",JSON.stringify({mode,revision:w.revision,generatedAt:r.generatedAt,internalReview:r.summary,files:Object.entries(entries).map(([name,b])=>({name,sha256:createHash("sha256").update(b).digest("hex"),bytes:b.length}))},null,2));
+  zip.file("manifest.json",JSON.stringify({mode,revision:w.revision,generatedAt:r.generatedAt,internalReview:r.summary,independentReview:independentReview??null,files:Object.entries(entries).map(([name,b])=>({name,sha256:createHash("sha256").update(b).digest("hex"),bytes:b.length}))},null,2));
   return zip.generateAsync({type:"nodebuffer",compression:"DEFLATE"});
 }
