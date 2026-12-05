@@ -5,6 +5,8 @@ import {can} from "@/lib/domain/rbac";
 import {isMode} from "@/lib/domain/preparation";
 import {loadPreparation} from "@/lib/data/preparation";
 import {formats,mime,generatePreparation,type Format} from "@/lib/data/preparation-export";
+import {generateTemplate} from "@/lib/data/azkar-document-studio";
+import {findTemplate} from "@/lib/domain/azkar-document-templates";
 import {readEvidence} from "@/lib/data/preparation-evidence";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -18,6 +20,8 @@ export async function GET(req:Request){
   try{
     const w=await loadPreparation(r.session.organizationId,r.session.context.user.id,scope);
     if(w.revision===0)return NextResponse.json({error:"Save workspace before exporting"},{status:409});
+    const template=params.get("template");
+    if(template){if(!findTemplate(template)||format==="zip")return NextResponse.json({error:"Invalid document template or format"},{status:400});const bytes=await generateTemplate(w,mode,template,format);return new Response(new Uint8Array(bytes),{headers:{"Content-Type":mime[format],"Content-Disposition":'attachment; filename="AZKAR-'+template+'-r'+w.revision+'.'+format+'"',"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}
     const evidence=format==="zip"?await readEvidence(r.session.organizationId,r.session.context.user.id,scope):[];
     const bytes=await generatePreparation(w,mode,format,evidence);
     const name=(mode==="practice"?"AZKAR-Mock-Audit":"AZKAR-Halal-Application")+"-r"+w.revision+"."+format;

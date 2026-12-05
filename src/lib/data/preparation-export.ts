@@ -1,3 +1,4 @@
+import {generateTemplatePack} from "./azkar-document-studio";
 import {Document,Packer,Paragraph,TextRun,HeadingLevel,Table,TableRow,TableCell,WidthType} from "docx";
 import ExcelJS from "exceljs";
 import PDFDocument from "pdfkit";
@@ -87,8 +88,8 @@ export async function generatePreparation(w:Workspace,mode:Mode,format:Format,ev
   if(format==="xlsx")return makeXlsx(r);
   if(format==="pdf")return makePdf(r);
   const zip=new JSZip();
-  const entries:Record<string,Buffer>={"preparation-report.docx":await makeDocx(r),"requirements-and-index.xlsx":await makeXlsx(r),"preparation-report.pdf":await makePdf(r)};
-  for(const f of evidence){const name="evidence/"+f.requirementId+"/"+f.id+"-"+f.name;entries[name]=Buffer.from(f.content);}
+  const entries:Record<string,Buffer>={"preparation-report.docx":await makeDocx(r),"requirements-and-index.xlsx":await makeXlsx(r),"preparation-report.pdf":await makePdf(r),...await generateTemplatePack(w,mode)};
+  for(const f of evidence){const name="evidence/"+f.requirementId+"/"+f.id+"-"+f.name;const bytes=Buffer.from(f.content);if(createHash("sha256").update(bytes).digest("hex")!==f.sha256)throw Error("Evidence integrity mismatch");entries[name]=bytes;}
   for(const [name,bytes] of Object.entries(entries))zip.file(name,bytes);
   zip.file("READ-ME.txt",r.label+"\n"+r.notice+"\nEvidence attachments: see manifest.json.\nOfficial portal: https://myehalal.halal.gov.my/");
   zip.file("manifest.json",JSON.stringify({mode,revision:w.revision,generatedAt:r.generatedAt,internalReview:r.summary,files:Object.entries(entries).map(([name,b])=>({name,sha256:createHash("sha256").update(b).digest("hex"),bytes:b.length}))},null,2));

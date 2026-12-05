@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
-import {mkdtempSync,rmSync,copyFileSync} from "node:fs";
+import {mkdtempSync,rmSync,copyFileSync,mkdirSync,writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import path from "node:path";
 import {spawn} from "node:child_process";
 import JSZip from "jszip";
+import {createHash} from "node:crypto";
 
 const temp=mkdtempSync(path.join(tmpdir(),"taqyid-prep-test-"));
 const db=path.join(temp,"test.db");copyFileSync(path.resolve(process.env.AZKAR_TEST_FIXTURE_DB||"prisma/dev.db"),db);
+const knowledge=path.join(temp,"knowledge");mkdirSync(knowledge);const fixture="# UNIT 1 - Test training\nSynthetic receiving control exercise.\n# UNIT 2 - Evidence review\nSynthetic traceability scenario.";writeFileSync(path.join(knowledge,"fixture.txt"),fixture);writeFileSync(path.join(knowledge,"manifest.json"),JSON.stringify([{id:"fixture",title:"Synthetic training",file:"fixture.txt",kind:"training",url:"",sha256:createHash("sha256").update(fixture).digest("hex"),bytes:Buffer.byteLength(fixture),reviewStatus:"test",ingestedAt:"2026-01-01"}]));
 const port=3219,base="http://127.0.0.1:"+port;
-const child=spawn(process.execPath,[path.resolve("node_modules/next/dist/bin/next"),"start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,DATABASE_URL:"file:"+db.replaceAll("\\","/"),NODE_ENV:"production"},stdio:["ignore","pipe","pipe"],windowsHide:true});
+const child=spawn(process.execPath,[path.resolve("node_modules/next/dist/bin/next"),"start","-H","127.0.0.1","-p",String(port)],{env:{...process.env,DATABASE_URL:"file:"+db.replaceAll("\\","/"),NODE_ENV:"production",AZKAR_KNOWLEDGE_DIR:knowledge},stdio:["ignore","pipe","pipe"],windowsHide:true});
 let log="";child.stdout.on("data",b=>log+=b);child.stderr.on("data",b=>log+=b);
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 let cookie="";
@@ -43,7 +45,24 @@ try{
   assert.equal((await req("/api/preparation/evidence?mode=application").then(x=>x.json())).some(x=>x.id===caseFile.id),false);
   const cz=await req("/api/preparation/export?"+caseQuery+"&format=zip");assert.equal(cz.status,200,await cz.clone().text());const czip=await JSZip.loadAsync(await cz.arrayBuffer());assert(Object.keys(czip.files).some(k=>k.includes(caseFile.id)));assert(!Object.keys(czip.files).some(k=>k.includes(evidence.id)));
   assert((cz.headers.get("content-disposition")||"").includes("AZKAR"));
+  assert.equal((await req("/academy")).status,200);
+  assert.equal((await req("/command-centre")).status,200);
+  const courses=await req("/api/azkar/learning").then(r=>r.json());assert.equal(courses.length,1);assert.equal(courses[0].units,2);
+  const lesson=await req("/api/azkar/learning?course=fixture").then(r=>r.json());assert.equal(lesson.units.length,2);
+  r=await req("/api/azkar/learning",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({courseId:"fixture",unitId:lesson.units[0].id,completed:true})});assert.equal(r.status,200);
+  assert.equal((await req("/api/azkar/learning").then(r=>r.json()))[0].completed,1);
+  const command=await req("/api/azkar/command").then(r=>r.json());assert(command.cases.some(c=>c.id===named.id));
+  r=await req("/api/azkar/command",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({title:"Synthetic follow-up",dueDate:"2026-12-31",priority:"high"})});assert.equal(r.status,201,await r.clone().text());const task=await r.json();
+  r=await req("/api/azkar/command",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({id:task.id,status:"done"})});assert.equal(r.status,200);
+  assert((await req("/api/azkar/command").then(r=>r.json())).tasks.some(t=>t.id===task.id&&t.status==="done"));
+  for(const f of ["docx","xlsx","pdf"]){r=await req("/api/preparation/export?"+caseQuery+"&template=application&format="+f);assert.equal(r.status,200,await r.clone().text());assert((await r.arrayBuffer()).byteLength>100);}
+  assert(czip.file("document-studio/management-system.docx"));assert(czip.file("document-studio/capa.docx"));
   await login("demo-auditor@demo.taqyid.local");
+  assert.equal((await req("/api/azkar/learning").then(r=>r.json()))[0].completed,0);
+  assert(!(await req("/api/azkar/command").then(r=>r.json())).tasks.some(t=>t.id===task.id));
+  assert.equal((await req("/api/azkar/command",{method:"PATCH",headers:{"content-type":"application/json"},body:JSON.stringify({id:task.id,status:"open"})})).status,404);
+  console.log("PASS Academy, learning progress and task isolation, Command Centre, specialized documents and package");
+
   assert.equal((await req("/api/preparation?"+caseQuery)).status,404);
   assert.equal((await req("/api/preparation/evidence?"+caseQuery)).status,404);
   console.log("PASS case creation, history, milestone persistence, case/mode/user isolation and branded export");
