@@ -3,7 +3,7 @@ import os, tempfile, shutil, subprocess, time, json, urllib.request, sys
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
 base='http://127.0.0.1:3221'
-routes=['/command-centre','/dashboard','/notifications','/forecast','/alerts','/regulatory','/clauses','/academy','/curriculum','/intelligence','/preparation','/simulator','/evidence-review','/controlled-documents','/team-compliance','/audits','/has/policy','/has','/certificates','/products','/suppliers','/raw-materials','/traceability','/documents','/personnel','/calendar','/help','/settings']
+routes=['/command-centre','/dashboard','/notifications','/forecast','/alerts','/regulatory','/knowledge','/clauses','/academy','/curriculum','/intelligence','/preparation','/simulator','/evidence-review','/controlled-documents','/team-compliance','/audits','/has/policy','/has','/certificates','/products','/suppliers','/raw-materials','/traceability','/documents','/personnel','/calendar','/help','/settings']
 with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
  t=Path(tmp); db=t/'fixture.db'; shutil.copyfile(ROOT/'prisma'/'dev.db',db)
  corpus=ROOT/'knowledge'/'azkar'
@@ -39,6 +39,17 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
    for route in routes:
     response=page.goto(base+route,wait_until='domcontentloaded');assert response.status==200,(route,response.status)
     assert page.url.startswith(base+route),page.url
+   page.goto(base+'/knowledge');page.get_by_role('heading',name='Explore the evidence.').wait_for()
+   page.get_by_label('Search the knowledge library').fill('MS 2400-2 warehouse segregation')
+   page.get_by_role('button',name='Search evidence').click()
+   page.get_by_role('heading',name='Source coverage').wait_for(timeout=30000)
+   page.get_by_role('link',name='Open source').first.wait_for()
+   page.screenshot(path=str(output/'knowledge-desktop.png'),full_page=True)
+   page.get_by_role('link',name='Open source').first.click()
+   page.wait_for_url('**/regulatory?source=**')
+   page.get_by_role('heading',name='Source reader').wait_for()
+   page.locator('#source-reader pre').wait_for()
+   page.get_by_label('Source part number').wait_for()
    page.goto(base+'/regulatory');page.get_by_role('heading',name='Regulatory source & version register').wait_for()
    page.get_by_role('button',name='MPPHM Domestik 2020 — base edition',exact=False).wait_for(timeout=30000)
    page.get_by_role('button',name='MPPHM Domestik 2020 — base edition',exact=False).click()
@@ -61,6 +72,12 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
    page.wait_for_url('**/regulatory');page.get_by_role('heading',name='Regulatory source & version register').wait_for()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
    page.screenshot(path=str(output/'regulatory-mobile.png'),full_page=True)
+   page.goto(base+'/knowledge');page.get_by_role('heading',name='Explore the evidence.').wait_for()
+   page.get_by_label('Search the knowledge library').fill('MHMS internal audit')
+   page.get_by_role('button',name='Search evidence').click()
+   page.get_by_role('heading',name='Source coverage').wait_for(timeout=30000)
+   assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+   page.screenshot(path=str(output/'knowledge-mobile.png'),full_page=True)
    auditor=browser.new_context(viewport={'width':1440,'height':900})
    auth=auditor.request.post(base+'/api/auth/login',headers={'origin':base},data={'email':'demo-auditor@demo.taqyid.local','password':'Demo!2026'})
    assert auth.status==200
@@ -69,7 +86,7 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
    assert ap.get_by_role('dialog').get_by_role('link',name='Clause Assurance').count()==1
    auditor.close()
    assert not errors,errors
-   print(json.dumps({'routes':len(routes),'desktopSearch':'passed','mobileNavigation':'passed','sourceReader':'passed','inventory':'passed','academy':'passed','pageErrors':errors,'screenshots':str(output)}))
+   print(json.dumps({'routes':len(routes),'desktopSearch':'passed','mobileNavigation':'passed','sourceReader':'passed','inventory':'passed','academy':'passed','knowledgeExplorer':'passed','citationNavigation':'passed','pageErrors':errors,'screenshots':str(output)}))
    browser.close()
  finally:
   proc.terminate()

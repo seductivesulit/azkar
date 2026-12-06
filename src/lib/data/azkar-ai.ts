@@ -7,7 +7,7 @@ export const personas=["knowledge","compliance","auditor"] as const;
 export type Persona=typeof personas[number];
 const instructions:Record<Persona,string>={knowledge:"Explain sources and distinguish official text, training and recommendations.",compliance:"Prioritize implementation, dependencies, evidence, responsible roles and verification.",auditor:"Conduct mock audit coaching: explain intent, evidence, potential findings and corrective actions; ask a useful follow-up."};
 export async function askAzkar(persona:Persona,question:string,language:"en"|"ms",difficulty:string,context="",org=""){
- const retrieval=await retrieveDetailed((context+" "+question).slice(-5000),6,org?await sourceReviewMap(org):{});const references=retrieval.passages.filter(p=>!["standard-review","preview","ocr-review","licensed-standard","archived"].includes(p.kind)&&!p.source.startsWith("web-reference-"));
+ const retrieval=await retrieveDetailed((context+" "+question).slice(-5000),6,org?await sourceReviewMap(org):{},p=>["official-copy","training","training-reference"].includes(p.kind)&&!p.source.startsWith("web-reference-")&&!p.source.startsWith("local-"));const references=retrieval.passages;
  if(!references.length){const structured:AiAnswer={title:language==="ms"?"Sumber tidak ditemui":"No matching source",summary:language==="ms"?"Nyatakan skim atau topik yang lebih khusus.":"Specify a certification scheme or a more specific topic to search the local knowledge library.",sections:[],table:{heading:"",columns:[],rows:[]},actions:[],uncertainties:[],followUp:[]};return {answer:answerMarkdown(structured),structured,retrievalMode:retrieval.mode,sources:[],model:null,usage:null};}
  const key=process.env.GROQ_API_KEY;if(!key)throw Error("AI_NOT_CONFIGURED");
  const model=process.env.GROQ_MODEL||"openai/gpt-oss-20b",strict=process.env.AZKAR_AI_FORMAT==="strict"&&["openai/gpt-oss-20b","openai/gpt-oss-120b"].includes(model);
@@ -23,6 +23,6 @@ export async function askAzkar(persona:Persona,question:string,language:"en"|"ms
  const structured=useSchema?validateAnswer(JSON.parse(content),references.length):parseProfessionalMarkdown(content,references.length);
  if(data.choices?.[0]?.finish_reason==="length")structured.uncertainties.push("The response reached its output limit. Ask for the remaining detail in a follow-up.");
  return {answer:answerMarkdown(structured),structured,retrievalMode:retrieval.mode,sources:references.map((s,i)=>({number:i+1,...s,text:s.text.slice(0,700)})),model,usage:data.usage?{promptTokens:data.usage.prompt_tokens,completionTokens:data.usage.completion_tokens}:null};
- }catch(e){const code=e instanceof Error?e.message:"";if(useSchema&&(code==="AI_PROVIDER_400"||code.startsWith("AI_INVALID")||code.startsWith("AI_MISSING")||code==="AI_INCOMPLETE_RESPONSE")){console.warn("[azkar-ai] structured mode fallback",code);continue;}throw e;}
+ }catch(e){const code=e instanceof Error?e.message:"";if(useSchema&&(code==="AI_PROVIDER_400"||code.startsWith("AI_INVALID")||code.startsWith("AI_MISSING")||code==="AI_INCOMPLETE_RESPONSE"||e instanceof SyntaxError)){console.warn("[azkar-ai] structured mode fallback",code);continue;}throw e;}
  }throw Error("AI_INVALID_FORMAT");
 }

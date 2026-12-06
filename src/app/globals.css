@@ -461,3 +461,12 @@
 .azkar-dialog::backdrop{background:#07160fb3;backdrop-filter:blur(3px)}
 :focus-visible{outline:2px solid #679c80;outline-offset:3px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+
+/* Refined workspace primitives. */
+.azkar-premium-hero{position:relative;overflow:hidden;border:1px solid #365246;border-radius:1.25rem;padding:clamp(1.25rem,3vw,2rem);background:radial-gradient(ellipse at 90% 10%,#315c48,#10271f 70%);color:#f6f5f0;box-shadow:0 5px 24px #10271f19}
+.azkar-panel{min-width:0;border:1px solid var(--tq-ln);background:var(--tq-over);border-radius:1rem;padding:clamp(1rem,2vw,1.5rem);box-shadow:var(--tq-shadow-md)}
+.azkar-hero-tag,.azkar-chip{display:inline-flex;align-items:center;gap:.4rem;border-radius:.65rem;padding:.45rem .7rem;font-size:.8rem;font-weight:500}
+.azkar-hero-tag{border:1px solid #d7b9a54d;color:#f6f5f0;background:#ffffff0a}
+.azkar-chip{border:1px solid var(--tq-ln);color:var(--tq-ink);background:var(--tq-over)}.azkar-chip:hover{background:var(--tq-fill)}
+.azkar-primary{display:inline-flex;align-items:center;justify-content:center;border-radius:.75rem;background:#176346;color:#fff;padding:.75rem 1.2rem;font-weight:600;font-size:.875rem}.azkar-primary:hover{background:#124c36}.azkar-primary:disabled,.azkar-chip:disabled{opacity:.45;cursor:not-allowed}
+.azkar-workspace{min-width:0}.azkar-workspace button,.azkar-workspace a{min-height:36px}.azkar-workspace button:focus-visible,.azkar-workspace a:focus-visible{outline:2px solid #679c80;outline-offset:3px}

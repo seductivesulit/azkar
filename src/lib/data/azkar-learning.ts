@@ -8,7 +8,7 @@ export async function loadCourse(id:string){
  const lines=c.content.split(/\r?\n/),units:Unit[]=[];
  let title="Introduction",buffer:string[]=[];
  function flush(){const content=buffer.join("\n").trim();if(content){const id=createHash("sha256").update(title+"\n"+content).digest("hex").slice(0,20);units.push({id,title,content});}buffer=[];}
- for(const line of lines){if(/^#\s+(?:UNIT|MODULE|PART|CHAPTER|BAB|MODUL)\b/i.test(line)){flush();title=line.replace(/^#+\s+/,"");}else buffer.push(line);}
+ for(const line of lines){if(/^#\s+(?:UNIT|MODULE|PART|CHAPTER|BAB|MODUL)\b/i.test(line)||(id.startsWith("local-study-")&&/^##\s+/.test(line))){flush();title=line.replace(/^#+\s+/,"");}else buffer.push(line);}
  flush();
  return {source:c.source,units};
 }

@@ -18,7 +18,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "setup": "prisma generate && prisma db push",
-    "test": "tsx scripts/test-preparation.ts && tsx scripts/test-azkar.ts && tsx scripts/test-azkar-studio.ts && tsx scripts/test-azkar-readiness.ts && tsx scripts/test-azkar-master.ts && tsx scripts/test-azkar-hybrid.ts && tsx scripts/test-azkar-forecast.ts && tsx scripts/test-azkar-curriculum.ts"
+    "test": "tsx scripts/test-preparation.ts && tsx scripts/test-azkar.ts && tsx scripts/test-azkar-studio.ts && tsx scripts/test-azkar-readiness.ts && tsx scripts/test-azkar-master.ts && tsx scripts/test-azkar-hybrid.ts && tsx scripts/test-azkar-forecast.ts && tsx scripts/test-azkar-curriculum.ts && tsx scripts/test-azkar-source-parts.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

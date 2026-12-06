@@ -100,6 +100,23 @@ for sid,title,folder,name,kind,quality in [
   byid[sid].update(facsimile=folder+'/'+original.name,facsimileSha256=sha(original.read_bytes()))
   rows.append({'id':sid,'status':'converted-to-markdown','source':folder+'/'+original.name,'replacement':folder+'/'+name+'_from-html.md'})
 
+# Internal implementation playbooks and research: local-only learning, not normative text.
+for doc in sorted((BASE/S/'Playbooks').glob('Playbook_*.md')):
+ code=doc.stem.split('_')[1].lower()
+ sid='local-study-'+code
+ title=doc.stem.replace('Playbook_','').replace('_',' — ')
+ put(sid,title+' implementation playbook',S,'Playbooks/'+doc.name,'training-reference','local 2026 study edition','research',note='Implementation learning guide; verify every mandatory claim against applicable primary text. Local retrieval only.')
+for i,doc in enumerate(sorted((BASE/S).glob('DeepDives_Group*.md')),1):
+ put('local-research-group-'+str(i),doc.stem.replace('_',' '),S,doc.name,'review-required','local 2026 research','research',note='Research synthesis, not a full licensed standard. Local retrieval only.')
+for sid,title,name in [
+ ('professional','Professional audit and compliance playbook','JAKIM_Halal_Certification_Professional_Playbook.md'),
+ ('process','Certification process, training and resources','JAKIM_Halal_Certification_Process_Resources.md'),
+ ('standards','Malaysian Standards elaborated reference','JAKIM_MS_Standards_Full_Elaborated_Details.md'),
+ ('verification','17-standard verification dossier','JAKIM_17_MS_DEEP_CRAWL_VERIFIED_2026.md'),
+ ('2025-addendum','2025 standards research addendum','RECOVERED_2025_STANDARDS_DEEP_DIVE.md')]:
+ put('local-research-'+sid,title,S,name,'review-required','local 2026 research','research',note='User-supplied research; check currency and primary source. Local retrieval only.')
+put('local-study-training-ecosystem','Training ecosystem — Round 5',T,'JAKIM_TRAINING_ECOSYSTEM_R5.md','training-reference','local 2026 study edition','research',note='Supplementary learning. Local retrieval only.')
+
 # Inventory all source files, not arbitrary unreviewed content. No raw files or text copied to Git.
 seen={};inventory=[]
 for folder in (F,S,T,J):
