@@ -11,6 +11,7 @@ async function main(){
  assert.equal(referenceUrl({provider:"quran-catalogue",query:"ms",language:"ms"}).pathname,"/api/v1/translations/list/ms/");
  assert.equal(referenceUrl({provider:"compound",query:"citric acid",language:"en"}).hostname,"pubchem.ncbi.nlm.nih.gov");
  assert.equal(referenceUrl({provider:"malaysia",query:"fuelprice",language:"en"}).searchParams.get("limit"),"5");
+ assert.equal(referenceUrl({provider:"malaysia",query:"fuelprice",language:"en"}).pathname,"/data-catalogue/");
  const fake:typeof fetch=async(_url,init)=>{assert.equal(init?.redirect,"error");return new Response(JSON.stringify({status:1,product:{code:"3017620422003"}}));};
  const result=await retrievePublicReference(input,fake);assert.match(result.classification,/not official/);
  await assert.rejects(retrievePublicReference(input,async()=>new Response("",{status:429})),/UPSTREAM_LIMIT/);
