@@ -40,7 +40,7 @@ export function referenceUrl({provider,query,language}:Lookup):URL {
       return new URL("https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/name/"+encodeURIComponent(query)+"/property/MolecularFormula,MolecularWeight,IUPACName/JSON");
     case "malaysia":{
       if(!/^[a-zA-Z0-9_]{1,80}$/.test(query))return invalid();
-      const u=new URL("https://api.data.gov.my/data-catalogue");u.searchParams.set("id",query);u.searchParams.set("limit","5");return u;
+      const u=new URL("https://api.data.gov.my/data-catalogue/");u.searchParams.set("id",query);u.searchParams.set("limit","5");return u;
     }
   }
 }
@@ -55,7 +55,7 @@ export async function retrievePublicReference(input:Lookup,request:typeof fetch=
   const data:unknown=JSON.parse(body);
   if(input.provider==="food"&&(!data||typeof data!=="object"||!("status" in data)||data.status!==1))throw Error("NOT_FOUND");
   if(input.provider==="hadith"&&(!data||typeof data!=="object"||!("id" in data)||String(data.id)!==input.query||!("hadeeth" in data)||typeof data.hadeeth!=="string"))throw Error("UPSTREAM_UNAVAILABLE");
-  if(input.provider==="quran-catalogue"&&(!data||typeof data!=="object"||!("translations" in data)||!Array.isArray(data.translations)))throw Error("UPSTREAM_UNAVAILABLE");
+  if(input.provider==="quran-catalogue"&&(!Array.isArray(data)&&(!data||typeof data!=="object"||!("translations" in data)||!Array.isArray(data.translations))))throw Error("UPSTREAM_UNAVAILABLE");
   if(input.provider==="quran-verse"&&(!data||typeof data!=="object"||!("result" in data)||!data.result||typeof data.result!=="object"))throw Error("UPSTREAM_UNAVAILABLE");
   if(input.provider==="compound"&&(!data||typeof data!=="object"||!("PropertyTable" in data)))throw Error("UPSTREAM_UNAVAILABLE");
   if(input.provider==="malaysia"&&!Array.isArray(data))throw Error("UPSTREAM_UNAVAILABLE");

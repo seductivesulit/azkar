@@ -8,17 +8,19 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "prisma generate && next build",
+    "build": "node scripts/select-prisma-schema.mjs generate && next build",
     "start": "next start",
     "serve": "node scripts/serve.mjs",
     "serve:stop": "node scripts/serve.mjs --stop",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "db:push": "prisma db push",
+    "db:push": "node scripts/select-prisma-schema.mjs db push",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "setup": "prisma generate && prisma db push",
-    "test": "tsx scripts/test-preparation.ts && tsx scripts/test-azkar.ts && tsx scripts/test-azkar-studio.ts && tsx scripts/test-azkar-readiness.ts && tsx scripts/test-azkar-master.ts && tsx scripts/test-azkar-hybrid.ts && tsx scripts/test-azkar-forecast.ts && tsx scripts/test-azkar-curriculum.ts && tsx scripts/test-azkar-source-parts.ts && tsx scripts/test-operational-localization.ts && tsx scripts/test-training-units.ts && tsx scripts/test-public-references.ts && tsx scripts/test-ingredient-triage.ts"
+    "setup": "npm run db:generate && npm run db:push && npm run db:bootstrap",
+    "test": "tsx scripts/test-preparation.ts && tsx scripts/test-azkar.ts && tsx scripts/test-azkar-studio.ts && tsx scripts/test-azkar-readiness.ts && tsx scripts/test-azkar-master.ts && tsx scripts/test-azkar-hybrid.ts && tsx scripts/test-azkar-forecast.ts && tsx scripts/test-azkar-curriculum.ts && tsx scripts/test-azkar-source-parts.ts && tsx scripts/test-operational-localization.ts && tsx scripts/test-training-units.ts && tsx scripts/test-public-references.ts && tsx scripts/test-ingredient-triage.ts && tsx scripts/test-fiqh-reference.ts && tsx scripts/test-local-ai.ts",
+    "db:generate": "node scripts/select-prisma-schema.mjs generate",
+    "db:bootstrap": "tsx scripts/bootstrap-db.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"

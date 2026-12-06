@@ -80,14 +80,7 @@ async function reset() {
 
 async function setCredential(userId: string, password: string) {
   const passwordHash = await hashPassword(password);
-  await prisma.$executeRawUnsafe(
-    `INSERT INTO "TqyidCredential" ("userId", "passwordHash", "updatedAt")
-     VALUES (?, ?, ?)
-     ON CONFLICT("userId") DO UPDATE SET "passwordHash" = excluded."passwordHash", "updatedAt" = excluded."updatedAt"`,
-    userId,
-    passwordHash,
-    new Date().toISOString()
-  );
+  await prisma.$executeRaw`INSERT INTO "TqyidCredential" ("userId","passwordHash","updatedAt") VALUES (${userId},${passwordHash},${new Date().toISOString()}) ON CONFLICT("userId") DO UPDATE SET "passwordHash"=excluded."passwordHash","updatedAt"=excluded."updatedAt"`;
 }
 
 const day = 24 * 60 * 60 * 1000;

@@ -24,3 +24,6 @@ knowledge/
 *.db-*
 .env.*
 !.env.example
+
+# Generated provider-specific Prisma schema
+/prisma/schema.postgresql.prisma
