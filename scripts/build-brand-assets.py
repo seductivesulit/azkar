@@ -17,6 +17,6 @@ for y in range(emblem.height):
   pix[x,y]=min(255,int(255*min(x,y,emblem.width-1-x,emblem.height-1-y)/12))
 icon.paste(emblem,((256-emblem.width)//2,(256-emblem.height)//2),mask)
 icon.save(p/'azkar-icon.png',optimize=True)
-icon.save(root/'src'/'app'/'favicon.ico',sizes=[(16,16),(32,32),(48,48),(64,64)])
+icon.convert('RGBA').save(root/'src'/'app'/'favicon.ico',sizes=[(16,16),(32,32),(48,48),(64,64)])
 icon.resize((180,180),Image.Resampling.LANCZOS).save(root/'src'/'app'/'apple-icon.png',optimize=True)
 print('BRAND',hashlib.sha256((p/'azkar-original.webp').read_bytes()).hexdigest())
