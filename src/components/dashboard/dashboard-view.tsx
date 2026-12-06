@@ -38,18 +38,7 @@ import { recommendationCta, recommendationPillarLabel } from "@/lib/i18n/complia
 import { cn } from "@/lib/utils";
 
 function localizeAlert(alert: AlertItem, locale: Locale): { title: string; description: string } {
-  const title = translate(alert.title, locale);
-  if (alert.type === "has_meeting_overdue") {
-    const count = Number(alert.description.match(/^(\d+)/)?.[1] ?? 0);
-    return { title, description: `${count}/2 ${translate("réunions cette année", locale)} (MHMS §5(4)(l))` };
-  }
-  if (alert.type === "has_review_due") {
-    return {
-      title,
-      description: `${translate("Aucune revue HAS effectuée", locale)} (MHMS §5(10)(c))`,
-    };
-  }
-  return { title, description: translate(alert.description, locale) };
+  return { title: translate(alert.title, locale), description: translate(alert.description, locale) };
 }
 
 function OnboardingStrip({

@@ -2,7 +2,7 @@ import { translate, type Locale } from "@/lib/i18n";
 
 /**
  * Client-side presentation rules for the readiness recommendations. The API
- * payload keeps the canonical French strings; the interface renders the
+ * payload uses canonical English strings; the interface renders the
  * localized description plus the call-to-action label.
  */
 const RECOMMENDATION_UI: Record<string, { cta: string; pillar: string }> = {

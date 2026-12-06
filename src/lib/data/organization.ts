@@ -190,8 +190,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `certificate-expiring-${certificate.id}`,
           "certificate_expiring",
           days <= 7 ? "urgent" : days <= 30 ? "high" : "warning",
-          `Certificat Halal ${certificate.number ?? certificate.id} bientôt expiré`,
-          `Expire dans ${days} jour(s)`,
+          `Halal certificate expiring soon: ${certificate.number ?? certificate.id}`,
+          `${days} day(s) until expiry`,
           "/certificates",
           { days, certificateId: certificate.id }
         )
@@ -207,8 +207,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `document-expired-${document.id}`,
           "document_expired",
           "high",
-          `Document expiré : ${document.name}`,
-          "Le document a dépassé sa date de validité ou de rétention",
+          `Expired document: ${document.name}`,
+          "The document is past its validity or retention date",
           "/documents",
           { documentId: document.id }
         )
@@ -223,8 +223,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `supplier-pending-${supplier.id}`,
           "supplier_pending",
           "warning",
-          `Fournisseur en attente d'approbation : ${supplier.name}`,
-          "Un fournisseur attend une approbation halal",
+          `Supplier pending approval: ${supplier.name}`,
+          "A supplier is awaiting Halal approval",
           "/suppliers/requests/review",
           { supplierId: supplier.id }
         )
@@ -239,8 +239,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `ncr-overdue-${ncr.id}`,
           "ncr_overdue",
           ncr.severity === "CRITICAL" ? "urgent" : "high",
-          `NCR en retard : ${ncr.ncrNumber ?? ncr.id}`,
-          "L'action corrective dépasse sa date d'échéance",
+          `Overdue NCR: ${ncr.ncrNumber ?? ncr.id}`,
+          "The corrective action is past its due date",
           "/ncrs",
           { ncrId: ncr.id }
         )
@@ -251,8 +251,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `ncr-assigned-${ncr.id}`,
           "ncr_assigned",
           "info",
-          `NCR assignée : ${ncr.ncrNumber ?? ncr.id}`,
-          "Une non-conformité vous a été assignée",
+          `Assigned NCR: ${ncr.ncrNumber ?? ncr.id}`,
+          "A non-conformity has been assigned to you",
           "/ncrs",
           { ncrId: ncr.id }
         )
@@ -266,8 +266,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         `has-review-due-${currentYear}`,
         "has_review_due",
         "high",
-        "Revue HAS annuelle requise",
-        "Aucune revue HAS effectuée (MHMS §5(10))",
+        "Annual HAS review required",
+        "No HAS review conducted (MHMS §5(10))",
         "/has/review",
         { lastReviewDate: lastReviewDate ? lastReviewDate.toISOString() : null }
       )
@@ -280,8 +280,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         `has-manual-pending-${manual.id}`,
         "has_manual_pending_approval",
         "high",
-        "Manuel HAS non approuvé",
-        "Le manuel HAS doit être approuvé (MHMS §5(1))",
+        "HAS manual not approved",
+        "The HAS manual must be approved (MHMS §5(1))",
         "/has/manual",
         { manualId: manual.id }
       )
@@ -294,8 +294,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         `has-policy-pending-${policy.id}`,
         "has_policy_pending_activation",
         "high",
-        "Politique Halal non activée",
-        "La politique Halal doit être signée et diffusée (MHMS §5(2))",
+        "Halal policy not activated",
+        "The Halal policy must be signed and communicated (MHMS §5(2))",
         "/has/policy",
         { policyId: policy.id }
       )
@@ -312,8 +312,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         `has-meeting-overdue-${currentYear}`,
         "has_meeting_overdue",
         "high",
-        "Réunions JKHD insuffisantes",
-        `${meetingsThisYear}/2 réunions cette année (MHMS §5(4)(l))`,
+        "Insufficient JKHD meetings",
+        `${meetingsThisYear}/2 meetings this year (MHMS §5(4)(l))`,
         "/has/committee/meetings",
         { meetingCount: meetingsThisYear, required: 2 }
       )
@@ -329,8 +329,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         `has-meeting-upcoming-${nextMeeting.toISOString()}`,
         "has_meeting_upcoming",
         "info",
-        "Réunion JKHD à venir",
-        "Une réunion du comité est prévue dans les 90 prochains jours.",
+        "Upcoming JKHD meeting",
+        "A committee meeting is scheduled within the next 90 days.",
         "/has/committee/meetings",
         { date: nextMeeting.toISOString() }
       )

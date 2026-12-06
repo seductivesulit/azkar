@@ -79,52 +79,48 @@ export function emptyAlertStats() {
   };
 }
 
-/**
- * Canonical French wording emitted by the API. The production service sends
- * French strings and the client resolves them through the recovered
- * dictionary, so the payload keeps the French source text.
- */
+/** Canonical English alert text. Localization belongs at presentation boundaries. */
 export const ALERT_TEXT: Partial<
   Record<AlertType, { title: string; description: string }>
 > = {
   has_meeting_overdue: {
-    title: "Réunions JKHD insuffisantes",
-    description: "0/2 réunions cette année (MHMS §5(4)(l))",
+    title: "Insufficient JKHD meetings",
+    description: "0/2 meetings this year (MHMS §5(4)(l))",
   },
   has_review_due: {
-    title: "Revue HAS annuelle requise",
-    description: "Aucune revue HAS effectuée (MHMS §5(10))",
+    title: "Annual HAS review required",
+    description: "No HAS review conducted (MHMS §5(10))",
   },
   has_manual_pending_approval: {
-    title: "Manuel HAS non approuvé",
-    description: "Le manuel HAS doit être approuvé (MHMS §5(1))",
+    title: "HAS manual not approved",
+    description: "The HAS manual must be approved (MHMS §5(1))",
   },
   has_policy_pending_activation: {
-    title: "Politique Halal non activée",
-    description: "La politique Halal doit être signée et diffusée (MHMS §5(2))",
+    title: "Halal policy not activated",
+    description: "The Halal policy must be signed and communicated (MHMS §5(2))",
   },
   certificate_expiring: {
-    title: "Certificat Halal bientôt expiré",
-    description: "Le certificat expire bientôt",
+    title: "Halal certificate expiring soon",
+    description: "The certificate expires soon",
   },
   document_expired: {
-    title: "Document expiré",
-    description: "Le document a dépassé sa date de validité",
+    title: "Expired document",
+    description: "The document is past its validity date",
   },
   supplier_pending: {
-    title: "Fournisseur en attente d'approbation",
-    description: "Un fournisseur attend une approbation halal",
+    title: "Supplier pending approval",
+    description: "A supplier is awaiting Halal approval",
   },
   ncr_overdue: {
-    title: "NCR en retard",
-    description: "L'action corrective dépasse sa date d'échéance",
+    title: "Overdue NCR",
+    description: "The corrective action is past its due date",
   },
   ncr_assigned: {
-    title: "NCR assignée",
-    description: "Une non-conformité vous a été assignée",
+    title: "Assigned NCR",
+    description: "A non-conformity has been assigned to you",
   },
   has_meeting_upcoming: {
-    title: "Réunion JKHD à venir",
-    description: "Une réunion du comité est prévue dans les 90 prochains jours",
+    title: "Upcoming JKHD meeting",
+    description: "A committee meeting is scheduled within the next 90 days",
   },
 };

@@ -1,3 +1,4 @@
+import {operationalMessage} from "./operational-messages";
 import dictionaries from "./dictionaries.json";
 import englishIndex from "./english-index.json";
 
@@ -31,7 +32,9 @@ export function resolveLocale(value: string | null | undefined): Locale {
  * string to its French key before the target locale is read.
  */
 export function translate(english: string, locale: Locale = DEFAULT_LOCALE): string {
-  const frenchKey = index[english];
+  const operational=operationalMessage(english,locale);
+  if(operational!==undefined)return operational;
+  const frenchKey = index[english] ?? (Object.hasOwn(dictionary,english)?english:undefined);
   if (!frenchKey) return english;
   const entry = dictionary[frenchKey];
   if (!entry) return english;
