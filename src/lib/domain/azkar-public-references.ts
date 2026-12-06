@@ -1,7 +1,7 @@
 export const providers = [
-  {id:"quran-catalogue", name:"QuranEnc translations", hint:"Language: en, ms or ar", example:"en", terms:"https://quranenc.com/en/home/about/use-policy"},
-  {id:"quran-verse", name:"QuranEnc verse", hint:"Translation key, surah and ayah separated by colons (choose a key from the translation catalogue)", example:"english_saheeh:5:3", terms:"https://quranenc.com/en/home/about/use-policy"},
-  {id:"hadith", name:"HadeethEnc hadith", hint:"Publisher hadith ID", example:"4374", terms:"https://hadeethenc.com/"},
+  {id:"quran-catalogue", name:"QuranEnc translations", hint:"Language: en, ms or ar", example:"en", terms:"https://quranenc.com/en/home/api"},
+  {id:"quran-verse", name:"QuranEnc verse", hint:"Translation key, surah and ayah separated by colons (choose a key from the translation catalogue)", example:"english_saheeh:5:3", terms:"https://quranenc.com/en/home/api"},
+  {id:"hadith", name:"HadeethEnc hadith", hint:"Publisher hadith ID", example:"4560", terms:"https://hadeethenc.com/"},
   {id:"food", name:"Open Food Facts", hint:"Public product barcode", example:"3017620422003", terms:"https://world.openfoodfacts.org/terms-of-use"},
   {id:"compound", name:"PubChem", hint:"Public chemical name", example:"citric acid", terms:"https://pubchem.ncbi.nlm.nih.gov/docs/programmatic-access"},
   {id:"malaysia", name:"Malaysia Open Data", hint:"Public dataset ID", example:"fuelprice", terms:"https://developer.data.gov.my/"},
@@ -54,5 +54,10 @@ export async function retrievePublicReference(input:Lookup,request:typeof fetch=
   try{for(;;){const {done,value}=await reader.read();if(done)break;size+=value.byteLength;if(size>512*1024){await reader.cancel();throw Error("RESPONSE_TOO_LARGE");}body+=decoder.decode(value,{stream:true});}body+=decoder.decode();}finally{reader.releaseLock();}
   const data:unknown=JSON.parse(body);
   if(input.provider==="food"&&(!data||typeof data!=="object"||!("status" in data)||data.status!==1))throw Error("NOT_FOUND");
+  if(input.provider==="hadith"&&(!data||typeof data!=="object"||!("id" in data)||String(data.id)!==input.query||!("hadeeth" in data)||typeof data.hadeeth!=="string"))throw Error("UPSTREAM_UNAVAILABLE");
+  if(input.provider==="quran-catalogue"&&(!data||typeof data!=="object"||!("translations" in data)||!Array.isArray(data.translations)))throw Error("UPSTREAM_UNAVAILABLE");
+  if(input.provider==="quran-verse"&&(!data||typeof data!=="object"||!("result" in data)||!data.result||typeof data.result!=="object"))throw Error("UPSTREAM_UNAVAILABLE");
+  if(input.provider==="compound"&&(!data||typeof data!=="object"||!("PropertyTable" in data)))throw Error("UPSTREAM_UNAVAILABLE");
+  if(input.provider==="malaysia"&&!Array.isArray(data))throw Error("UPSTREAM_UNAVAILABLE");
   return {publisher:provider.name,sourceUrl:url.toString(),terms:provider.terms,retrievedAt:new Date().toISOString(),classification:"Supplementary public reference; not official Halal certification evidence.",data};
 }
