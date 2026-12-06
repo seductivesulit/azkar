@@ -23,7 +23,13 @@ try{
   assert(ready,"Test server unavailable: "+log);
   assert.equal((await req("/api/preparation?mode=practice")).status,401);
   assert.equal((await req("/api/preparation/export?mode=practice&format=zip")).status,401);
+  assert.equal((await req("/api/azkar/source-content?id=fixture")).status,401);
+  assert.equal((await req("/api/azkar/source-inventory")).status,401);
+  for(const file of ["/brand/azkar-original.webp","/brand/azkar-icon.png","/favicon.ico","/apple-icon.png"]){const asset=await req(file);assert.equal(asset.status,200,file);assert(asset.headers.get("content-type")?.startsWith("image/"),file);assert((await asset.arrayBuffer()).byteLength>100,file);}
+  assert((await req("/").then(r=>r.text())).includes("Global Halal Supply Chain Limited HK"));
   await login("demo-admin@demo.taqyid.local");
+  for(const href of ["/command-centre","/dashboard","/notifications","/forecast","/alerts","/regulatory","/clauses","/academy","/curriculum","/intelligence","/preparation","/simulator","/evidence-review","/controlled-documents","/team-compliance","/audits","/has/policy","/has","/certificates","/products","/suppliers","/raw-materials","/traceability","/documents","/personnel","/calendar","/help","/settings"]){assert.equal((await req(href)).status,200,href);}
+  const sourcePart=await req("/api/azkar/source-content?id=fixture").then(r=>r.json());assert(sourcePart.content.includes("Synthetic receiving control"));assert.equal((await req("/api/azkar/source-content?id=../manifest")).status,404);assert.equal((await req("/api/azkar/source-content?id=fixture&part=-1")).status,400);assert.equal((await req("/api/azkar/source-inventory")).status,200);console.log("PASS 28 navigation destinations, original brand assets, source reader and inventory authorization");
   assert.equal((await req("/preparation")).status,200);
   let r=await req("/api/preparation?mode=practice");assert.equal(r.status,200);const w=await r.json();
   w.applicant="SYNTHETIC TEST "+Date.now();

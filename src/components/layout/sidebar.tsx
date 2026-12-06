@@ -1,9 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect,useState } from "react";
+import {BrandMark,BrandLockup} from "./brand";
+import {NavigationDialog} from "./navigation-dialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
+  BookOpen,Brain,ChartLine,GraduationCap,Library,ShieldCheck,
   BadgeCheck,
   Bell,
   Building2,
@@ -30,6 +33,7 @@ import { cn } from "@/lib/utils";
 import { FOOTER_NAV, NAV_GROUPS, type NavItem } from "@/config/navigation";
 
 const ICONS: Record<string, LucideIcon> = {
+  BookOpen,Brain,ChartLine,GraduationCap,Library,ShieldCheck,
   BadgeCheck,
   Bell,
   CalendarDays,
@@ -54,17 +58,10 @@ export function organizationInitials(name: string): string {
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
-  return initials || "TQ";
+  return initials || "AZ";
 }
 
-export function AZKARLogo({ className = "size-7" }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 32 32" role="img" aria-label="AZKAR" className={className}>
-      <rect width="32" height="32" rx="8" className="fill-accent-primary" />
-      <path d="M7 23 14 8h4l7 15h-4l-1.5-4h-7L11 23zm7-7h4l-2-5z" className="fill-tq-ink" />
-    </svg>
-  );
-}
+export function AZKARLogo({className="size-7"}:{className?:string}){return <BrandMark className={className}/>;}
 
 function NavLink({
   item,
@@ -116,12 +113,14 @@ export function Sidebar({
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
+  const [searchOpen,setSearchOpen]=useState(false);
+  useEffect(()=>{const listener=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setSearchOpen(true);}};window.addEventListener("keydown",listener);return()=>window.removeEventListener("keydown",listener);},[]);
 
   return (
     <aside
       className={cn(
         "relative z-20 hidden h-screen shrink-0 flex-col gap-3 border-r border-tq-ln bg-tq-sub px-3 pb-3 pt-3.5 transition-[width] duration-300 md:flex",
-        collapsed ? "w-16" : "w-64"
+        collapsed ? "w-16" : "w-[272px]"
       )}
       aria-label="Main navigation"
     >
@@ -130,9 +129,7 @@ export function Sidebar({
         aria-label="AZKAR"
         className="flex min-h-11 items-center gap-2.5 rounded-lg px-2 text-tq-ink outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        <span className="relative block h-7 w-[128px] shrink-0">
-          <span className="flex items-center gap-2"><AZKARLogo className="size-7"/><span className="font-bold tracking-widest">AZKAR</span></span>
-        </span>
+        {collapsed?<BrandMark className="size-8"/>:<BrandLockup/>}
       </Link>
 
       {!collapsed ? (
@@ -145,7 +142,7 @@ export function Sidebar({
           <button
             type="button"
             className="flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-tq-ctl bg-tq-bg px-3 text-left text-[15px] text-tq-mut transition-colors hover:text-tq-ink outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Search Ctrl K"
+            aria-label="Search Ctrl K" onClick={()=>setSearchOpen(true)}
           >
             <Search className="size-[17px] shrink-0" strokeWidth={1.8} aria-hidden />
             <span className="flex-1">Search</span>
@@ -236,6 +233,7 @@ export function Sidebar({
           ) : null}
         </button>
       </div>
+      <NavigationDialog open={searchOpen} onClose={()=>setSearchOpen(false)}/>
     </aside>
   );
 }

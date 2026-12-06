@@ -19,7 +19,7 @@ export async function learningProgress(org:string,user:string){
 }
 export async function courseList(org:string,user:string){
  const [list,progress]=await Promise.all([sources(),learningProgress(org,user)]);
- return Promise.all(list.filter(s=>s.kind==="training").map(async s=>{const c=await loadCourse(s.id);const units=c?.units??[];return {id:s.id,title:s.title,reviewStatus:s.reviewStatus,units:units.length,completed:units.filter(u=>progress.some(p=>p.courseId===s.id&&p.unitId===u.id)).length};}));
+ return Promise.all(list.filter(s=>["training","training-reference"].includes(s.kind)).map(async s=>{const c=await loadCourse(s.id);const units=c?.units??[];return {id:s.id,title:s.title,reviewStatus:s.reviewStatus,units:units.length,completed:units.filter(u=>progress.some(p=>p.courseId===s.id&&p.unitId===u.id)).length};}));
 }
 export async function setUnitProgress(org:string,user:string,courseId:string,unitId:string,complete:boolean){
  const c=await loadCourse(courseId);if(!c?.units.some(u=>u.id===unitId))throw Error("Unknown course unit");await ensure();

@@ -4,14 +4,14 @@ import {fuse} from "@/lib/domain/azkar-hybrid";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createHash} from "node:crypto";
-type Source={id:string;title:string;file:string;kind:string;url:string;sha256:string;bytes:number;reviewStatus:string;ingestedAt:string};
+type Source={id:string;title:string;file:string;kind:string;url:string;sha256:string;bytes:number;reviewStatus:string;ingestedAt:string;origin?:string;originSha256?:string;edition?:string;quality?:string;note?:string};
 export type Passage={id:string;source:string;sha256:string;title:string;locator:string;kind:string;reviewStatus:string;url:string;text:string};
 export type SourceReview={status:string;sha256:string;version:string;effectiveDate:string};
 const dir=process.env.AZKAR_KNOWLEDGE_DIR||path.join(process.cwd(),"knowledge","azkar");
 export async function sources():Promise<Source[]>{try{const a:unknown=JSON.parse(await fs.readFile(path.join(dir,"manifest.json"),"utf8"));if(!Array.isArray(a)||a.length>1000)throw Error("Invalid source manifest");const seen=new Set<string>();return a.map(s=>{if(!s||typeof s.id!=="string"||!/^[a-z0-9][a-z0-9-]{0,79}$/.test(s.id)||seen.has(s.id)||typeof s.title!=="string"||typeof s.sha256!=="string"||! /^[0-9a-f]{64}$/.test(s.sha256)||!Number.isSafeInteger(s.bytes)||s.bytes<0||s.bytes>20000000||typeof s.kind!=="string"||typeof s.url!=="string"||typeof s.reviewStatus!=="string"||typeof s.ingestedAt!=="string")throw Error("Invalid source metadata");seen.add(s.id);return s as Source;});}catch(e){if((e as NodeJS.ErrnoException).code==="ENOENT")return [];throw e;}}
 async function read(s:Source){const b=await fs.readFile(path.join(dir,s.id+".txt"));if(b.length!==s.bytes||createHash("sha256").update(b).digest("hex")!==s.sha256)throw Error("Knowledge integrity mismatch");return b.toString("utf8");}
 export async function readVerifiedSource(id:string){const s=(await sources()).find(s=>s.id===id);if(!s)throw Error("Unknown source");return read(s);}
-export async function course(id:string){const s=(await sources()).find(x=>x.id===id&&x.kind==="training");if(!s)return null;return {source:s,content:await read(s)};}
+export async function course(id:string){const s=(await sources()).find(x=>x.id===id&&["training","training-reference"].includes(x.kind));if(!s)return null;return {source:s,content:await read(s)};}
 const stop=new Set(["the","and","for","with","from","what","should","this","that","how","does","yang","dan","dalam","untuk","dengan","atau","oleh","pada","adalah","ini","itu","apakah","bagaimana"]);
 function words(s:string){return (s.toLowerCase().normalize("NFKC").match(/[\p{L}\p{N}]{2,}/gu)??[]).filter(w=>!stop.has(w));}
 const synonyms=[["traceability","trace","recall","ketertelusuran","kebolehkesanan","penarikan"],["warehouse","warehousing","storage","gudang","penggudangan","penyimpanan"],["supplier","suppliers","pembekal"],["ingredient","ingredients","material","bahan","ramuan"],["certificate","certification","sijil","pensijilan","sphm"],["audit","auditing","pengauditan"],["training","competency","latihan","kompetensi"],["risk","hazard","risiko"],["segregation","segregate","pengasingan","asing"],["cleaning","sanitation","pembersihan","sanitasi"],["executive","eksekutif","committee","jawatankuasa","jkhd"],["corrective","capa","ncr","ketidakakuran","pembetulan"]];

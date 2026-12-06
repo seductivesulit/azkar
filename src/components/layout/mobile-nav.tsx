@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import {useState} from "react";
+import {NavigationDialog} from "./navigation-dialog";
 import { usePathname } from "next/navigation";
 import { Bell, FileText, LayoutDashboard, Menu } from "lucide-react";
 
@@ -16,6 +18,7 @@ const ACTIVE_CLASS = "font-semibold text-tq-ink";
  */
 export function MobileNav({ alertCount }: { alertCount: number }) {
   const pathname = usePathname();
+  const [open,setOpen]=useState(false);
 
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
@@ -64,13 +67,14 @@ export function MobileNav({ alertCount }: { alertCount: number }) {
 
       <button
         type="button"
-        aria-expanded={false}
+        aria-expanded={open} onClick={()=>setOpen(true)}
         aria-haspopup="dialog"
         className={`${ITEM_CLASS} ${INACTIVE_CLASS}`}
       >
         <Menu className="size-[22px]" strokeWidth={1.8} aria-hidden />
         Menu
       </button>
+      <NavigationDialog open={open} onClose={()=>setOpen(false)}/>
     </nav>
   );
 }

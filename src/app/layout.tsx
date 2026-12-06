@@ -16,12 +16,16 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "AZKAR — Halal certification management",
+    default: "AZKAR — Halal Audit & Compliance Training",
     template: "%s · AZKAR",
   },
   description:
     "AZKAR is a Halal certification management platform covering certificates, audits, NCRs, HAS system, supply chain and traceability under MHMS 2020.",
   applicationName: "AZKAR",
+  authors:[{name:"Global Halal Supply Chain Limited HK"}],
+  creator:"Global Halal Supply Chain Limited HK",
+  publisher:"Global Halal Supply Chain Limited HK",
+  icons:{icon:[{url:"/favicon.ico",sizes:"any"},{url:"/brand/azkar-icon.png",type:"image/png",sizes:"256x256"}],apple:"/apple-icon.png"},
   robots: { index: true, follow: true },
 };
 

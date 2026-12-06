@@ -1,0 +1,10 @@
+# AZKAR branded regulatory and learning release
+
+Copyright © 2026 Global Halal Supply Chain Limited HK. All rights reserved for the AZKAR application. Third-party source materials remain subject to their respective rights and licenses.
+
+- Original supplied logo retained byte-for-byte; SHA-256 9983aa3bac51e1254745e5f6f7a2d112afc78bd03a5bf11f7fe136969a28f663. Derived emblem favicon and Apple touch icon.
+- Corporate forest/ivory/champagne theme, responsive home, functional keyboard module search, mobile navigation dialog and grouped navigation.
+- The four local directories contain 321 files with 274 unique content hashes. Import tool stages 50 curated knowledge sources (including 11 assessed playbooks and 8 supplementary learning resources); duplicate, archived and image-only records remain traceable in the protected inventory.
+- Source reader verifies exact content digest. OCR, previews, standards pending license/edition review and historical sources are classified separately. Full licensed and OCR source passages are excluded from external AI model requests.
+- No private corpus, source PDFs, extracted copyrighted standards, user database, embeddings, or keys are committed. To provision the same locally authorized corpus, run python scripts/import-authorized-corpus.py with the parent directory containing the four named source folders. Review the generated import-report.json before promoting the stage. Build the semantic index using AZKAR_KNOWLEDGE_DIR pointing at the stage; switch directories only after validating the manifest and retaining the previous corpus.
+- The 2026 OCR amendment is not treated as automatically authoritative. Licensed/current clause sign-off, real-world model validation and independent human penetration testing remain separate acceptance requirements.

@@ -444,3 +444,20 @@
     scrollbar-color: var(--tq-ctl) transparent;
   }
 }
+
+/* AZKAR corporate design system — forest, ivory and champagne. */
+:root{--tq-bg:#f7f8f5;--tq-sub:#eef2ed;--tq-over:#fff;--tq-fill:#e3ebe4;--tq-ink:#183329;--tq-mut:#52665e;--tq-ln:#dce5de;--tq-ctl:#81958b;--accent-primary:#b9d7c5;--accent-primary-hover:#a1c8af;--tq-ok:#176346;--ring:151 45% 38%;--tq-shadow-md:0 3px 14px #1833290b}
+.dark{--tq-bg:#11251e;--tq-sub:#0e2019;--tq-over:#1b3228;--tq-fill:#28443a;--tq-ink:#f0f3eb;--tq-mut:#b0c3b8;--tq-ln:#365246;--tq-ctl:#829f8f;--accent-primary:#b9d7c5;--tq-ok:#95d9b2}
+.azkar-brand-header{background:#10271f;color:#f4e9df;border-bottom:1px solid #31483b}
+.azkar-hero{background:radial-gradient(ellipse at 75% 40%,#234b3b 0%,#10271f 60%,#0b1c16 100%);color:#f6f5f0}
+.azkar-art{overflow:hidden;mask-image:radial-gradient(ellipse 73% 76% at 50% 50%,#000 47%,transparent 99%);mix-blend-mode:screen}
+.azkar-art img{display:block}
+.azkar-eyebrow,.azkar-section-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#d7b9a5}
+.azkar-section-label{color:var(--tq-ok)}
+.azkar-gold-button{display:inline-flex;align-items:center;justify-content:center;background:#dfc4b1;color:#162a22;border-radius:.75rem;padding:.75rem 1.15rem;font-size:.875rem;font-weight:650;transition:background .15s}
+.azkar-gold-button:hover{background:#f0d9c6}
+.azkar-feature{background:var(--tq-over);border:1px solid var(--tq-ln);border-radius:1rem;padding:1.5rem;box-shadow:var(--tq-shadow-md)}
+.azkar-dialog{position:fixed;inset:0;margin:auto;width:min(94vw,620px);max-height:90dvh;background:var(--tq-over);color:var(--tq-ink);border:1px solid var(--tq-ln);border-radius:1.25rem;box-shadow:0 24px 80px #0005}
+.azkar-dialog::backdrop{background:#07160fb3;backdrop-filter:blur(3px)}
+:focus-visible{outline:2px solid #679c80;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
