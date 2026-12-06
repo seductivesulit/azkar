@@ -60,6 +60,13 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
    page.wait_for_url('**/regulatory');page.get_by_role('heading',name='Regulatory source & version register').wait_for()
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
    page.screenshot(path=str(output/'regulatory-mobile.png'),full_page=True)
+   auditor=browser.new_context(viewport={'width':1440,'height':900})
+   auth=auditor.request.post(base+'/api/auth/login',headers={'origin':base},data={'email':'demo-auditor@demo.taqyid.local','password':'Demo!2026'})
+   assert auth.status==200
+   ap=auditor.new_page();ap.goto(base+'/dashboard');ap.keyboard.press('Control+k');ap.get_by_role('dialog').wait_for()
+   assert ap.get_by_role('dialog').get_by_role('link',name='Predictive Workload').count()==0
+   assert ap.get_by_role('dialog').get_by_role('link',name='Clause Assurance').count()==1
+   auditor.close()
    assert not errors,errors
    print(json.dumps({'routes':len(routes),'desktopSearch':'passed','mobileNavigation':'passed','sourceReader':'passed','inventory':'passed','academy':'passed','pageErrors':errors,'screenshots':str(output)}))
    browser.close()

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import {useState} from "react";
 import {NavigationDialog} from "./navigation-dialog";
+import {can} from "@/lib/domain/rbac";
 import { usePathname } from "next/navigation";
 import { Bell, FileText, LayoutDashboard, Menu } from "lucide-react";
 
@@ -16,7 +17,7 @@ const ACTIVE_CLASS = "font-semibold text-tq-ink";
  * `Dashboard`, `Alerts` (with the unread badge), `Certificates` and the
  * `Menu` trigger that opens the full navigation drawer.
  */
-export function MobileNav({ alertCount }: { alertCount: number }) {
+export function MobileNav({ alertCount,role }: { alertCount: number;role:string }) {
   const pathname = usePathname();
   const [open,setOpen]=useState(false);
 
@@ -27,7 +28,7 @@ export function MobileNav({ alertCount }: { alertCount: number }) {
       aria-label="Main navigation"
       className="fixed inset-x-0 bottom-0 z-40 flex border-t border-tq-ln bg-tq-over px-2 pb-[env(safe-area-inset-bottom)] md:hidden"
     >
-      <Link
+      {can(role,"dashboard:view")&&<Link
         href="/dashboard"
         aria-current={isActive("/dashboard") ? "page" : undefined}
         className={`${ITEM_CLASS} ${isActive("/dashboard") ? ACTIVE_CLASS : INACTIVE_CLASS}`}
@@ -36,9 +37,9 @@ export function MobileNav({ alertCount }: { alertCount: number }) {
           <LayoutDashboard className="size-[22px]" strokeWidth={1.8} aria-hidden />
         </span>
         Dashboard
-      </Link>
+      </Link>}
 
-      <Link
+      {can(role,"alerts:view")&&<Link
         href="/alerts"
         aria-current={isActive("/alerts") ? "page" : undefined}
         className={`${ITEM_CLASS} ${isActive("/alerts") ? ACTIVE_CLASS : INACTIVE_CLASS}`}
@@ -52,9 +53,9 @@ export function MobileNav({ alertCount }: { alertCount: number }) {
           ) : null}
         </span>
         Alerts
-      </Link>
+      </Link>}
 
-      <Link
+      {can(role,"certificates:view")&&<Link
         href="/certificates"
         aria-current={isActive("/certificates") ? "page" : undefined}
         className={`${ITEM_CLASS} ${isActive("/certificates") ? ACTIVE_CLASS : INACTIVE_CLASS}`}
@@ -63,7 +64,7 @@ export function MobileNav({ alertCount }: { alertCount: number }) {
           <FileText className="size-[22px]" strokeWidth={1.8} aria-hidden />
         </span>
         Certificates
-      </Link>
+      </Link>}
 
       <button
         type="button"
@@ -74,7 +75,7 @@ export function MobileNav({ alertCount }: { alertCount: number }) {
         <Menu className="size-[22px]" strokeWidth={1.8} aria-hidden />
         Menu
       </button>
-      <NavigationDialog open={open} onClose={()=>setOpen(false)}/>
+      <NavigationDialog role={role} open={open} onClose={()=>setOpen(false)}/>
     </nav>
   );
 }

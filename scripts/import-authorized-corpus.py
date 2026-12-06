@@ -6,8 +6,11 @@ BASE=Path(sys.argv[1]) if len(sys.argv)>1 else ROOT.parent
 TARGET=ROOT/'knowledge'/'azkar'
 STAGE=TARGET.parent/'azkar-import-stage'
 if STAGE.exists(): raise SystemExit('Staging exists; review before replacing')
-shutil.copytree(TARGET,STAGE,ignore=shutil.ignore_patterns('semantic-index.json','*.tmp'))
-manifest=json.loads((STAGE/'manifest.json').read_text(encoding='utf-8-sig'))
+if TARGET.is_dir():
+ shutil.copytree(TARGET,STAGE,ignore=shutil.ignore_patterns('semantic-index.json','*.tmp'))
+else:
+ STAGE.mkdir(parents=True)
+manifest=json.loads((STAGE/'manifest.json').read_text(encoding='utf-8-sig')) if (STAGE/'manifest.json').is_file() else []
 byid={x['id']:x for x in manifest}
 stamp=datetime.datetime.now(datetime.timezone.utc).isoformat()
 sha=lambda b:hashlib.sha256(b).hexdigest()
@@ -38,6 +41,10 @@ S='jakim ms standards 2026'; T='Jakim Training'; F='FHCB'; J='jkm'
 p=BASE/S/'MHMS2020_OFFICIAL.pdf'
 if p.is_file() and 'mhms' in byid:
  byid['mhms'].update(origin=S+'/'+p.name,originSha256=sha(p.read_bytes()),edition='2020',quality='text',note='Existing page-preserving MHMS extraction retained to preserve clause anchors.')
+if 'mhms' not in byid:
+ put('mhms','Malaysian Halal Management System 2020',S,'MHMS2020_OFFICIAL.pdf','official-copy','2020',url='https://www.halal.gov.my/')
+if 'sertu' not in byid:
+ put('sertu','Garis Panduan Sertu JAKIM',S,'GARIS_PANDUAN_SERTU_JAKIM-FULLTEXT.txt','official-copy','undated',url='https://www.halal.gov.my/')
 put('mpphm-2020','MPPHM Domestik 2020 — base edition',F,'MPPHMDomestik2020.pdf','official-copy','2020',url='https://www.halal.gov.my/',note='Base edition; reconcile Circular 1/2026 before applying.')
 put('mpphm-2026-ocr','MPPHM 2020 amendment — Circular 1/2026 OCR',S,'PPSHMBIL1-2026-OCR-COMPLETE.txt','ocr-review','2026','ocr',note='OCR contains recognition errors; confirm exact clauses against scanned original, not validated automatically.')
 put('mpphm-2026-parse','Circular 1/2026 amended manual — research parse',S,'ppshmbil1-2026-amended-manual-full-parse.md','review-required','2026','research')

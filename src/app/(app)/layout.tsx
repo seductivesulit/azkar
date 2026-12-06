@@ -23,7 +23,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
 
   return (
     <div className="flex h-screen overflow-hidden">
-      <Sidebar organizationName={organizationName} alertCount={alertSummary.stats.total} />
+      <Sidebar role={context.role} organizationName={organizationName} alertCount={alertSummary.stats.total} />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <Topbar
           organizationName={organizationName}
@@ -39,7 +39,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         </main>
       </div>
       <FloatingActions />
-      <MobileNav alertCount={alertSummary.stats.total} />
+      <MobileNav role={context.role} alertCount={alertSummary.stats.total} />
     </div>
   );
 }

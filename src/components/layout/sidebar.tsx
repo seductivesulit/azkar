@@ -30,7 +30,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { FOOTER_NAV, NAV_GROUPS, type NavItem } from "@/config/navigation";
+import { visibleFooter, visibleNavGroups, type NavItem } from "@/config/navigation";
 
 const ICONS: Record<string, LucideIcon> = {
   BookOpen,Brain,ChartLine,GraduationCap,Library,ShieldCheck,
@@ -107,9 +107,11 @@ function NavLink({
 export function Sidebar({
   organizationName,
   alertCount,
+  role,
 }: {
   organizationName: string;
   alertCount: number;
+  role:string;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
@@ -153,7 +155,7 @@ export function Sidebar({
 
       <nav className="tq-scroll -mx-1 flex-1 overflow-x-hidden overflow-y-auto px-1">
         <div className="flex flex-col gap-3.5 pt-1.5">
-          {NAV_GROUPS.map((group) => (
+          {visibleNavGroups(role).map((group) => (
             <div key={group.title} className="relative flex flex-col gap-0.5">
               {!collapsed ? (
                 <p className="px-2.5 pb-1 text-[13px] text-tq-mut">{group.title}</p>
@@ -173,7 +175,7 @@ export function Sidebar({
       </nav>
 
       <div className="flex flex-col gap-0.5 border-t border-tq-ln pt-2.5">
-        {FOOTER_NAV.map((item) => {
+        {visibleFooter(role).map((item) => {
           if (collapsed) {
             const Icon = ICONS[item.icon] ?? CircleHelp;
             return (
@@ -233,7 +235,7 @@ export function Sidebar({
           ) : null}
         </button>
       </div>
-      <NavigationDialog open={searchOpen} onClose={()=>setSearchOpen(false)}/>
+      <NavigationDialog role={role} open={searchOpen} onClose={()=>setSearchOpen(false)}/>
     </aside>
   );
 }

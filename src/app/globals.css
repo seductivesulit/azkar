@@ -450,7 +450,7 @@
 .dark{--tq-bg:#11251e;--tq-sub:#0e2019;--tq-over:#1b3228;--tq-fill:#28443a;--tq-ink:#f0f3eb;--tq-mut:#b0c3b8;--tq-ln:#365246;--tq-ctl:#829f8f;--accent-primary:#b9d7c5;--tq-ok:#95d9b2}
 .azkar-brand-header{background:#10271f;color:#f4e9df;border-bottom:1px solid #31483b}
 .azkar-hero{background:radial-gradient(ellipse at 75% 40%,#234b3b 0%,#10271f 60%,#0b1c16 100%);color:#f6f5f0}
-.azkar-art{overflow:hidden;mask-image:radial-gradient(ellipse 73% 76% at 50% 50%,#000 47%,transparent 99%);mix-blend-mode:screen}
+.azkar-art{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent),linear-gradient(to bottom,transparent,#000 11%,#000 89%,transparent);mask-composite:intersect;mix-blend-mode:screen}
 .azkar-art img{display:block}
 .azkar-eyebrow,.azkar-section-label{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:#d7b9a5}
 .azkar-section-label{color:var(--tq-ok)}
