@@ -4,7 +4,7 @@ import {fuse} from "@/lib/domain/azkar-hybrid";
 import fs from "node:fs/promises";
 import path from "node:path";
 import {createHash} from "node:crypto";
-type Source={id:string;title:string;file:string;kind:string;url:string;sha256:string;bytes:number;reviewStatus:string;ingestedAt:string;origin?:string;originSha256?:string;edition?:string;quality?:string;note?:string;facsimile?:string;facsimileSha256?:string;facsimilePages?:number;pageCoverageVerified?:boolean};
+type Source={id:string;title:string;file:string;kind:string;url:string;sha256:string;bytes:number;reviewStatus:string;ingestedAt:string;origin?:string;originSha256?:string;edition?:string;quality?:string;note?:string;facsimile?:string;facsimileSha256?:string;facsimilePages?:number;pageCoverageVerified?:boolean;trainingCategory?:string;trainingMode?:string;trainingSections?:{title:string;page:number}[];sourcePages?:number;textPages?:number};
 export type Passage={id:string;source:string;sha256:string;title:string;locator:string;kind:string;reviewStatus:string;url:string;text:string};
 export type SourceReview={status:string;sha256:string;version:string;effectiveDate:string};
 const dir=process.env.AZKAR_KNOWLEDGE_DIR||path.join(process.cwd(),"knowledge","azkar");

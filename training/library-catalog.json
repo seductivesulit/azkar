@@ -1,0 +1,499 @@
+{
+  "schema": 1,
+  "sourceFolder": "Jakim Training",
+  "sources": [
+    {
+      "id": "local-training-competency-master",
+      "title": "JAKIM-aligned competency master playbook — 25 volumes",
+      "file": "JAKIM-Aligned_Halal_Competency_Training_Playbook.pdf",
+      "category": "Professional development",
+      "mode": "practice-reference",
+      "edition": "2026-10-02",
+      "note": "Full study reference, includes answer keys and practice questions; not the independently graded AZKAR examination."
+    },
+    {
+      "id": "local-training-risk-sop",
+      "title": "Halal risk-control SOP workshop",
+      "file": "procedures-for-halal-risk-control-2.pdf",
+      "category": "Risk & operational control",
+      "mode": "template",
+      "edition": "undated",
+      "note": "Sample SOP, pages 4–7 contain uncompleted fields; do not treat as a finished HAS procedure. Validate terminology, segregation, supplier and purification rules against applicable primary requirements."
+    },
+    {
+      "id": "local-training-audit-sample",
+      "title": "Internal Halal auditing — practical sample documents",
+      "file": "internal-halal-auditing-documents-and-ma.pdf",
+      "category": "Audit & corrective action",
+      "mode": "historical-example",
+      "edition": "2016",
+      "note": "Ahmad Sahir Jais, Internal Halal Auditing – For Foodservice and Food-Based Manufacturing, Politeknik Merlimau Melaka, 2016. Sample workflow/forms; MS 1500:2009 and third-revision manual references are historical."
+    },
+    {
+      "id": "local-training-governance-maqasid",
+      "title": "Sustainable Halal governance and Maqasid al-Shariah",
+      "file": "Sustainability+of+Halal+Governance.pdf",
+      "category": "Governance & ethics",
+      "mode": "academic",
+      "edition": "2022",
+      "note": "Che Rosmawati Che Mohd Zain and Zalina Zakaria, Journal of Shariah Law Research 7(2), 199–222. Academic interpretation, not normative requirements."
+    },
+    {
+      "id": "local-training-audit-execution",
+      "title": "Audit execution and practical methods",
+      "file": "audit-execution-internal-halal-auditing.pdf",
+      "category": "Audit & corrective action",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Teaching material; check criteria against current sources."
+    },
+    {
+      "id": "local-training-audit-hdc",
+      "title": "HDC internal Halal audit conference training",
+      "file": "-halal-internal-audit.pdf",
+      "category": "Audit & corrective action",
+      "mode": "historical-example",
+      "edition": "2011",
+      "note": "Historical conference training."
+    },
+    {
+      "id": "local-training-audit-deck",
+      "title": "Internal Halal audit training — 83 pages",
+      "file": "internal-halal-audit.pdf",
+      "category": "Audit & corrective action",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Teaching material; verify scheme applicability."
+    },
+    {
+      "id": "local-training-audit-consumerism",
+      "title": "Halal audit system and consumerism",
+      "file": "nfo-halal-audit.pdf",
+      "category": "Governance & ethics",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Historical teaching deck; not regulatory criteria."
+    },
+    {
+      "id": "local-training-has-academy",
+      "title": "HAS development training",
+      "file": "halal-academy-has-development.pdf",
+      "category": "HAS & IHCS",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Source training deck; confirm edition and applicable requirements."
+    },
+    {
+      "id": "local-training-has-idcp",
+      "title": "HAS management workshop",
+      "file": "halal-assurance-management-system-idcp.pdf",
+      "category": "HAS & IHCS",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "International provider teaching deck; do not assume Malaysian recognition."
+    },
+    {
+      "id": "local-training-has-foodservice",
+      "title": "HAS for foodservice and manufacturing",
+      "file": "halal-assurance-system-has-for-foodservi.pdf",
+      "category": "HAS & IHCS",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Ahmad Sahir Jais teaching reference; local study use."
+    },
+    {
+      "id": "local-training-has-guidelines",
+      "title": "Earlier Halal assurance management system guidelines",
+      "file": "halal-assurance-management-system-guidelines-malaysia-halal-certification.pdf",
+      "category": "HAS & IHCS",
+      "mode": "historical-example",
+      "edition": "edition to verify",
+      "note": "Historical context; MHMS 2020 and current amendments must be checked."
+    },
+    {
+      "id": "local-training-quality-audit",
+      "title": "Halal quality assurance practices and audit",
+      "file": "l5-iha-haccp.pdf",
+      "category": "Audit & corrective action",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Quality and audit teaching material."
+    },
+    {
+      "id": "local-training-he-polytechnic",
+      "title": "Professional certification in Halal Executive — PolyCC learning text",
+      "file": "HALAL TRAINING PROVIDER PROFESSIONAL CERTIFICATION IN HALAL EXECUTIVE.pdf",
+      "category": "Professional development",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Training-provider material; availability or recognition is not established by possession of this copy."
+    },
+    {
+      "id": "local-training-he-risk",
+      "title": "Halal Executive risk and raw-material control",
+      "file": "kursus-latihan-halal-eksekutif-.pdf",
+      "category": "Risk & operational control",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Malay-language source slides; preserve source language."
+    },
+    {
+      "id": "local-training-risk-flow",
+      "title": "Halal risk control — process flow examples",
+      "file": "halal-risk-control.pdf",
+      "category": "Risk & operational control",
+      "mode": "template",
+      "edition": "undated",
+      "note": "Sample flow charts, not a verified site-specific plan."
+    },
+    {
+      "id": "local-training-raw-material-sop",
+      "title": "Purchasing, receiving, storage and related SOP examples",
+      "file": "sop-5-1-5-2-.pdf",
+      "category": "Risk & operational control",
+      "mode": "template",
+      "edition": "undated",
+      "note": "Use as worked examples only; verify source requirements."
+    },
+    {
+      "id": "local-training-retailing",
+      "title": "Halal retailing — polytechnic module",
+      "file": "Halal Retailing.pdf",
+      "category": "Logistics & retail",
+      "mode": "teaching",
+      "edition": "undated",
+      "note": "Polytechnic learning reference; distinguish historical and current standards."
+    },
+    {
+      "id": "local-training-logistics-integrity",
+      "title": "Halal integrity in the supply chain — reading reference",
+      "file": "Halal integrity in the supply chain.pdf",
+      "category": "Logistics & retail",
+      "mode": "academic",
+      "edition": "edition to verify",
+      "note": "Third-party publication; local authorized reading only."
+    },
+    {
+      "id": "local-training-retail-old-standard",
+      "title": "MS 2400-3:2010 retailing overview",
+      "file": "HALAL - Requirements for Retailing - MS 2400-3_2010.pdf",
+      "category": "Logistics & retail",
+      "mode": "historical-example",
+      "edition": "2010 edition",
+      "note": "Historical Standards Map overview, not full standard or current normative text."
+    },
+    {
+      "id": "local-training-application-readiness",
+      "title": "Halal certification readiness sample checklist",
+      "file": "Halal Certification Readiness Checklist.pdf",
+      "category": "Certification preparation",
+      "mode": "template",
+      "edition": "undated",
+      "note": "Sample checklist; verify applicable scheme and current submission requirements."
+    },
+    {
+      "id": "local-training-application-form",
+      "title": "Processing establishment application form — historical example",
+      "file": "Halal Application form for the processing establishment.pdf",
+      "category": "Certification preparation",
+      "mode": "historical-example",
+      "edition": "edition to verify",
+      "note": "Historical form; not an official current portal submission form."
+    },
+    {
+      "id": "local-training-processed-foods",
+      "title": "Processed-food certification scheme — external provider reference",
+      "file": "SC-012-IN-rev.0-JAKIM-Processed-Foods.pdf",
+      "category": "Certification preparation",
+      "mode": "teaching",
+      "edition": "2023",
+      "note": "External scheme document; verify issuer, jurisdiction, recognition and validity before use."
+    },
+    {
+      "id": "local-training-tot-mpphm",
+      "title": "MPPHM trainer-of-trainers historical material",
+      "file": "sop-halal-tot-miha-feb-17-print-pdf.pdf",
+      "category": "Certification preparation",
+      "mode": "historical-example",
+      "edition": "2017 (filename indication)",
+      "note": "Historic training; reconcile with MPPHM 2020 and amendments."
+    },
+    {
+      "id": "local-training-mhms-english",
+      "title": "MHMS 2020 — English study translation",
+      "file": "TEACHING_MHMS2020_ENG_Translation.pdf",
+      "category": "HAS & IHCS",
+      "mode": "translation",
+      "edition": "2020",
+      "note": "English translation, not authoritative substitute for the original Malay text."
+    },
+    {
+      "id": "local-training-competency-gaps",
+      "title": "Research — Halal talent development gaps",
+      "file": "IDENTIFYING GAPS IN HALAL TALENT DEVELOPMENT AND MANAGEMENT IN.pdf",
+      "category": "Professional development",
+      "mode": "academic",
+      "edition": "edition to verify",
+      "note": "Systematic literature review; not a competency accreditation instrument."
+    },
+    {
+      "id": "local-training-competency-evaluation",
+      "title": "Research — Halal Executive training assessment",
+      "file": "UITM_74866_HE_TRAINING_ASSESSMENT.pdf",
+      "category": "Professional development",
+      "mode": "academic",
+      "edition": "edition to verify",
+      "note": "Academic training evaluation research."
+    },
+    {
+      "id": "local-training-governance-ecosystem",
+      "title": "Research — Malaysia’s Halal ecosystem",
+      "file": "MALAYSIA’S HALAL ECOSYSTEM A STRATEGIC MODEL FOR GLOBAL HALAL.pdf",
+      "category": "Governance & ethics",
+      "mode": "academic",
+      "edition": "2025",
+      "note": "Journal article; research context, not regulation."
+    },
+    {
+      "id": "local-training-assurance-longitudinal",
+      "title": "Research — sustaining Halal assurance beyond certification",
+      "file": "Strengthening+Halal+Assurance+Beyond+Certification+A+Longitudinal+Evidence+from+a+Malaysian+Frozen+Food+Manufacturer.pdf",
+      "category": "Governance & ethics",
+      "mode": "academic",
+      "edition": "edition to verify",
+      "note": "Case-study research; avoid generalizing findings as mandatory controls."
+    },
+    {
+      "id": "local-training-cost-components",
+      "title": "Research — cost components of MS 1500:2019",
+      "file": "Tracing the Cost Components in Halal Standard MS.pdf",
+      "category": "Governance & ethics",
+      "mode": "academic",
+      "edition": "edition to verify",
+      "note": "Research on costs, not prescribed fees."
+    },
+    {
+      "id": "local-training-hpb-ecosystem",
+      "title": "HPB training-provider ecosystem research",
+      "file": "HPB_TRAINING_ECOSYSTEM.md",
+      "category": "Professional development",
+      "mode": "research",
+      "edition": "edition to verify",
+      "note": "Research and provider discovery; verify current recognition."
+    },
+    {
+      "id": "local-training-sirim-catalogue",
+      "title": "SIRIM training programme catalogue 2026",
+      "file": "SIRIM_ATP_2026.pdf",
+      "category": "Professional development",
+      "mode": "provider-catalogue",
+      "edition": "2026",
+      "note": "Dated catalogue; course availability and recognition require direct confirmation."
+    },
+    {
+      "id": "local-training-hpb-june",
+      "title": "HPB training-provider register — June 2026 snapshot",
+      "file": "HPB_PLH_REGISTER_JUN2026.pdf",
+      "category": "Professional development",
+      "mode": "historical-example",
+      "edition": "2026-06",
+      "note": "Earlier snapshot; use newer verified register for current recognition."
+    },
+    {
+      "id": "local-training-ihc-administration",
+      "title": "Internal Halal Committee administration — study extract",
+      "file": "DECK_IHC_Administration_38p.txt",
+      "category": "HAS & IHCS",
+      "mode": "teaching",
+      "edition": "edition to verify",
+      "note": "Existing source extract; corresponding PDF not identified in this folder."
+    },
+    {
+      "id": "local-training-standards-catalogue",
+      "title": "IEM library Malaysian Standards catalogue — study extract",
+      "file": "DOC_IEM_MS_Standards_Catalogue_162p.txt",
+      "category": "Certification preparation",
+      "mode": "catalogue",
+      "edition": "edition to verify",
+      "note": "Catalogue only, not normative text."
+    },
+    {
+      "id": "local-training-standards-reference",
+      "title": "JAKIM 17 standards research reference — study extract",
+      "file": "DOC_JAKIM_17MS_Reference_41p.txt",
+      "category": "Certification preparation",
+      "mode": "research",
+      "edition": "edition to verify",
+      "note": "Reference synthesis; do not rely on unverified clause wording."
+    },
+    {
+      "id": "local-training-provider-awareness",
+      "title": "Al-Barakah — Halal awareness",
+      "file": "albarakah_course_awareness.md",
+      "category": "Professional development",
+      "mode": "provider-reference",
+      "edition": "edition to verify",
+      "note": "Provider learning reference; promotional and regulatory claims require primary-source verification."
+    },
+    {
+      "id": "local-training-provider-competency",
+      "title": "Al-Barakah — Halal competency",
+      "file": "albarakah_course_halal_competency.md",
+      "category": "Professional development",
+      "mode": "provider-reference",
+      "edition": "edition to verify",
+      "note": "Provider learning reference; promotional and regulatory claims require primary-source verification."
+    },
+    {
+      "id": "local-training-provider-has-logistics",
+      "title": "Al-Barakah — HAS for logistics",
+      "file": "albarakah_course_has_logistics.md",
+      "category": "Logistics & retail",
+      "mode": "provider-reference",
+      "edition": "edition to verify",
+      "note": "Provider learning reference; promotional and regulatory claims require primary-source verification."
+    },
+    {
+      "id": "local-training-provider-internal-audit",
+      "title": "Al-Barakah — Internal Halal audit",
+      "file": "albarakah_course_internal_audit.md",
+      "category": "Audit & corrective action",
+      "mode": "provider-reference",
+      "edition": "edition to verify",
+      "note": "Provider learning reference; promotional and regulatory claims require primary-source verification."
+    },
+    {
+      "id": "local-training-provider-external-audit",
+      "title": "Al-Barakah — External audit preparation",
+      "file": "albarakah_guide_external_audit.md",
+      "category": "Audit & corrective action",
+      "mode": "provider-reference",
+      "edition": "edition to verify",
+      "note": "Provider learning reference; promotional and regulatory claims require primary-source verification."
+    },
+    {
+      "id": "local-training-provider-transport",
+      "title": "Al-Barakah — MS 2400-1 transportation",
+      "file": "albarakah_ms2400_1_transportation.md",
+      "category": "Logistics & retail",
+      "mode": "provider-reference",
+      "edition": "edition to verify",
+      "note": "Provider learning reference; promotional and regulatory claims require primary-source verification."
+    },
+    {
+      "id": "local-training-provider-warehouse",
+      "title": "Al-Barakah — MS 2400-2 warehousing",
+      "file": "albarakah_ms2400_2_warehousing.md",
+      "category": "Logistics & retail",
+      "mode": "provider-reference",
+      "edition": "edition to verify",
+      "note": "Provider learning reference; promotional and regulatory claims require primary-source verification."
+    },
+    {
+      "id": "local-training-provider-ms2400",
+      "title": "Al-Barakah — MS 2400 series overview",
+      "file": "albarakah_ms2400_overview.md",
+      "category": "Logistics & retail",
+      "mode": "provider-reference",
+      "edition": "edition to verify",
+      "note": "Provider learning reference; promotional and regulatory claims require primary-source verification."
+    }
+  ],
+  "archiveOnly": [
+    [
+      "oic-standards-halal.pdf",
+      "damaged-pdf",
+      "34 pages; no readable text and corrupt compressed streams; acquire a clean original."
+    ],
+    [
+      "DTF50184 HALAL ASSURANCE SYSTEM.pdf",
+      "image-only",
+      "No meaningful text layer; exam material, original retained."
+    ],
+    [
+      "Halal Application Checklist.pdf",
+      "image-only",
+      "No text layer; original retained."
+    ],
+    [
+      "Prosedur Bahagian Hab Halal.pdf",
+      "image-only",
+      "No text layer; original retained."
+    ],
+    [
+      "halal-quality-assurance-sop.pdf",
+      "partial-text",
+      "25 of 58 pages have meaningful text; retain original for visual training."
+    ],
+    [
+      "2023 Halal Mastery e-Book.pdf",
+      "rights-review",
+      "Commercial e-book, local original only pending authorized reuse review."
+    ],
+    [
+      "halal-assurance-management-system.pdf",
+      "company-example",
+      "Company-specific manual; preserve original without indexing operational or personal data."
+    ],
+    [
+      "has-ck-product.pdf",
+      "company-example",
+      "Company-specific HAS manual; preserve original."
+    ],
+    [
+      "lcs-has-07-process-flow-chart-.pdf",
+      "company-example",
+      "Company-specific process records; original only."
+    ],
+    [
+      "ingredients masterlist.xlsx",
+      "operational-record",
+      "Use as operational template/reference, not general AI training content."
+    ],
+    [
+      "‌Ingredients List.xlsx",
+      "operational-record",
+      "Duplicate operational workbook, original retained."
+    ],
+    [
+      "DPP40093 INTERNATIONAL TRADE.pdf",
+      "assessment-original",
+      "Past examination; preserve as reference, not graded bank."
+    ],
+    [
+      "halal-internal-audit.pdf",
+      "misleading-title",
+      "Content appears to contain a pre-sertu evaluation workflow; original retained pending classification."
+    ],
+    [
+      "contoh-internal-audit.pdf",
+      "alternate-edition",
+      "Related 2016 sample; 20-page supplied copy selected for teaching."
+    ],
+    [
+      "info-contoh-internal-audit.pdf",
+      "alternate-edition",
+      "Duplicate of related 22-page sample."
+    ]
+  ],
+  "authored": [
+    {
+      "id": "local-training-workshop-risk",
+      "title": "AZKAR practical workshop — Halal risk control and HCP",
+      "file": "risk-control-workshop.md",
+      "category": "Risk & operational control"
+    },
+    {
+      "id": "local-training-workshop-audit",
+      "title": "AZKAR practical workshop — Internal audit and CAPA",
+      "file": "audit-practice-workshop.md",
+      "category": "Audit & corrective action"
+    },
+    {
+      "id": "local-training-workshop-governance",
+      "title": "AZKAR practical workshop — Maqasid and ethical governance",
+      "file": "governance-workshop.md",
+      "category": "Governance & ethics"
+    }
+  ]
+}

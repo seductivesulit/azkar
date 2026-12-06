@@ -117,6 +117,9 @@ for sid,title,name in [
  put('local-research-'+sid,title,S,name,'review-required','local 2026 research','research',note='User-supplied research; check currency and primary source. Local retrieval only.')
 put('local-study-training-ecosystem','Training ecosystem — Round 5',T,'JAKIM_TRAINING_ECOSYSTEM_R5.md','training-reference','local 2026 study edition','research',note='Supplementary learning. Local retrieval only.')
 
+from training_library import import_training
+import_training(ROOT,BASE,STAGE,byid,rows,put)
+
 # Inventory all source files, not arbitrary unreviewed content. No raw files or text copied to Git.
 seen={};inventory=[]
 for folder in (F,S,T,J):

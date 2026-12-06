@@ -2,9 +2,11 @@ import "server-only";
 import {prisma} from "@/lib/db";
 import {sources,course} from "./azkar-knowledge";
 import {createHash} from "node:crypto";
+import {trainingReferenceUnits} from "@/lib/domain/azkar-training-units";
 export type Unit={id:string;title:string;content:string};
 export async function loadCourse(id:string){
  const c=await course(id);if(!c)return null;
+ if(id.startsWith("local-training-")&&c.source.trainingMode!=="workshop")return {source:c.source,units:trainingReferenceUnits(c.content,c.source.trainingSections)};
  const lines=c.content.split(/\r?\n/),units:Unit[]=[];
  let title="Introduction",buffer:string[]=[];
  function flush(){const content=buffer.join("\n").trim();if(content){const id=createHash("sha256").update(title+"\n"+content).digest("hex").slice(0,20);units.push({id,title,content});}buffer=[];}
@@ -19,7 +21,7 @@ export async function learningProgress(org:string,user:string){
 }
 export async function courseList(org:string,user:string){
  const [list,progress]=await Promise.all([sources(),learningProgress(org,user)]);
- return Promise.all(list.filter(s=>["training","training-reference"].includes(s.kind)).map(async s=>{const c=await loadCourse(s.id);const units=c?.units??[];return {id:s.id,title:s.title,reviewStatus:s.reviewStatus,units:units.length,completed:units.filter(u=>progress.some(p=>p.courseId===s.id&&p.unitId===u.id)).length};}));
+ return Promise.all(list.filter(s=>["training","training-reference"].includes(s.kind)).map(async s=>{const c=await loadCourse(s.id);const units=c?.units??[];return {id:s.id,title:s.title,reviewStatus:s.reviewStatus,category:s.trainingCategory??(s.kind==="training"?"Core assessed pathways":"Supplementary learning"),mode:s.trainingMode??(s.kind==="training"?"core-learning":"study-reference"),note:s.note,sourcePages:s.sourcePages,units:units.length,completed:units.filter(u=>progress.some(p=>p.courseId===s.id&&p.unitId===u.id)).length};}));
 }
 export async function setUnitProgress(org:string,user:string,courseId:string,unitId:string,complete:boolean){
  const c=await loadCourse(courseId);if(!c?.units.some(u=>u.id===unitId))throw Error("Unknown course unit");await ensure();
