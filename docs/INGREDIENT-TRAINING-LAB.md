@@ -1,0 +1,3 @@
+# Offline ingredient and applied training laboratory
+
+Browser-only training triage, with origin, manufacturer, processing, cross-contact, lot and certificate evidence checks; explicit hold and review states; JSON export. Not an ingredient verdict, certification or validated exhaustive rule set. Five additional audit/competency scenarios cover laboratory report integrity, ingredient feedstock, cold-chain excursions, seal discrepancies and fatwa jurisdiction. No paid API. Validate live APIs separately, preserve the existing private regulatory corpus, and obtain subject expert review before operational reliance.

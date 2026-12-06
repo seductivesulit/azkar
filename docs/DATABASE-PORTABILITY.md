@@ -1,0 +1,3 @@
+# Database portability groundwork
+
+Parameterized portable SQL replaces SQLite-style positional placeholders in credentials, refresh sessions, password recovery and throttling. Explicit conflict keys replace INSERT OR IGNORE in learning, notifications, preparation and evidence review. Auth rate bucket uses BIGINT for epoch milliseconds; existing SQLite data is unchanged. AI quota conflict references are disambiguated. These changes do not complete a PostgreSQL port. Remaining: BLOB/BYTEA handling, auth bootstrap independent of demo seeding, PostgreSQL schema/client generation, raw SQL compatibility testing, data migration/rollback, concurrency tests, evidence storage and cloud acceptance. No live database migration was performed.

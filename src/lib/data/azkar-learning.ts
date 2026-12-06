@@ -25,6 +25,6 @@ export async function courseList(org:string,user:string){
 }
 export async function setUnitProgress(org:string,user:string,courseId:string,unitId:string,complete:boolean){
  const c=await loadCourse(courseId);if(!c?.units.some(u=>u.id===unitId))throw Error("Unknown course unit");await ensure();
- if(complete)await prisma.$executeRaw`INSERT OR IGNORE INTO "AzkarLearningProgress" ("organizationId","userId","courseId","unitId","completedAt") VALUES (${org},${user},${courseId},${unitId},${new Date().toISOString()})`;
+ if(complete)await prisma.$executeRaw`INSERT INTO "AzkarLearningProgress" ("organizationId","userId","courseId","unitId","completedAt") VALUES (${org},${user},${courseId},${unitId},${new Date().toISOString()}) ON CONFLICT("organizationId","userId","courseId","unitId") DO NOTHING`;
  else await prisma.$executeRaw`DELETE FROM "AzkarLearningProgress" WHERE "organizationId"=${org} AND "userId"=${user} AND "courseId"=${courseId} AND "unitId"=${unitId}`;
 }

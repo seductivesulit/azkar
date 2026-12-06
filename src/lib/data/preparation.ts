@@ -18,7 +18,7 @@ export async function savePreparation(org:string,user:string,mode:string,w:Works
  if(!org||!user)throw Error("Organization membership required");await ensureTable();
  const next={...w,revision:w.revision+1},data=JSON.stringify(next),now=new Date().toISOString();
  return prisma.$transaction(async tx=>{
-  if(w.revision===0){const changed=await tx.$executeRaw`INSERT OR IGNORE INTO "PreparationWorkspace" ("organizationId","userId","mode","payload","revision","updatedAt") VALUES (${org},${user},${mode},${data},1,${now})`;if(changed!==1)throw Error("Workspace changed; reload before saving");}
+  if(w.revision===0){const changed=await tx.$executeRaw`INSERT INTO "PreparationWorkspace" ("organizationId","userId","mode","payload","revision","updatedAt") VALUES (${org},${user},${mode},${data},1,${now}) ON CONFLICT("organizationId","userId","mode") DO NOTHING`;if(changed!==1)throw Error("Workspace changed; reload before saving");}
   else{const changed=await tx.$executeRaw`UPDATE "PreparationWorkspace" SET "payload"=${data},"revision"=${next.revision},"updatedAt"=${now} WHERE "organizationId"=${org} AND "userId"=${user} AND "mode"=${mode} AND "revision"=${w.revision}`;if(changed!==1)throw Error("Workspace changed; reload before saving");}
   await tx.$executeRaw`INSERT INTO "PreparationHistory" ("organizationId","userId","mode","revision","payload","updatedAt") VALUES (${org},${user},${mode},${next.revision},${data},${now})`;
   return next;
