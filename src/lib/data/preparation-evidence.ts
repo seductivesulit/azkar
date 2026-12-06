@@ -5,7 +5,7 @@ export type EvidenceMeta={id:string;requirementId:string;name:string;mime:string
 type EvidenceRecord=EvidenceMeta&{content:Uint8Array};
 const MAX_FILE=10*1024*1024, MAX_TOTAL=50*1024*1024;
 async function ensure(){
-  await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "PreparationEvidence" ("id" TEXT PRIMARY KEY,"organizationId" TEXT NOT NULL,"userId" TEXT NOT NULL,"mode" TEXT NOT NULL,"requirementId" TEXT NOT NULL,"name" TEXT NOT NULL,"mime" TEXT NOT NULL,"size" INTEGER NOT NULL,"sha256" TEXT NOT NULL,"createdAt" TEXT NOT NULL,"content" BLOB NOT NULL)`;
+  if(process.env.AZKAR_DB_PROVIDER==="postgresql"){await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "PreparationEvidence" ("id" TEXT PRIMARY KEY,"organizationId" TEXT NOT NULL,"userId" TEXT NOT NULL,"mode" TEXT NOT NULL,"requirementId" TEXT NOT NULL,"name" TEXT NOT NULL,"mime" TEXT NOT NULL,"size" INTEGER NOT NULL,"sha256" TEXT NOT NULL,"createdAt" TEXT NOT NULL,"content" BYTEA NOT NULL)`;}else{await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "PreparationEvidence" ("id" TEXT PRIMARY KEY,"organizationId" TEXT NOT NULL,"userId" TEXT NOT NULL,"mode" TEXT NOT NULL,"requirementId" TEXT NOT NULL,"name" TEXT NOT NULL,"mime" TEXT NOT NULL,"size" INTEGER NOT NULL,"sha256" TEXT NOT NULL,"createdAt" TEXT NOT NULL,"content" BLOB NOT NULL)`;}
   await prisma.$executeRaw`CREATE INDEX IF NOT EXISTS "PreparationEvidence_scope" ON "PreparationEvidence" ("organizationId","userId","mode")`;
 }
 export async function listEvidence(org:string,user:string,mode:string):Promise<EvidenceMeta[]>{
