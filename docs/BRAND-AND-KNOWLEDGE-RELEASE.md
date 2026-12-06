@@ -12,3 +12,7 @@ Copyright © 2026 Global Halal Supply Chain Limited HK. All rights reserved for 
 A complete text copy of a standard may enter the clause register only after an authorized reviewer records the applicable edition and license/authorization reference. OCR and preview records remain non-primary. The import script also supports a fresh checkout without a prior private corpus.
 
 Original-file access is read-only, hash-verified, restricted to an explicit organization allowlist and source-root configuration. Set AZKAR_SOURCE_ROOT to the parent of the four authorized folders and AZKAR_SOURCE_REVIEW_ORGS to approved organization IDs (comma-separated). Files are served as attachments; no original content is published to GitHub.
+
+## Source remediation refresh
+
+Recovered circular extracts are classified as OCR references with original PDF SHA-256, page counts and matching page-marker status. The announcement index is a discovery aid only. Sanitized web captures retain original HTML fingerprints; the Scribd record is a public preview only. Raw HTML is not served, and recovered web captures are excluded from external model requests. Historical applicability and OCR accuracy still require review against the facsimile. Use `AZKAR_SEMANTIC_REUSE_DIR` pointing to an intact preceding corpus to reuse vectors only when its complete corpus fingerprint, model digest, passage fingerprints and vector dimensions match. `python scripts/verify-remediated-corpus.py knowledge/azkar-import-stage` verifies source hashes, page mapping and archive conversion records before promotion.

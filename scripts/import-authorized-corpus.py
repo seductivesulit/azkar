@@ -29,7 +29,7 @@ def put(id,title,folder,name,kind,edition,quality='text',url='',note=''):
    rows.append({'id':id,'status':'insufficient-text','source':folder+'/'+name,'pages':len(pages),'textPages':meaningful});return
  else:
   content=raw.decode('utf-8-sig',errors='strict')
-  content=re.sub(r'^--- PAGE (\d+) ---\s*$',r'===== PDF PAGE \1 =====',content,flags=re.M)
+  content=re.sub(r'^--- (?:PDF )?PAGE (\d+) ---[ \t]*(?=\r?$)',r'===== PDF PAGE \1 =====',content,flags=re.M)
   content=re.sub(r'^===== PDF PAGE (\d+) \(manual page [^)]+\) =====\s*$',r'===== PDF PAGE \1 =====',content,flags=re.M)
  if len(content.strip())<200:
   rows.append({'id':id,'status':'insufficient-text','source':folder+'/'+name});return
@@ -75,6 +75,31 @@ for id,title,name in [('trainer-handbook','Combined trainer handbook','COMBINED_
  put(id,title,T,name,'training-reference','2026','training')
 for p in sorted((BASE/J).glob('*.pdf')):
  put('jkm-'+re.sub('[^a-z0-9]+','-',p.stem.lower()).strip('-'),p.stem+' — Halal information',J,p.name,'review-required','undated','text',note='Local information reference; not a normative standard.')
+# Recovered extracts retain original facsimile provenance and page coverage.
+for pdf in sorted((BASE/S/'circulars-archive').glob('PEK*.pdf')):
+ extract=pdf.with_name(pdf.stem+'-FULLTEXT.txt')
+ if not extract.is_file() or extract.stat().st_size==0:
+  rows.append({'status':'missing-extract','source':S+'/circulars-archive/'+pdf.name});continue
+ sid='circular-'+re.sub('[^a-z0-9]+','-',pdf.stem.lower()).strip('-')
+ with fitz.open(pdf) as doc: pages=len(doc)
+ text=extract.read_text(encoding='utf-8-sig')
+ markers=[int(x) for x in re.findall(r'^--- (?:PDF )?PAGE (\d+) ---[ \t]*$',text,re.M)]
+ complete=markers==list(range(1,pages+1))
+ put(sid,'JAKIM circular reference: '+pdf.stem,S,'circulars-archive/'+extract.name,'ocr-review','historical / applicability pending','ocr',note='Recovered OCR reference. Compare original facsimile and current applicability before reliance. '+('Page markers match all PDF pages.' if complete else 'Page boundaries are not independently mapped.'))
+ if sid in byid:
+  byid[sid].update(facsimile=S+'/circulars-archive/'+pdf.name,facsimileSha256=sha(pdf.read_bytes()),facsimilePages=pages,pageCoverageVerified=complete)
+put('bph-announcement-index','BPH announcement discovery index',S,'BPH_ANNOUNCEMENT_LINKS.txt','review-required','2026-12-06','index',url='https://sites.google.com/islam.gov.my/skkbph/hebahan-halal-malaysia',note='Titles, dates and in-suite correlations only; not full announcement texts.')
+for sid,title,folder,name,kind,quality in [
+ ('web-reference-dne-ms2400','DNE MS 2400 industry training reference',S,'dne_ms2400_industry','review-required','secondary'),
+ ('web-reference-jommohon-mhms','Jom Mohon Halal MHMS web rendering',S,'jommohonhalal_mhms2020','review-required','secondary'),
+ ('web-reference-albarakah','Al-Barakah certification preparation guide',T,'albarakah_ultimate_guide','training-reference','secondary'),
+ ('web-reference-scribd-hscm','Halal Supply Chain Management Insights — public preview',T,'scribd_lbb_hscm','preview','preview')]:
+ original=BASE/folder/(name+'.html')
+ put(sid,title,folder,name+'_from-html.md',kind,'captured 2026-12-06',quality,note='Sanitized secondary web capture; not a normative source. '+('Public front matter only; complete publication not available.' if kind=='preview' else 'Verify against primary sources.'))
+ if sid in byid and original.is_file():
+  byid[sid].update(facsimile=folder+'/'+original.name,facsimileSha256=sha(original.read_bytes()))
+  rows.append({'id':sid,'status':'converted-to-markdown','source':folder+'/'+original.name,'replacement':folder+'/'+name+'_from-html.md'})
+
 # Inventory all source files, not arbitrary unreviewed content. No raw files or text copied to Git.
 seen={};inventory=[]
 for folder in (F,S,T,J):
