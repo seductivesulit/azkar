@@ -15,3 +15,8 @@ The canonical 195-page JAKIM-Aligned Halal Competency Training Playbook (Human C
 - Restore/provision: run python scripts/import-authorized-corpus.py from a fresh checkout with the local four source folders present; run python scripts/verify-training-library.py knowledge/azkar-import-stage and scripts/verify-remediated-corpus.py before promotion. Use the existing fingerprint-verified incremental semantic-index build.
 
 Copyright © 2026 Global Halal Supply Chain Limited HK. Third-party materials retain their own attribution and rights.
+
+## OIC/SMIIC recovery route
+The damaged file's exact title/edition could not be established. Identify it against the original publisher's [standards catalogue](https://smiic.org/en/standards) or [training catalogue](https://smiic.org/en/training). Obtain the applicable clean licensed publication or authorized training copy; do not substitute an unrelated standard on the basis of the filename.
+
+The metadata-only file register is `training/source-audit-2026-12-06.json`. It records all 109 source files, 66 selected indexed originals, 24 alternate-format records and 19 other original-handling decisions. The isolated browser suite can be run against a staged corpus using `AZKAR_BROWSER_CORPUS`.

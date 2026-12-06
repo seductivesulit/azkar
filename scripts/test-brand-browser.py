@@ -6,7 +6,7 @@ base='http://127.0.0.1:3221'
 routes=['/command-centre','/dashboard','/notifications','/forecast','/alerts','/regulatory','/knowledge','/clauses','/academy','/curriculum','/intelligence','/preparation','/simulator','/evidence-review','/controlled-documents','/team-compliance','/audits','/has/policy','/has','/certificates','/products','/suppliers','/raw-materials','/traceability','/documents','/personnel','/calendar','/help','/settings']
 with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
  t=Path(tmp); db=t/'fixture.db'; shutil.copyfile(ROOT/'prisma'/'dev.db',db)
- corpus=ROOT/'knowledge'/'azkar'
+ corpus=Path(os.environ['AZKAR_BROWSER_CORPUS']).resolve() if os.environ.get('AZKAR_BROWSER_CORPUS') else ROOT/'knowledge'/'azkar'
  if not (corpus/'import-report.json').exists(): corpus=ROOT/'knowledge'/'azkar-import-stage'
  log=(t/'server.log').open('w',encoding='utf-8')
  env={**os.environ,'DATABASE_URL':'file:'+db.as_posix(),'AZKAR_KNOWLEDGE_DIR':str(corpus),'AZKAR_SEMANTIC':'0','NODE_ENV':'production'}
