@@ -1,0 +1,2086 @@
+{
+  "schemaVersion": 1,
+  "baselineDate": "2026-12-08",
+  "originalCount": 90,
+  "requirements": [
+    {
+      "id": "P0-01",
+      "originalRequirement": "Merge validated global-registration and governance changes",
+      "functionalSpecification": "Merge validated global-registration and governance changes",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [
+        "src/lib/domain/countries.ts",
+        "src/lib/domain/institutional-governance.ts"
+      ],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [
+        "test-countries",
+        "test-institutional-governance"
+      ],
+      "acceptanceEvidence": [
+        "PR #5 merged eb966962921ebee08e26af06f5c1f1ff01182a65",
+        "CI 47874342076, 47874342232, 47874342110 passed"
+      ],
+      "implementationStatus": "accepted",
+      "reviewStatus": "automated checks passed",
+      "deploymentStatus": "merged to main; not live",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-02",
+      "originalRequirement": "Deploy the latest compiled release to the actual testing instance",
+      "functionalSpecification": "Deploy the latest compiled release to the actual testing instance",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [
+        "candidate signup 752 total select options; governance present; hero unchanged"
+      ],
+      "implementationStatus": "deployment pending",
+      "reviewStatus": "pending",
+      "deploymentStatus": "candidate 3242 HTTP 200; public cutover blocked",
+      "remainingBlockers": [
+        "Gateway cutover execution denied; preserve existing service"
+      ]
+    },
+    {
+      "id": "P0-03",
+      "originalRequirement": "Verify all 249 country and territory options in the live browser",
+      "functionalSpecification": "Verify all 249 country and territory options in the live browser",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [
+        "test-countries"
+      ],
+      "acceptanceEvidence": [
+        "249 catalogue entries tested in previous release; candidate signup has three global selectors"
+      ],
+      "implementationStatus": "technically validated",
+      "reviewStatus": "pending",
+      "deploymentStatus": "candidate only",
+      "remainingBlockers": [
+        "External browser verification"
+      ]
+    },
+    {
+      "id": "P0-04",
+      "originalRequirement": "Verify persisted institutional governance declarations",
+      "functionalSpecification": "Verify persisted institutional governance declarations",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-05",
+      "originalRequirement": "Preserve the original AZKAR landing-page design",
+      "functionalSpecification": "Preserve the original AZKAR landing-page design",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [
+        "candidate homepage contains original headline"
+      ],
+      "implementationStatus": "technically validated",
+      "reviewStatus": "pending",
+      "deploymentStatus": "candidate only",
+      "remainingBlockers": [
+        "Visual browser comparison"
+      ]
+    },
+    {
+      "id": "P0-06",
+      "originalRequirement": "Complete external browser authentication testing",
+      "functionalSpecification": "Complete external browser authentication testing",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-07",
+      "originalRequirement": "Resolve permanent Cloudflare hosting architecture",
+      "functionalSpecification": "Resolve permanent Cloudflare hosting architecture",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-08",
+      "originalRequirement": "Complete full Appwrite backend migration",
+      "functionalSpecification": "Complete full Appwrite backend migration",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "in progress",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Existing Appwrite board is separate; relational migration qualification and rollback required"
+      ]
+    },
+    {
+      "id": "P0-09",
+      "originalRequirement": "Implement Appwrite-based identity and tenant mapping",
+      "functionalSpecification": "Implement Appwrite-based identity and tenant mapping",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-10",
+      "originalRequirement": "Migrate regulatory, audit, certification and learning records",
+      "functionalSpecification": "Migrate regulatory, audit, certification and learning records",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-11",
+      "originalRequirement": "Migrate authorized evidence storage",
+      "functionalSpecification": "Migrate authorized evidence storage",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-12",
+      "originalRequirement": "Integrate the team task board into the main AZKAR workspace",
+      "functionalSpecification": "Integrate the team task board into the main AZKAR workspace",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-13",
+      "originalRequirement": "Complete realtime, invitation and attachment tests",
+      "functionalSpecification": "Complete realtime, invitation and attachment tests",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-14",
+      "originalRequirement": "Verify Appwrite Analytics event receipt",
+      "functionalSpecification": "Verify Appwrite Analytics event receipt",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-15",
+      "originalRequirement": "Implement and test backup, restoration and rollback",
+      "functionalSpecification": "Implement and test backup, restoration and rollback",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-16",
+      "originalRequirement": "Close dependency, authorization and data-isolation security gaps",
+      "functionalSpecification": "Close dependency, authorization and data-isolation security gaps",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-17",
+      "originalRequirement": "Complete mobile, accessibility and browser acceptance",
+      "functionalSpecification": "Complete mobile, accessibility and browser acceptance",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-18",
+      "originalRequirement": "Establish release version visibility and deployment verification",
+      "functionalSpecification": "Establish release version visibility and deployment verification",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-19",
+      "originalRequirement": "Implement monitoring, error tracking and service health checks",
+      "functionalSpecification": "Implement monitoring, error tracking and service health checks",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P0-20",
+      "originalRequirement": "Resolve free-tier capacity limitations without unauthorized expenditure",
+      "functionalSpecification": "Resolve free-tier capacity limitations without unauthorized expenditure",
+      "dependencies": [],
+      "responsibleDevelopmentComponent": "release and infrastructure",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-01",
+      "originalRequirement": "Establish complete authoritative source and edition register",
+      "functionalSpecification": "Establish complete authoritative source and edition register",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [
+        "docs/v2/STANDARDS_COVERAGE_MATRIX.json"
+      ],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "in progress",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Authorized clause-level verification and reviewer approval"
+      ]
+    },
+    {
+      "id": "P1-02",
+      "originalRequirement": "Map every applicable clause to operational controls",
+      "functionalSpecification": "Map every applicable clause to operational controls",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-03",
+      "originalRequirement": "Map regulatory controls to learning outcomes",
+      "functionalSpecification": "Map regulatory controls to learning outcomes",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-04",
+      "originalRequirement": "Reconcile current amendments and superseded documents",
+      "functionalSpecification": "Reconcile current amendments and superseded documents",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-05",
+      "originalRequirement": "Complete image-only and partial-text source remediation",
+      "functionalSpecification": "Complete image-only and partial-text source remediation",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-06",
+      "originalRequirement": "Replace the damaged OIC/SMIIC source with the correct authorized edition",
+      "functionalSpecification": "Replace the damaged OIC/SMIIC source with the correct authorized edition",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-07",
+      "originalRequirement": "Complete source-use and redistribution rights verification",
+      "functionalSpecification": "Complete source-use and redistribution rights verification",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-08",
+      "originalRequirement": "Expand verified Quran and Hadith reference integration",
+      "functionalSpecification": "Expand verified Quran and Hadith reference integration",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-09",
+      "originalRequirement": "Build a structured Fiqh knowledge base",
+      "functionalSpecification": "Build a structured Fiqh knowledge base",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-10",
+      "originalRequirement": "Build a jurisdiction-aware Malaysian Fatwa register",
+      "functionalSpecification": "Build a jurisdiction-aware Malaysian Fatwa register",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-11",
+      "originalRequirement": "Expand ingredient and processing-aid intelligence",
+      "functionalSpecification": "Expand ingredient and processing-aid intelligence",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-12",
+      "originalRequirement": "Establish qualified regulatory and scholarly content review",
+      "functionalSpecification": "Establish qualified regulatory and scholarly content review",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-13",
+      "originalRequirement": "Introduce controlled content publication and approval",
+      "functionalSpecification": "Introduce controlled content publication and approval",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-14",
+      "originalRequirement": "Establish regulatory amendment impact assessment",
+      "functionalSpecification": "Establish regulatory amendment impact assessment",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P1-15",
+      "originalRequirement": "Validate complete coverage of all applicable certification schemes",
+      "functionalSpecification": "Validate complete coverage of all applicable certification schemes",
+      "dependencies": [
+        "P0-18"
+      ],
+      "responsibleDevelopmentComponent": "regulatory and source governance",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-01",
+      "originalRequirement": "Introduce the personalized Academy dashboard",
+      "functionalSpecification": "Introduce the personalized Academy dashboard",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-02",
+      "originalRequirement": "Establish 16 professional faculties",
+      "functionalSpecification": "Establish 16 professional faculties",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-catalogue.ts"
+      ],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "in progress",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Faculty taxonomy is not completed curriculum"
+      ]
+    },
+    {
+      "id": "P2-03",
+      "originalRequirement": "Develop role-specific learning pathways",
+      "functionalSpecification": "Develop role-specific learning pathways",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-04",
+      "originalRequirement": "Introduce foundational diagnostic assessments",
+      "functionalSpecification": "Introduce foundational diagnostic assessments",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-05",
+      "originalRequirement": "Transform reference documents into authored lessons",
+      "functionalSpecification": "Transform reference documents into authored lessons",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-practice.ts"
+      ],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "content review pending",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Independent review; remaining lessons"
+      ]
+    },
+    {
+      "id": "P2-06",
+      "originalRequirement": "Develop beginner, intermediate and advanced content",
+      "functionalSpecification": "Develop beginner, intermediate and advanced content",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-07",
+      "originalRequirement": "Introduce measurable learning outcomes",
+      "functionalSpecification": "Introduce measurable learning outcomes",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-practice.ts"
+      ],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "in progress",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-08",
+      "originalRequirement": "Build interactive presentations",
+      "functionalSpecification": "Build interactive presentations",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-09",
+      "originalRequirement": "Produce instructional diagrams and infographics",
+      "functionalSpecification": "Produce instructional diagrams and infographics",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-10",
+      "originalRequirement": "Develop narrated video and audio learning",
+      "functionalSpecification": "Develop narrated video and audio learning",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-11",
+      "originalRequirement": "Introduce flashcards and spaced retrieval",
+      "functionalSpecification": "Introduce flashcards and spaced retrieval",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-12",
+      "originalRequirement": "Implement searchable glossary and acronym intelligence",
+      "functionalSpecification": "Implement searchable glossary and acronym intelligence",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-13",
+      "originalRequirement": "Introduce contextual annotations and source navigation",
+      "functionalSpecification": "Introduce contextual annotations and source navigation",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-14",
+      "originalRequirement": "Add notes, bookmarks and revision tools",
+      "functionalSpecification": "Add notes, bookmarks and revision tools",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-15",
+      "originalRequirement": "Implement multilingual educational content",
+      "functionalSpecification": "Implement multilingual educational content",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-16",
+      "originalRequirement": "Develop mobile-first learning experiences",
+      "functionalSpecification": "Develop mobile-first learning experiences",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-17",
+      "originalRequirement": "Introduce accessible learning alternatives",
+      "functionalSpecification": "Introduce accessible learning alternatives",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-18",
+      "originalRequirement": "Implement practical downloadable workbooks",
+      "functionalSpecification": "Implement practical downloadable workbooks",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-19",
+      "originalRequirement": "Introduce trainer-led and self-paced learning modes",
+      "functionalSpecification": "Introduce trainer-led and self-paced learning modes",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P2-20",
+      "originalRequirement": "Create learner feedback and course improvement workflows",
+      "functionalSpecification": "Create learner feedback and course improvement workflows",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "responsibleDevelopmentComponent": "academy and UX",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-01",
+      "originalRequirement": "Develop the Virtual Halal Laboratory",
+      "functionalSpecification": "Develop the Virtual Halal Laboratory",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-02",
+      "originalRequirement": "Expand branching audit scenarios",
+      "functionalSpecification": "Expand branching audit scenarios",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-practice.ts",
+        "src/components/azkar/practice-studio.tsx"
+      ],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "implemented but untested",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-03",
+      "originalRequirement": "Develop virtual facility walkthroughs",
+      "functionalSpecification": "Develop virtual facility walkthroughs",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-04",
+      "originalRequirement": "Create interactive warehouse and manufacturing process maps",
+      "functionalSpecification": "Create interactive warehouse and manufacturing process maps",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-05",
+      "originalRequirement": "Develop evidence-based document inspection",
+      "functionalSpecification": "Develop evidence-based document inspection",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-06",
+      "originalRequirement": "Introduce supplier and material assessment simulations",
+      "functionalSpecification": "Introduce supplier and material assessment simulations",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-07",
+      "originalRequirement": "Develop traceability and mock recall exercises",
+      "functionalSpecification": "Develop traceability and mock recall exercises",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-08",
+      "originalRequirement": "Develop complete certification application simulation",
+      "functionalSpecification": "Develop complete certification application simulation",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-09",
+      "originalRequirement": "Review and integrate eligible master-playbook questions",
+      "functionalSpecification": "Review and integrate eligible master-playbook questions",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-10",
+      "originalRequirement": "Build a minimum 1,000-item reviewed assessment bank",
+      "functionalSpecification": "Build a minimum 1,000-item reviewed assessment bank",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-11",
+      "originalRequirement": "Introduce randomized assessment forms",
+      "functionalSpecification": "Introduce randomized assessment forms",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-12",
+      "originalRequirement": "Implement critical-error competency gates",
+      "functionalSpecification": "Implement critical-error competency gates",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-practice.ts"
+      ],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "in progress",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Formal assessment integration remains separate"
+      ]
+    },
+    {
+      "id": "P3-13",
+      "originalRequirement": "Introduce practical and written assessment formats",
+      "functionalSpecification": "Introduce practical and written assessment formats",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-14",
+      "originalRequirement": "Strengthen independent reviewer qualification controls",
+      "functionalSpecification": "Strengthen independent reviewer qualification controls",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-15",
+      "originalRequirement": "Establish assessment moderation",
+      "functionalSpecification": "Establish assessment moderation",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-16",
+      "originalRequirement": "Implement digital competency passports",
+      "functionalSpecification": "Implement digital competency passports",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-17",
+      "originalRequirement": "Implement internal verifiable learning badges",
+      "functionalSpecification": "Implement internal verifiable learning badges",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-18",
+      "originalRequirement": "Establish recurring competency reassessment",
+      "functionalSpecification": "Establish recurring competency reassessment",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-19",
+      "originalRequirement": "Introduce organizational skills matrices",
+      "functionalSpecification": "Introduce organizational skills matrices",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P3-20",
+      "originalRequirement": "Connect competency deficiencies to workplace improvement tasks",
+      "functionalSpecification": "Connect competency deficiencies to workplace improvement tasks",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "responsibleDevelopmentComponent": "simulation and assessment",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-01",
+      "originalRequirement": "Integrate the local AI tutor into lessons",
+      "functionalSpecification": "Integrate the local AI tutor into lessons",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-02",
+      "originalRequirement": "Introduce learner-specific educational context",
+      "functionalSpecification": "Introduce learner-specific educational context",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-03",
+      "originalRequirement": "Implement adaptive learning recommendations",
+      "functionalSpecification": "Implement adaptive learning recommendations",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-04",
+      "originalRequirement": "Develop Socratic learning assistance",
+      "functionalSpecification": "Develop Socratic learning assistance",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-05",
+      "originalRequirement": "Introduce virtual AI audit interviews",
+      "functionalSpecification": "Introduce virtual AI audit interviews",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-06",
+      "originalRequirement": "Develop authoritative citation validation",
+      "functionalSpecification": "Develop authoritative citation validation",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-07",
+      "originalRequirement": "Improve multilingual semantic retrieval",
+      "functionalSpecification": "Improve multilingual semantic retrieval",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-08",
+      "originalRequirement": "Benchmark AI accuracy across applicable schemes",
+      "functionalSpecification": "Benchmark AI accuracy across applicable schemes",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-09",
+      "originalRequirement": "Evaluate hallucinations and unsupported claims",
+      "functionalSpecification": "Evaluate hallucinations and unsupported claims",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-10",
+      "originalRequirement": "Develop individual competency-gap prediction",
+      "functionalSpecification": "Develop individual competency-gap prediction",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-11",
+      "originalRequirement": "Develop organizational training-needs analytics",
+      "functionalSpecification": "Develop organizational training-needs analytics",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-12",
+      "originalRequirement": "Introduce explainable risk and learning recommendations",
+      "functionalSpecification": "Introduce explainable risk and learning recommendations",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-13",
+      "originalRequirement": "Implement targeted revision scheduling",
+      "functionalSpecification": "Implement targeted revision scheduling",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-14",
+      "originalRequirement": "Establish learning-event data governance",
+      "functionalSpecification": "Establish learning-event data governance",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    },
+    {
+      "id": "P4-15",
+      "originalRequirement": "Connect verified learning outcomes to operational assurance",
+      "functionalSpecification": "Connect verified learning outcomes to operational assurance",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "responsibleDevelopmentComponent": "AI and analytics",
+      "implementationLocation": [],
+      "databaseSchema": [],
+      "associatedAPI": [],
+      "uiWorkflow": [],
+      "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
+      "testCaseIdentifiers": [],
+      "acceptanceEvidence": [],
+      "implementationStatus": "not started",
+      "reviewStatus": "pending",
+      "deploymentStatus": "not deployed",
+      "remainingBlockers": [
+        "Detailed implementation and acceptance evidence required"
+      ]
+    }
+  ],
+  "expandedMandate": {
+    "targets": {
+      "faculties": 24,
+      "rolePathways": 30,
+      "courses": 100,
+      "lessons": 1000,
+      "reviewedInitialFormalItems": 1000,
+      "assessmentItems": 5000,
+      "virtualLabs": 30,
+      "branchingScenarios": 200,
+      "mockAuditPackages": 50,
+      "templates": 250,
+      "visualAssets": 1500,
+      "languages": 4,
+      "agents": 20
+    },
+    "status": "targets, not achieved",
+    "acceptanceRule": "Only independently accepted items count"
+  }
+}
