@@ -2274,7 +2274,7 @@
       "workstream": "W9",
       "description": "Retain original master and V3.0 directive, enforce durable closure queue and consistency",
       "dependencies": [],
-      "nextAction": "Run closure regression and CI; merge only if all checks pass",
+      "nextAction": "Run local and CI regression; verify exact release at endpoint before production acceptance.",
       "implementationLocation": [
         "MASTER_DEVELOPMENT_MANDATE.md",
         "AUTONOMOUS_COMPLETION_DIRECTIVE.md",
@@ -2285,7 +2285,7 @@
       ],
       "wave": 1,
       "priority": "P0",
-      "state": "DISCOVERED",
+      "state": "IMPLEMENTED",
       "acceptanceCriteria": [
         "Retain original master and V3.0 directive, enforce durable closure queue and consistency",
         "Evidence tied to tested version"
@@ -2302,7 +2302,7 @@
       "workstream": "W8",
       "description": "Expose non-secret release attestation with commit, build identifier and configured migration version",
       "dependencies": [],
-      "nextAction": "Validate build metadata and live version matching",
+      "nextAction": "Run local and CI regression; verify exact release at endpoint before production acceptance.",
       "implementationLocation": [
         "scripts/release-metadata.mjs",
         "src/app/api/health/route.ts"
@@ -2312,7 +2312,7 @@
       ],
       "wave": 1,
       "priority": "P0",
-      "state": "DISCOVERED",
+      "state": "IMPLEMENTED",
       "acceptanceCriteria": [
         "Expose non-secret release attestation with commit, build identifier and configured migration version",
         "Evidence tied to tested version"

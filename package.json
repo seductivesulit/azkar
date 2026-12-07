@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "next dev",
-    "build": "node scripts/select-prisma-schema.mjs generate && next build",
+    "build": "node scripts/select-prisma-schema.mjs generate && node scripts/release-metadata.mjs && next build",
     "start": "next start",
     "serve": "node scripts/serve.mjs",
     "serve:stop": "node scripts/serve.mjs --stop",
@@ -18,13 +18,16 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "setup": "npm run db:generate && npm run db:push && npm run db:bootstrap",
-    "test": "tsx scripts/test-preparation.ts && tsx scripts/test-azkar.ts && tsx scripts/test-azkar-studio.ts && tsx scripts/test-azkar-readiness.ts && tsx scripts/test-azkar-master.ts && tsx scripts/test-azkar-hybrid.ts && tsx scripts/test-azkar-forecast.ts && tsx scripts/test-azkar-curriculum.ts && tsx scripts/test-azkar-source-parts.ts && tsx scripts/test-operational-localization.ts && tsx scripts/test-training-units.ts && tsx scripts/test-public-references.ts && tsx scripts/test-ingredient-triage.ts && tsx scripts/test-fiqh-reference.ts && tsx scripts/test-local-ai.ts && tsx scripts/test-countries.ts && tsx scripts/test-institutional-governance.ts && tsx scripts/test-academy-v2-practice.ts && node scripts/test-v2-release-gate.mjs",
+    "test": "tsx scripts/test-preparation.ts && tsx scripts/test-azkar.ts && tsx scripts/test-azkar-studio.ts && tsx scripts/test-azkar-readiness.ts && tsx scripts/test-azkar-master.ts && tsx scripts/test-azkar-hybrid.ts && tsx scripts/test-azkar-forecast.ts && tsx scripts/test-azkar-curriculum.ts && tsx scripts/test-azkar-source-parts.ts && tsx scripts/test-operational-localization.ts && tsx scripts/test-training-units.ts && tsx scripts/test-public-references.ts && tsx scripts/test-ingredient-triage.ts && tsx scripts/test-fiqh-reference.ts && tsx scripts/test-local-ai.ts && tsx scripts/test-countries.ts && tsx scripts/test-institutional-governance.ts && tsx scripts/test-academy-v2-practice.ts && node scripts/test-v2-release-gate.mjs && node scripts/test-closure.mjs && node scripts/test-release-metadata.mjs",
     "db:generate": "node scripts/select-prisma-schema.mjs generate",
     "db:bootstrap": "tsx scripts/bootstrap-db.ts",
     "release:gate": "node scripts/check-v2-release.mjs",
     "release:report": "node scripts/check-v2-release.mjs --report",
     "migration:inventory": "node scripts/inventory-appwrite-migration.mjs",
-    "recovery:drill": "node scripts/test-v2-recovery.mjs"
+    "recovery:drill": "node scripts/test-v2-recovery.mjs",
+    "closure:next": "node scripts/closure.mjs next",
+    "closure:report": "node scripts/closure.mjs report",
+    "verify:release": "node scripts/closure.mjs verify"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
