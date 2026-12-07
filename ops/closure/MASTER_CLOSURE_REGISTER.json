@@ -2353,12 +2353,18 @@
       "workstream": "W5",
       "description": "Render and integrate original accessible instructional diagrams for five practice lessons",
       "dependencies": [],
-      "nextAction": "Generate versioned SVGs and verify lesson integration",
-      "implementationLocation": [],
-      "testIdentifiers": [],
+      "nextAction": "Run asset and build tests; visually inspect responsive lesson and record reviewer feedback",
+      "implementationLocation": [
+        "public/academy/diagrams",
+        "src/lib/domain/practice-diagrams.ts",
+        "src/components/azkar/practice-studio.tsx"
+      ],
+      "testIdentifiers": [
+        "test-practice-diagrams"
+      ],
       "wave": 1,
       "priority": "P0",
-      "state": "DISCOVERED",
+      "state": "IMPLEMENTED",
       "acceptanceCriteria": [
         "Render and integrate original accessible instructional diagrams for five practice lessons",
         "Evidence tied to tested version"
