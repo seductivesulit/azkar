@@ -4,7 +4,7 @@ import {tmpdir} from "node:os";
 import path from "node:path";
 import {spawn} from "node:child_process";
 import JSZip from "jszip";
-import {createHash} from "node:crypto";
+import {createHash,randomUUID} from "node:crypto";
 import {PrismaClient} from "@prisma/client";
 
 const temp=mkdtempSync(path.join(tmpdir(),"taqyid-prep-test-"));
@@ -104,6 +104,32 @@ try{
   assert(czip.file("document-studio/management-system.docx"));assert(czip.file("document-studio/capa.docx"));
   assert.equal((await req("/simulator")).status,200);assert.equal((await req("/team-compliance")).status,200);assert.equal((await req("/regulatory")).status,200);
   const post=async(url,body)=>req(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
+  // New academy and international registration release acceptance. Synthetic fixture only.
+  {
+  assert.equal((await req("/academy/studio")).status,200);
+  const practice=await req("/api/azkar/practice-preview").then(x=>x.json());
+  assert.equal(practice.lessons.length,5);
+  assert(practice.lessons.every(l=>l.status==="REVIEW_PENDING"&&!l.nodes&&l.entry.choices.every(c=>!("points" in c)&&!("next" in c))));
+  const lesson=practice.lessons.find(l=>l.id==="supplier-scope"),attemptId=randomUUID();
+  const body={lessonId:lesson.id,version:lesson.version,attemptId,choices:["release","contain","pending"]};
+  let previewResponse=await post("/api/azkar/practice-preview",body);assert.equal(previewResponse.status,200,await previewResponse.clone().text());
+  const previewResult=await previewResponse.json();assert.equal(previewResult.score,67);assert(previewResult.critical&&previewResult.remediation);
+  previewResponse=await post("/api/azkar/practice-preview",body);assert.equal(previewResponse.status,200);assert.deepEqual(await previewResponse.json(),previewResult);
+  assert.equal((await post("/api/azkar/practice-preview",{...body,choices:["hold","verify","pending"]})).status,409);
+  assert.equal((await post("/api/azkar/practice-preview",{...body,attemptId:randomUUID(),choices:["hold","contain"]})).status,400);
+  assert.equal((await req("/api/azkar/practice-preview",{method:"POST",headers:{origin:"https://invalid.example","content-type":"application/json"},body:JSON.stringify(body)})).status,403);
+  assert((await req("/api/azkar/practice-preview").then(x=>x.json())).attempts.some(x=>x.result.critical));
+  await login("demo-auditor@demo.taqyid.local");assert.equal((await req("/api/azkar/practice-preview")).status,403);
+  cookie="";assert.equal((await req("/api/azkar/practice-preview")).status,401);
+  const registration=await req("/signup");assert.equal(registration.status,200);const signupHtml=await registration.text();assert(signupHtml.includes("Hong Kong")&&signupHtml.includes("Direct JAKIM preparation")&&(signupHtml.match(/<option/g)||[]).length>=749);
+  const testId=randomUUID(),signupBody={organizationName:"Synthetic international QA "+testId,name:"QA applicant",email:"qa-"+testId+"@example.test",password:randomUUID()+"Aa!",country:"Hong Kong",operatingCountry:"China",targetMarket:"Malaysia",pathway:"DIRECT_JAKIM",industrySize:"LARGE_INDUSTRY_HAS"};
+  assert.equal((await post("/api/auth/signup",{...signupBody,pathway:"FHCB"})).status,400);
+  const created=await post("/api/auth/signup",signupBody);assert.equal(created.status,200,await created.clone().text());
+  const org=await req("/api/organizations/current").then(x=>x.json());assert.equal(org.country,"Hong Kong");assert.equal(org.institutionalGovernance.organisation.operatingCountry,"China");assert.equal(org.institutionalGovernance.organisation.pathway,"DIRECT_JAKIM");
+  const isolated=await req("/api/azkar/practice-preview").then(x=>x.json());assert.equal(isolated.attempts.length,0);
+  await login("demo-admin@demo.taqyid.local");console.log("PASS studio persistence, replay conflict, critical remediation, RBAC, cross-tenant isolation and international registration");
+  }
+
   r=await post("/api/azkar/simulations",{kind:"audit",scheme:"logistics",track:"executive",level:"advanced",title:"Synthetic audit"});assert.equal(r.status,201,await r.clone().text());const sim=await r.json();assert(sim.questions.length>=14);assert(sim.questions.every(q=>!("correct" in q)));
   r=await post("/api/azkar/simulations?id="+sim.id,{revision:0,responses:{},finish:true});assert.equal(r.status,400);
   const answers=Object.fromEntries(sim.questions.map(q=>[q.id,{choice:0,evidence:"Synthetic exercise",notes:""}]));

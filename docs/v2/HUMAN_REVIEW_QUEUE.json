@@ -27,6 +27,48 @@
       "sourceVerification": "catalogue only",
       "publication": "restricted preview",
       "author": "AI-assisted original content"
+    },
+    {
+      "id": "capa-effectiveness",
+      "type": "lesson",
+      "version": "2026-12-08-v1",
+      "state": "REVIEW_PENDING",
+      "reviews": [
+        "Halal regulatory applicability",
+        "subject expert",
+        "instructional quality"
+      ],
+      "sourceVerification": "catalogue only",
+      "publication": "restricted preview",
+      "author": "AI-assisted original content"
+    },
+    {
+      "id": "document-revision-control",
+      "type": "lesson",
+      "version": "2026-12-08-v1",
+      "state": "REVIEW_PENDING",
+      "reviews": [
+        "Halal regulatory applicability",
+        "subject expert",
+        "instructional quality"
+      ],
+      "sourceVerification": "catalogue only",
+      "publication": "restricted preview",
+      "author": "AI-assisted original content"
+    },
+    {
+      "id": "recall-lot-scope",
+      "type": "lesson",
+      "version": "2026-12-08-v1",
+      "state": "REVIEW_PENDING",
+      "reviews": [
+        "Halal regulatory applicability",
+        "subject expert",
+        "instructional quality"
+      ],
+      "sourceVerification": "catalogue only",
+      "publication": "restricted preview",
+      "author": "AI-assisted original content"
     }
   ]
 }

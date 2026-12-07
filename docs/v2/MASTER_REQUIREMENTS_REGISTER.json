@@ -28,9 +28,7 @@
       "implementationStatus": "accepted",
       "reviewStatus": "automated checks passed",
       "deploymentStatus": "merged to main; not live",
-      "remainingBlockers": [
-        "Detailed implementation and acceptance evidence required"
-      ]
+      "remainingBlockers": []
     },
     {
       "id": "P0-02",
@@ -45,13 +43,14 @@
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
       "testCaseIdentifiers": [],
       "acceptanceEvidence": [
-        "candidate signup 752 total select options; governance present; hero unchanged"
+        "PR #6 merged 1c06076b651c9912dc49a0cba3267acee547a244",
+        "V2_BUILD_PASS, local landing/signup/health 200, remote gateway 401"
       ],
       "implementationStatus": "deployment pending",
       "reviewStatus": "pending",
-      "deploymentStatus": "candidate 3242 HTTP 200; public cutover blocked",
+      "deploymentStatus": "V2 preview origin 3244 HTTP 200; Cloudflare private gateway reachable",
       "remainingBlockers": [
-        "Gateway cutover execution denied; preserve existing service"
+        "Authenticated external acceptance; full latest release promotion"
       ]
     },
     {
@@ -84,18 +83,23 @@
       "functionalSpecification": "Verify persisted institutional governance declarations",
       "dependencies": [],
       "responsibleDevelopmentComponent": "release and infrastructure",
-      "implementationLocation": [],
+      "implementationLocation": [
+        "src/app/api/auth/signup/route.ts",
+        "src/lib/data/institutional-governance.ts"
+      ],
       "databaseSchema": [],
       "associatedAPI": [],
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
-      "testCaseIdentifiers": [],
+      "testCaseIdentifiers": [
+        "test-preparation-http international registration"
+      ],
       "acceptanceEvidence": [],
-      "implementationStatus": "not started",
+      "implementationStatus": "implemented but untested",
       "reviewStatus": "pending",
       "deploymentStatus": "not deployed",
       "remainingBlockers": [
-        "Detailed implementation and acceptance evidence required"
+        "New HTTP regression acceptance pending"
       ]
     },
     {
@@ -166,7 +170,10 @@
       "functionalSpecification": "Complete full Appwrite backend migration",
       "dependencies": [],
       "responsibleDevelopmentComponent": "release and infrastructure",
-      "implementationLocation": [],
+      "implementationLocation": [
+        "scripts/inventory-appwrite-migration.mjs",
+        "docs/v2/DATABASE_MIGRATION_REGISTER.json"
+      ],
       "databaseSchema": [],
       "associatedAPI": [],
       "uiWorkflow": [],
@@ -177,7 +184,7 @@
       "reviewStatus": "pending",
       "deploymentStatus": "not deployed",
       "remainingBlockers": [
-        "Existing Appwrite board is separate; relational migration qualification and rollback required"
+        "Full target schema, identity mapping, transactions, tenant ACL and data reconciliation"
       ]
     },
     {
@@ -306,18 +313,22 @@
       "functionalSpecification": "Implement and test backup, restoration and rollback",
       "dependencies": [],
       "responsibleDevelopmentComponent": "release and infrastructure",
-      "implementationLocation": [],
+      "implementationLocation": [
+        "scripts/test-v2-recovery.mjs"
+      ],
       "databaseSchema": [],
       "associatedAPI": [],
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
-      "testCaseIdentifiers": [],
+      "testCaseIdentifiers": [
+        "encrypted synthetic SQLite and evidence recovery drill"
+      ],
       "acceptanceEvidence": [],
-      "implementationStatus": "not started",
+      "implementationStatus": "implemented but untested",
       "reviewStatus": "pending",
       "deploymentStatus": "not deployed",
       "remainingBlockers": [
-        "Detailed implementation and acceptance evidence required"
+        "Run drill; production scheduled protected backups, full evidence restoration and rollback remain outstanding"
       ]
     },
     {
@@ -366,18 +377,21 @@
       "functionalSpecification": "Establish release version visibility and deployment verification",
       "dependencies": [],
       "responsibleDevelopmentComponent": "release and infrastructure",
-      "implementationLocation": [],
+      "implementationLocation": [
+        "scripts/check-v2-release.mjs",
+        "docs/v2/PRODUCTION_BLOCKERS_REGISTER.json"
+      ],
       "databaseSchema": [],
       "associatedAPI": [],
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
       "testCaseIdentifiers": [],
       "acceptanceEvidence": [],
-      "implementationStatus": "not started",
+      "implementationStatus": "in progress",
       "reviewStatus": "pending",
       "deploymentStatus": "not deployed",
       "remainingBlockers": [
-        "Detailed implementation and acceptance evidence required"
+        "Signed release attestation and deployed version verification"
       ]
     },
     {
@@ -1272,19 +1286,24 @@
       "responsibleDevelopmentComponent": "simulation and assessment",
       "implementationLocation": [
         "src/lib/domain/academy-v2-practice.ts",
-        "src/components/azkar/practice-studio.tsx"
+        "src/lib/domain/academy-v2-practice-additions.ts"
       ],
       "databaseSchema": [],
       "associatedAPI": [],
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
-      "testCaseIdentifiers": [],
-      "acceptanceEvidence": [],
+      "testCaseIdentifiers": [
+        "test-academy-v2-practice",
+        "test-preparation-http"
+      ],
+      "acceptanceEvidence": [
+        "Previous two lessons passed all 16 paths and merged PR #6"
+      ],
       "implementationStatus": "implemented but untested",
       "reviewStatus": "pending",
       "deploymentStatus": "not deployed",
       "remainingBlockers": [
-        "Detailed implementation and acceptance evidence required"
+        "Five-lesson regression tests and qualified review; broader scenario target"
       ]
     },
     {

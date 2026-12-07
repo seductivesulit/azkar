@@ -30,6 +30,10 @@ jobs:
       - run: npx prisma generate
       - run: npx prisma db push
       - run: npm run db:seed
+      - name: Isolated encrypted database and evidence restoration drill
+        run: npm run recovery:drill -- prisma/dev.db
+      - name: Schema-only Appwrite migration inventory
+        run: npm run migration:inventory
       - run: npm run typecheck
       - run: npm run lint
       - run: npm test
