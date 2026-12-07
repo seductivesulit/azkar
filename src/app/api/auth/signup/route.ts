@@ -4,7 +4,10 @@ import {isSameOrigin} from "@/lib/api/preparation-origin";
 import {permitAuthAttempt} from "@/lib/auth/throttle";
 import { issueSessionForUser } from "@/lib/auth/issuer";
 import { setSessionCookie } from "@/lib/auth/session";
-import { setCredential } from "@/lib/auth/credential-store";
+import { hashPassword } from "@/lib/auth/password";
+import {validateDeclaration,type InstitutionalDeclaration} from "@/lib/domain/institutional-governance";
+import {ensureInstitutionalProfile,recordInstitutionalProfile} from "@/lib/data/institutional-governance";
+import { isCountryName } from "@/lib/domain/countries";
 
 interface SignupBody {
   organizationName?: unknown;
@@ -13,6 +16,9 @@ interface SignupBody {
   password?: unknown;
   country?: unknown;
   industrySize?: unknown;
+  operatingCountry?:unknown;
+  targetMarket?:unknown;
+  pathway?:unknown;
 }
 
 const TRIAL_DAYS = 14;
@@ -45,17 +51,22 @@ export async function POST(request: NextRequest) {
   const industrySize =
     body.industrySize === "SMALL_INDUSTRY_IHCS" ? "SMALL_INDUSTRY_IHCS" : "LARGE_INDUSTRY_HAS";
 
-  if (!organizationName || organizationName.length>200 || !name || name.length>150 || country.length>100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length>254 || password.length < 8 || password.length>1024) {
+  if (!organizationName || organizationName.length>200 || !name || name.length>150 || !isCountryName(country) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length>254 || password.length < 8 || password.length>1024) {
     return NextResponse.json({ error: "INVALID_PAYLOAD" }, { status: 400 });
   }
 
+  let declaration:InstitutionalDeclaration;
+  try{declaration=validateDeclaration(country,body);}catch{return NextResponse.json({error:"INVALID_JURISDICTION"},{status:400});}
   if(!await permitAuthAttempt("signup-total","all",30)||!await permitAuthAttempt("signup",email,5))return NextResponse.json({error:"TRY_LATER"},{status:429});
   const existing = await prisma.users.findFirst({ where: { email } });
   if (existing) {
     return NextResponse.json({ error: "EMAIL_TAKEN" }, { status: 409 });
   }
 
-  const organization = await prisma.organizations.create({
+  await ensureInstitutionalProfile();
+  const passwordHash=await hashPassword(password);
+  const user = await prisma.$transaction(async tx=>{
+  const organization = await tx.organizations.create({
     data: {
       name: organizationName,
       slug: slugify(organizationName),
@@ -70,7 +81,7 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  const user = await prisma.users.create({
+  const newUser = await tx.users.create({
     data: {
       email,
       name,
@@ -81,7 +92,7 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  await prisma.subscription.create({
+  await tx.subscription.create({
     data: {
       organizationId: organization.id,
       plan: "STARTER",
@@ -92,11 +103,14 @@ export async function POST(request: NextRequest) {
     },
   });
 
-  await prisma.user_onboardings.create({
-    data: { userId: user.id, organizationId: organization.id },
+  await tx.user_onboardings.create({
+    data: { userId: newUser.id, organizationId: organization.id },
   });
 
-  await setCredential(user.id, password);
+  await tx.$executeRaw`INSERT INTO "TqyidCredential" ("userId","passwordHash","updatedAt") VALUES (${newUser.id},${passwordHash},${new Date().toISOString()})`;
+  await recordInstitutionalProfile(tx,organization.id,declaration);
+  return newUser;
+  });
 
   const envelope = await issueSessionForUser(user);
   await setSessionCookie(envelope);
