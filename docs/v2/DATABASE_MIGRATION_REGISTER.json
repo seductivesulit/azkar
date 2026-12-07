@@ -1,0 +1,24 @@
+{
+  "source": "Prisma SQLite/PostgreSQL",
+  "target": "Appwrite Auth/Teams/TablesDB/Storage/Functions",
+  "verifiedTarget": {
+    "database": "azkar-board",
+    "bucket": "board-attachments",
+    "functions": [
+      "board-api",
+      "board-archive"
+    ],
+    "site": "azkar-team-board"
+  },
+  "status": "QUALIFICATION_PENDING",
+  "inventoryCommand": "npm run migration:inventory",
+  "dataMigrated": false,
+  "required": [
+    "identity mapping",
+    "tenant and relation mapping",
+    "transaction qualification",
+    "file ACL and digest reconciliation",
+    "read/write equivalence",
+    "cutover and rollback"
+  ]
+}
