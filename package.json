@@ -18,7 +18,7 @@
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
     "setup": "npm run db:generate && npm run db:push && npm run db:bootstrap",
-    "test": "tsx scripts/test-preparation.ts && tsx scripts/test-azkar.ts && tsx scripts/test-azkar-studio.ts && tsx scripts/test-azkar-readiness.ts && tsx scripts/test-azkar-master.ts && tsx scripts/test-azkar-hybrid.ts && tsx scripts/test-azkar-forecast.ts && tsx scripts/test-azkar-curriculum.ts && tsx scripts/test-azkar-source-parts.ts && tsx scripts/test-operational-localization.ts && tsx scripts/test-training-units.ts && tsx scripts/test-public-references.ts && tsx scripts/test-ingredient-triage.ts && tsx scripts/test-fiqh-reference.ts && tsx scripts/test-local-ai.ts && tsx scripts/test-countries.ts",
+    "test": "tsx scripts/test-preparation.ts && tsx scripts/test-azkar.ts && tsx scripts/test-azkar-studio.ts && tsx scripts/test-azkar-readiness.ts && tsx scripts/test-azkar-master.ts && tsx scripts/test-azkar-hybrid.ts && tsx scripts/test-azkar-forecast.ts && tsx scripts/test-azkar-curriculum.ts && tsx scripts/test-azkar-source-parts.ts && tsx scripts/test-operational-localization.ts && tsx scripts/test-training-units.ts && tsx scripts/test-public-references.ts && tsx scripts/test-ingredient-triage.ts && tsx scripts/test-fiqh-reference.ts && tsx scripts/test-local-ai.ts && tsx scripts/test-countries.ts && tsx scripts/test-institutional-governance.ts",
     "db:generate": "node scripts/select-prisma-schema.mjs generate",
     "db:bootstrap": "tsx scripts/bootstrap-db.ts"
   },

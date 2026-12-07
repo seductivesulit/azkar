@@ -33,6 +33,9 @@ export function SignupForm() {
       email: String(form.get("email") ?? ""),
       password: String(form.get("password") ?? ""),
       country: String(form.get("country") ?? "Malaysia"),
+      operatingCountry: String(form.get("operatingCountry") ?? ""),
+      targetMarket: String(form.get("targetMarket") ?? "Malaysia"),
+      pathway: String(form.get("pathway") ?? "DIRECT_JAKIM"),
       industrySize: String(form.get("industrySize") ?? "LARGE_INDUSTRY_HAS"),
     };
 
@@ -123,6 +126,16 @@ export function SignupForm() {
             </div>
           </div>
 
+          <div className="rounded-lg border border-tq-ln p-4 space-y-3">
+            <h3 className="font-semibold">International operations and certification preparation</h3>
+            <p className="text-xs text-tq-mut">AZKAR is operated by GHSCL HK, with Malaysian institutional affiliation through Perak Halal Corporation. Foreign incorporation does not make an organisation an FHCB.</p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div><Label htmlFor="operatingCountry">Primary operating country / territory</Label><Select id="operatingCountry" name="operatingCountry" defaultValue=""><option value="">Same as registration country</option>{countries.map(({code,name})=><option key={code} value={name}>{name}</option>)}</Select></div>
+              <div><Label htmlFor="targetMarket">Primary target market</Label><Select id="targetMarket" name="targetMarket" defaultValue="Malaysia">{countries.map(({code,name})=><option key={code} value={name}>{name}</option>)}</Select></div>
+            </div>
+            <div><Label htmlFor="pathway">Intended certification pathway</Label><Select id="pathway" name="pathway" defaultValue="DIRECT_JAKIM"><option value="DIRECT_JAKIM">Direct JAKIM preparation</option><option value="ASSESSMENT_REQUIRED">Authority / scheme assessment required</option></Select></div>
+            <p className="text-xs text-tq-mut">This is a preparation preference, not an official certification decision or exemption. Applicable scheme and authority scope must be confirmed.</p>
+          </div>
           <Button type="submit" disabled={pending} className="w-full">
             {pending ? "Creating…" : "Create organisation"}
           </Button>

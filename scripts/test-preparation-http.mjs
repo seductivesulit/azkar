@@ -49,6 +49,7 @@ try{
    console.log("PASS five live public lookups through authenticated AZKAR API");
   }
   console.log("PASS public reference page, consent, origin, input and anonymous authorization; local AI fallback");
+  const institution=await req("/institutional-governance");assert.equal(institution.status,200);const institutionHtml=await institution.text();assert(institutionHtml.includes("Perak Halal Corporation")&&institutionHtml.includes("Institutional"));
   const localizedDashboard=await req("/dashboard").then(r=>r.text());assert(!/Audit interne halal non enregistr|NCR en retard|Réunions JKHD insuffisantes|L'action corrective dépasse/.test(localizedDashboard),"French leaked into English dashboard");
   const localizedAlerts=await req("/api/alerts").then(r=>r.json());assert(!/NCR en retard|Réunions JKHD insuffisantes|L'action corrective dépasse/.test(JSON.stringify(localizedAlerts)),"French leaked into alert API");
   console.log("PASS English dashboard and alert API localization");
