@@ -105,6 +105,7 @@ try{
   assert.equal((await req("/simulator")).status,200);assert.equal((await req("/team-compliance")).status,200);assert.equal((await req("/regulatory")).status,200);
   const post=async(url,body)=>req(url,{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(body)});
   // New academy and international registration release acceptance. Synthetic fixture only.
+  {
   assert.equal((await req("/academy/studio")).status,200);
   const practice=await req("/api/azkar/practice-preview").then(x=>x.json());
   assert.equal(practice.lessons.length,5);
@@ -127,6 +128,7 @@ try{
   const org=await req("/api/organizations/current").then(x=>x.json());assert.equal(org.country,"Hong Kong");assert.equal(org.institutionalGovernance.organisation.operatingCountry,"China");assert.equal(org.institutionalGovernance.organisation.pathway,"DIRECT_JAKIM");
   const isolated=await req("/api/azkar/practice-preview").then(x=>x.json());assert.equal(isolated.attempts.length,0);
   await login("demo-admin@demo.taqyid.local");console.log("PASS studio persistence, replay conflict, critical remediation, RBAC, cross-tenant isolation and international registration");
+  }
 
   r=await post("/api/azkar/simulations",{kind:"audit",scheme:"logistics",track:"executive",level:"advanced",title:"Synthetic audit"});assert.equal(r.status,201,await r.clone().text());const sim=await r.json();assert(sim.questions.length>=14);assert(sim.questions.every(q=>!("correct" in q)));
   r=await post("/api/azkar/simulations?id="+sim.id,{revision:0,responses:{},finish:true});assert.equal(r.status,400);
