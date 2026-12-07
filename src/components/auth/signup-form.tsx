@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { countries } from "@/lib/domain/countries";
 import {
   Alert,
   Button,
@@ -103,15 +104,13 @@ export function SignupForm() {
 
           <div className="grid gap-4 sm:grid-cols-2">
             <div>
-              <Label htmlFor="country">Country</Label>
+              <Label htmlFor="country">Country / territory of organisation</Label>
               <div className="mt-1.5">
                 <Select id="country" name="country" defaultValue="Malaysia">
-                  <option value="Malaysia">Malaysia</option>
-                  <option value="Singapore">Singapore</option>
-                  <option value="Indonesia">Indonesia</option>
-                  <option value="Thailand">Thailand</option>
+                  {countries.map(({code,name}) => <option key={code} value={name}>{name}</option>)}
                 </Select>
               </div>
+              <p className="mt-1 text-xs text-tq-mut">Registration location does not establish JAKIM certification eligibility.</p>
             </div>
             <div>
               <Label htmlFor="industrySize">Business size</Label>

@@ -5,6 +5,7 @@ import {permitAuthAttempt} from "@/lib/auth/throttle";
 import { issueSessionForUser } from "@/lib/auth/issuer";
 import { setSessionCookie } from "@/lib/auth/session";
 import { setCredential } from "@/lib/auth/credential-store";
+import { isCountryName } from "@/lib/domain/countries";
 
 interface SignupBody {
   organizationName?: unknown;
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
   const industrySize =
     body.industrySize === "SMALL_INDUSTRY_IHCS" ? "SMALL_INDUSTRY_IHCS" : "LARGE_INDUSTRY_HAS";
 
-  if (!organizationName || organizationName.length>200 || !name || name.length>150 || country.length>100 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length>254 || password.length < 8 || password.length>1024) {
+  if (!organizationName || organizationName.length>200 || !name || name.length>150 || !isCountryName(country) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length>254 || password.length < 8 || password.length>1024) {
     return NextResponse.json({ error: "INVALID_PAYLOAD" }, { status: 400 });
   }
 
