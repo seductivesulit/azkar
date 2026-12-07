@@ -1,3 +1,4 @@
+import {pathToFileURL} from "node:url";
 import {readFileSync,writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import {randomUUID,createHash} from "node:crypto";
@@ -12,4 +13,4 @@ export function generate(){let commit,sourceVerified=false;try{commit=execFileSy
  const result=releaseMetadata({version,commit,buildId:randomUUID(),builtAt:new Date().toISOString(),schemaDigest,sourceVerified});
  writeFileSync("src/lib/generated/release-metadata.json",JSON.stringify(result,null,2)+"\n");console.log("Build identity "+result.buildId+" commit "+result.commit+" verified "+result.sourceVerified);
 }
-if(process.argv[1]?.endsWith("release-metadata.mjs"))generate();
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)generate();
