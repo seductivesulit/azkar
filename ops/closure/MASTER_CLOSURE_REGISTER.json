@@ -1,0 +1,2396 @@
+{
+  "schema": 1,
+  "source": "docs/v2/MASTER_REQUIREMENTS_REGISTER.json",
+  "originalCount": 90,
+  "requirements": [
+    {
+      "id": "P0-01",
+      "workstream": "W9",
+      "wave": 1,
+      "description": "Merge validated global-registration and governance changes",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "ACCEPTED",
+      "implementationLocation": [
+        "src/lib/domain/countries.ts",
+        "src/lib/domain/institutional-governance.ts"
+      ],
+      "nextAction": null,
+      "acceptanceCriteria": [
+        "Merge validated global-registration and governance changes",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [
+        "test-countries",
+        "test-institutional-governance"
+      ],
+      "evidence": [
+        "PR #5 merged eb966962921ebee08e26af06f5c1f1ff01182a65",
+        "CI 47874342076, 47874342232, 47874342110 passed"
+      ],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "automated checks passed",
+      "deploymentStatus": "merged to main; not live",
+      "completionStatus": "ACCEPTED"
+    },
+    {
+      "id": "P0-02",
+      "workstream": "W8",
+      "wave": 1,
+      "description": "Deploy the latest compiled release to the actual testing instance",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "IMPLEMENTED",
+      "implementationLocation": [],
+      "nextAction": "Authenticated external acceptance; full latest release promotion",
+      "acceptanceCriteria": [
+        "Deploy the latest compiled release to the actual testing instance",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [
+        "PR #6 merged 1c06076b651c9912dc49a0cba3267acee547a244",
+        "V2_BUILD_PASS, local landing/signup/health 200, remote gateway 401"
+      ],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "V2 preview origin 3244 HTTP 200; Cloudflare private gateway reachable",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-03",
+      "workstream": "W9",
+      "wave": 1,
+      "description": "Verify all 249 country and territory options in the live browser",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "TECHNICALLY_VALIDATED",
+      "implementationLocation": [],
+      "nextAction": "External browser verification",
+      "acceptanceCriteria": [
+        "Verify all 249 country and territory options in the live browser",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [
+        "test-countries"
+      ],
+      "evidence": [
+        "249 catalogue entries tested in previous release; candidate signup has three global selectors"
+      ],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "candidate only",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-04",
+      "workstream": "W9",
+      "wave": 1,
+      "description": "Verify persisted institutional governance declarations",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "ACCEPTED",
+      "implementationLocation": [
+        "src/app/api/auth/signup/route.ts",
+        "src/lib/data/institutional-governance.ts"
+      ],
+      "nextAction": null,
+      "acceptanceCriteria": [
+        "Verify persisted institutional governance declarations",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [
+        "test-preparation-http international registration"
+      ],
+      "evidence": [
+        "PR #7 merged 17598053b8923bae07e0b0437be7ece7eb384844",
+        "CI 47897830921, 47897830816, 47897830842 passed; signup and institutional declaration persisted and retrieved"
+      ],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "automated isolated acceptance passed",
+      "deploymentStatus": "verified in isolated acceptance; deployed baseline not reverified",
+      "completionStatus": "ACCEPTED"
+    },
+    {
+      "id": "P0-05",
+      "workstream": "W9",
+      "wave": 1,
+      "description": "Preserve the original AZKAR landing-page design",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "TECHNICALLY_VALIDATED",
+      "implementationLocation": [],
+      "nextAction": "Visual browser comparison",
+      "acceptanceCriteria": [
+        "Preserve the original AZKAR landing-page design",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [
+        "candidate homepage contains original headline"
+      ],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "candidate only",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-06",
+      "workstream": "W9",
+      "wave": 1,
+      "description": "Complete external browser authentication testing",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Complete external browser authentication testing",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-07",
+      "workstream": "W8",
+      "wave": 1,
+      "description": "Resolve permanent Cloudflare hosting architecture",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Resolve permanent Cloudflare hosting architecture",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-08",
+      "workstream": "W1",
+      "wave": 1,
+      "description": "Complete full Appwrite backend migration",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "IN_PROGRESS",
+      "implementationLocation": [
+        "scripts/inventory-appwrite-migration.mjs",
+        "docs/v2/DATABASE_MIGRATION_REGISTER.json"
+      ],
+      "nextAction": "Full target schema, identity mapping, transactions, tenant ACL and data reconciliation",
+      "acceptanceCriteria": [
+        "Complete full Appwrite backend migration",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-09",
+      "workstream": "W1",
+      "wave": 1,
+      "description": "Implement Appwrite-based identity and tenant mapping",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement Appwrite-based identity and tenant mapping",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-10",
+      "workstream": "W1",
+      "wave": 1,
+      "description": "Migrate regulatory, audit, certification and learning records",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Migrate regulatory, audit, certification and learning records",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-11",
+      "workstream": "W1",
+      "wave": 1,
+      "description": "Migrate authorized evidence storage",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Migrate authorized evidence storage",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-12",
+      "workstream": "W9",
+      "wave": 1,
+      "description": "Integrate the team task board into the main AZKAR workspace",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Integrate the team task board into the main AZKAR workspace",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-13",
+      "workstream": "W1",
+      "wave": 1,
+      "description": "Complete realtime, invitation and attachment tests",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Complete realtime, invitation and attachment tests",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-14",
+      "workstream": "W1",
+      "wave": 1,
+      "description": "Verify Appwrite Analytics event receipt",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Verify Appwrite Analytics event receipt",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-15",
+      "workstream": "W8",
+      "wave": 1,
+      "description": "Implement and test backup, restoration and rollback",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "TECHNICALLY_VALIDATED",
+      "implementationLocation": [
+        "scripts/test-v2-recovery.mjs"
+      ],
+      "nextAction": "Production scheduled protected backups, full evidence restoration and rollback remain outstanding",
+      "acceptanceCriteria": [
+        "Implement and test backup, restoration and rollback",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [
+        "encrypted synthetic SQLite and evidence recovery drill"
+      ],
+      "evidence": [
+        "Synthetic recovery drill: 106 tables, 63 records, zero FK violations, authenticated encryption and tamper rejection; CI 47897830816 passed"
+      ],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-16",
+      "workstream": "W9",
+      "wave": 1,
+      "description": "Close dependency, authorization and data-isolation security gaps",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Close dependency, authorization and data-isolation security gaps",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-17",
+      "workstream": "W9",
+      "wave": 1,
+      "description": "Complete mobile, accessibility and browser acceptance",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Complete mobile, accessibility and browser acceptance",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-18",
+      "workstream": "W8",
+      "wave": 1,
+      "description": "Establish release version visibility and deployment verification",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "IN_PROGRESS",
+      "implementationLocation": [
+        "scripts/check-v2-release.mjs",
+        "docs/v2/PRODUCTION_BLOCKERS_REGISTER.json"
+      ],
+      "nextAction": "Signed release attestation and deployed version verification",
+      "acceptanceCriteria": [
+        "Establish release version visibility and deployment verification",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-19",
+      "workstream": "W8",
+      "wave": 1,
+      "description": "Implement monitoring, error tracking and service health checks",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement monitoring, error tracking and service health checks",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P0-20",
+      "workstream": "W8",
+      "wave": 1,
+      "description": "Resolve free-tier capacity limitations without unauthorized expenditure",
+      "priority": "P0",
+      "dependencies": [],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Resolve free-tier capacity limitations without unauthorized expenditure",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "release and infrastructure",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-01",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Establish complete authoritative source and edition register",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "IN_PROGRESS",
+      "implementationLocation": [
+        "docs/v2/STANDARDS_COVERAGE_MATRIX.json"
+      ],
+      "nextAction": "Authorized clause-level verification and reviewer approval",
+      "acceptanceCriteria": [
+        "Establish complete authoritative source and edition register",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-02",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Map every applicable clause to operational controls",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Map every applicable clause to operational controls",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-03",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Map regulatory controls to learning outcomes",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Map regulatory controls to learning outcomes",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-04",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Reconcile current amendments and superseded documents",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Reconcile current amendments and superseded documents",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-05",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Complete image-only and partial-text source remediation",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Complete image-only and partial-text source remediation",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-06",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Replace the damaged OIC/SMIIC source with the correct authorized edition",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Replace the damaged OIC/SMIIC source with the correct authorized edition",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-07",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Complete source-use and redistribution rights verification",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Complete source-use and redistribution rights verification",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-08",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Expand verified Quran and Hadith reference integration",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Expand verified Quran and Hadith reference integration",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-09",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Build a structured Fiqh knowledge base",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Build a structured Fiqh knowledge base",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-10",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Build a jurisdiction-aware Malaysian Fatwa register",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Build a jurisdiction-aware Malaysian Fatwa register",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-11",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Expand ingredient and processing-aid intelligence",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Expand ingredient and processing-aid intelligence",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-12",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Establish qualified regulatory and scholarly content review",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Establish qualified regulatory and scholarly content review",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-13",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Introduce controlled content publication and approval",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce controlled content publication and approval",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-14",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Establish regulatory amendment impact assessment",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Establish regulatory amendment impact assessment",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P1-15",
+      "workstream": "W2",
+      "wave": 2,
+      "description": "Validate complete coverage of all applicable certification schemes",
+      "priority": "P1",
+      "dependencies": [
+        "P0-18"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Validate complete coverage of all applicable certification schemes",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "regulatory and source governance",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-01",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Introduce the personalized Academy dashboard",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce the personalized Academy dashboard",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-02",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Establish 16 professional faculties",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "IN_PROGRESS",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-catalogue.ts"
+      ],
+      "nextAction": "Faculty taxonomy is not completed curriculum",
+      "acceptanceCriteria": [
+        "Establish 16 professional faculties",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-03",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Develop role-specific learning pathways",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop role-specific learning pathways",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-04",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Introduce foundational diagnostic assessments",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce foundational diagnostic assessments",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-05",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Transform reference documents into authored lessons",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "HUMAN_REVIEW_REQUIRED",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-practice.ts"
+      ],
+      "nextAction": "Independent review; remaining lessons",
+      "acceptanceCriteria": [
+        "Transform reference documents into authored lessons",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-06",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Develop beginner, intermediate and advanced content",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop beginner, intermediate and advanced content",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-07",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Introduce measurable learning outcomes",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "IN_PROGRESS",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-practice.ts"
+      ],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce measurable learning outcomes",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-08",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Build interactive presentations",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Build interactive presentations",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-09",
+      "workstream": "W5",
+      "wave": 3,
+      "description": "Produce instructional diagrams and infographics",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Produce instructional diagrams and infographics",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-10",
+      "workstream": "W5",
+      "wave": 3,
+      "description": "Develop narrated video and audio learning",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop narrated video and audio learning",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-11",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Introduce flashcards and spaced retrieval",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce flashcards and spaced retrieval",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-12",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Implement searchable glossary and acronym intelligence",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement searchable glossary and acronym intelligence",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-13",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Introduce contextual annotations and source navigation",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce contextual annotations and source navigation",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-14",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Add notes, bookmarks and revision tools",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Add notes, bookmarks and revision tools",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-15",
+      "workstream": "W7",
+      "wave": 3,
+      "description": "Implement multilingual educational content",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement multilingual educational content",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-16",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Develop mobile-first learning experiences",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop mobile-first learning experiences",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-17",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Introduce accessible learning alternatives",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce accessible learning alternatives",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-18",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Implement practical downloadable workbooks",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement practical downloadable workbooks",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-19",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Introduce trainer-led and self-paced learning modes",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce trainer-led and self-paced learning modes",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P2-20",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Create learner feedback and course improvement workflows",
+      "priority": "P2",
+      "dependencies": [
+        "P1-01",
+        "P1-03",
+        "P1-13"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Create learner feedback and course improvement workflows",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "academy and UX",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-01",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Develop the Virtual Halal Laboratory",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop the Virtual Halal Laboratory",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-02",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Expand branching audit scenarios",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "TECHNICALLY_VALIDATED",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-practice.ts",
+        "src/lib/domain/academy-v2-practice-additions.ts"
+      ],
+      "nextAction": "Qualified review and expansion toward 200 scenarios",
+      "acceptanceCriteria": [
+        "Expand branching audit scenarios",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [
+        "test-academy-v2-practice",
+        "test-preparation-http"
+      ],
+      "evidence": [
+        "PR #7: 5 lessons, 40 decision paths; HTTP persisted critical errors, replay and tenant isolation; 3 CI workflows passed"
+      ],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-03",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Develop virtual facility walkthroughs",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop virtual facility walkthroughs",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-04",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Create interactive warehouse and manufacturing process maps",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Create interactive warehouse and manufacturing process maps",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-05",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Develop evidence-based document inspection",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop evidence-based document inspection",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-06",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Introduce supplier and material assessment simulations",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce supplier and material assessment simulations",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-07",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Develop traceability and mock recall exercises",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop traceability and mock recall exercises",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-08",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Develop complete certification application simulation",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop complete certification application simulation",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-09",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Review and integrate eligible master-playbook questions",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Review and integrate eligible master-playbook questions",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-10",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Build a minimum 1,000-item reviewed assessment bank",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Build a minimum 1,000-item reviewed assessment bank",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-11",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Introduce randomized assessment forms",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce randomized assessment forms",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-12",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Implement critical-error competency gates",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "IN_PROGRESS",
+      "implementationLocation": [
+        "src/lib/domain/academy-v2-practice.ts"
+      ],
+      "nextAction": "Formal assessment integration remains separate",
+      "acceptanceCriteria": [
+        "Implement critical-error competency gates",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-13",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Introduce practical and written assessment formats",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce practical and written assessment formats",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-14",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Strengthen independent reviewer qualification controls",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Strengthen independent reviewer qualification controls",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-15",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Establish assessment moderation",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Establish assessment moderation",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-16",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Implement digital competency passports",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement digital competency passports",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-17",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Implement internal verifiable learning badges",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement internal verifiable learning badges",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-18",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Establish recurring competency reassessment",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Establish recurring competency reassessment",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-19",
+      "workstream": "W3",
+      "wave": 3,
+      "description": "Introduce organizational skills matrices",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce organizational skills matrices",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P3-20",
+      "workstream": "W4",
+      "wave": 3,
+      "description": "Connect competency deficiencies to workplace improvement tasks",
+      "priority": "P3",
+      "dependencies": [
+        "P2-07",
+        "P1-12"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Connect competency deficiencies to workplace improvement tasks",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "simulation and assessment",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-01",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Integrate the local AI tutor into lessons",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Integrate the local AI tutor into lessons",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-02",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Introduce learner-specific educational context",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce learner-specific educational context",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-03",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Implement adaptive learning recommendations",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement adaptive learning recommendations",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-04",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Develop Socratic learning assistance",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop Socratic learning assistance",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-05",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Introduce virtual AI audit interviews",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce virtual AI audit interviews",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-06",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Develop authoritative citation validation",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop authoritative citation validation",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-07",
+      "workstream": "W7",
+      "wave": 4,
+      "description": "Improve multilingual semantic retrieval",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Improve multilingual semantic retrieval",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-08",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Benchmark AI accuracy across applicable schemes",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Benchmark AI accuracy across applicable schemes",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-09",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Evaluate hallucinations and unsupported claims",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Evaluate hallucinations and unsupported claims",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-10",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Develop individual competency-gap prediction",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop individual competency-gap prediction",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-11",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Develop organizational training-needs analytics",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Develop organizational training-needs analytics",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-12",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Introduce explainable risk and learning recommendations",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Introduce explainable risk and learning recommendations",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-13",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Implement targeted revision scheduling",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Implement targeted revision scheduling",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-14",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Establish learning-event data governance",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Establish learning-event data governance",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "P4-15",
+      "workstream": "W6",
+      "wave": 4,
+      "description": "Connect verified learning outcomes to operational assurance",
+      "priority": "P4",
+      "dependencies": [
+        "P1-03",
+        "P1-12",
+        "P0-16"
+      ],
+      "state": "DISCOVERED",
+      "implementationLocation": [],
+      "nextAction": "Detailed implementation and acceptance evidence required",
+      "acceptanceCriteria": [
+        "Connect verified learning outcomes to operational assurance",
+        "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
+      ],
+      "testIdentifiers": [],
+      "evidence": [],
+      "responsibleComponent": "AI and analytics",
+      "failureHistory": [],
+      "reviewRequirements": "pending",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "V3-001",
+      "workstream": "W9",
+      "description": "Retain original master and V3.0 directive, enforce durable closure queue and consistency",
+      "dependencies": [],
+      "nextAction": "Run local and CI regression; verify exact release at endpoint before production acceptance.",
+      "implementationLocation": [
+        "MASTER_DEVELOPMENT_MANDATE.md",
+        "AUTONOMOUS_COMPLETION_DIRECTIVE.md",
+        "scripts/closure.mjs"
+      ],
+      "testIdentifiers": [
+        "test-closure"
+      ],
+      "wave": 1,
+      "priority": "P0",
+      "state": "IMPLEMENTED",
+      "acceptanceCriteria": [
+        "Retain original master and V3.0 directive, enforce durable closure queue and consistency",
+        "Evidence tied to tested version"
+      ],
+      "evidence": [],
+      "responsibleComponent": "W9",
+      "failureHistory": [],
+      "reviewRequirements": "Technical validation; qualified review if instructional",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "V3-002",
+      "workstream": "W8",
+      "description": "Expose non-secret release attestation with commit, build identifier and configured migration version",
+      "dependencies": [],
+      "nextAction": "Run local and CI regression; verify exact release at endpoint before production acceptance.",
+      "implementationLocation": [
+        "scripts/release-metadata.mjs",
+        "src/app/api/health/route.ts"
+      ],
+      "testIdentifiers": [
+        "test-release-metadata"
+      ],
+      "wave": 1,
+      "priority": "P0",
+      "state": "IMPLEMENTED",
+      "acceptanceCriteria": [
+        "Expose non-secret release attestation with commit, build identifier and configured migration version",
+        "Evidence tied to tested version"
+      ],
+      "evidence": [],
+      "responsibleComponent": "W8",
+      "failureHistory": [],
+      "reviewRequirements": "Technical validation; qualified review if instructional",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "V3-003",
+      "workstream": "W1",
+      "description": "Qualify synthetic Appwrite migration contract and isolated reconciliation",
+      "dependencies": [],
+      "nextAction": "Implement non-production fixture transformation and import verification; qualify target transaction and permissions",
+      "implementationLocation": [
+        "scripts/inventory-appwrite-migration.mjs"
+      ],
+      "testIdentifiers": [],
+      "wave": 1,
+      "priority": "P0",
+      "state": "DISCOVERED",
+      "acceptanceCriteria": [
+        "Qualify synthetic Appwrite migration contract and isolated reconciliation",
+        "Evidence tied to tested version"
+      ],
+      "evidence": [],
+      "responsibleComponent": "W1",
+      "failureHistory": [],
+      "reviewRequirements": "Technical validation; qualified review if instructional",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    },
+    {
+      "id": "V3-004",
+      "workstream": "W5",
+      "description": "Render and integrate original accessible instructional diagrams for five practice lessons",
+      "dependencies": [],
+      "nextAction": "Run asset and build tests; visually inspect responsive lesson and record reviewer feedback",
+      "implementationLocation": [
+        "public/academy/diagrams",
+        "src/lib/domain/practice-diagrams.ts",
+        "src/components/azkar/practice-studio.tsx"
+      ],
+      "testIdentifiers": [
+        "test-practice-diagrams"
+      ],
+      "wave": 1,
+      "priority": "P0",
+      "state": "IMPLEMENTED",
+      "acceptanceCriteria": [
+        "Render and integrate original accessible instructional diagrams for five practice lessons",
+        "Evidence tied to tested version"
+      ],
+      "evidence": [],
+      "responsibleComponent": "W5",
+      "failureHistory": [],
+      "reviewRequirements": "Technical validation; qualified review if instructional",
+      "deploymentStatus": "not deployed",
+      "completionStatus": "OPEN"
+    }
+  ],
+  "stateVocabulary": [
+    "DISCOVERED",
+    "READY",
+    "IN_PROGRESS",
+    "IMPLEMENTED",
+    "TESTING",
+    "VALIDATION_FAILED",
+    "REMEDIATION_REQUIRED",
+    "TECHNICALLY_VALIDATED",
+    "HUMAN_REVIEW_REQUIRED",
+    "ACCEPTED",
+    "DEPLOYED",
+    "PRODUCTION_VERIFIED",
+    "EXTERNALLY_BLOCKED"
+  ],
+  "acceptanceRule": "Only ACCEPTED or PRODUCTION_VERIFIED with evidence and applicable review count toward closure."
+}

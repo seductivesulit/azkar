@@ -94,13 +94,14 @@
       "testCaseIdentifiers": [
         "test-preparation-http international registration"
       ],
-      "acceptanceEvidence": [],
-      "implementationStatus": "implemented but untested",
-      "reviewStatus": "pending",
-      "deploymentStatus": "not deployed",
-      "remainingBlockers": [
-        "New HTTP regression acceptance pending"
-      ]
+      "acceptanceEvidence": [
+        "PR #7 merged 17598053b8923bae07e0b0437be7ece7eb384844",
+        "CI 47897830921, 47897830816, 47897830842 passed; signup and institutional declaration persisted and retrieved"
+      ],
+      "implementationStatus": "accepted",
+      "reviewStatus": "automated isolated acceptance passed",
+      "deploymentStatus": "verified in isolated acceptance; deployed baseline not reverified",
+      "remainingBlockers": []
     },
     {
       "id": "P0-05",
@@ -323,12 +324,14 @@
       "testCaseIdentifiers": [
         "encrypted synthetic SQLite and evidence recovery drill"
       ],
-      "acceptanceEvidence": [],
-      "implementationStatus": "implemented but untested",
+      "acceptanceEvidence": [
+        "Synthetic recovery drill: 106 tables, 63 records, zero FK violations, authenticated encryption and tamper rejection; CI 47897830816 passed"
+      ],
+      "implementationStatus": "technically validated",
       "reviewStatus": "pending",
       "deploymentStatus": "not deployed",
       "remainingBlockers": [
-        "Run drill; production scheduled protected backups, full evidence restoration and rollback remain outstanding"
+        "Production scheduled protected backups, full evidence restoration and rollback remain outstanding"
       ]
     },
     {
@@ -1297,13 +1300,13 @@
         "test-preparation-http"
       ],
       "acceptanceEvidence": [
-        "Previous two lessons passed all 16 paths and merged PR #6"
+        "PR #7: 5 lessons, 40 decision paths; HTTP persisted critical errors, replay and tenant isolation; 3 CI workflows passed"
       ],
-      "implementationStatus": "implemented but untested",
+      "implementationStatus": "technically validated",
       "reviewStatus": "pending",
       "deploymentStatus": "not deployed",
       "remainingBlockers": [
-        "Five-lesson regression tests and qualified review; broader scenario target"
+        "Qualified review and expansion toward 200 scenarios"
       ]
     },
     {

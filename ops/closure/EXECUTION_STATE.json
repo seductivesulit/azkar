@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "checkpoint": "2026-12-08",
+  "baselineCommit": "17598053b8923bae07e0b0437be7ece7eb384844",
+  "priorPullRequest": 7,
+  "priorAcceptanceRuns": [
+    47897830921,
+    47897830816,
+    47897830842
+  ],
+  "activeRelease": "V3 closure foundations",
+  "nextExecutableCommands": [
+    "node scripts/closure.mjs validate",
+    "node scripts/closure.mjs next",
+    "npm test",
+    "npm run build"
+  ],
+  "liveRelease": "previous V2 private test tunnel; not reverified",
+  "productionState": "BLOCKED",
+  "note": "No autonomous agent process is claimed to run between sessions."
+}

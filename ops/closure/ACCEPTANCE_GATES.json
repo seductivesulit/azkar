@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "gates": [
+    {
+      "id": "W1",
+      "name": "Appwrite migration",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W2",
+      "name": "Regulatory intelligence",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W3",
+      "name": "Academy",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W4",
+      "name": "Assessment",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W5",
+      "name": "Multimedia",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W6",
+      "name": "AI intelligence",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W7",
+      "name": "Internationalization",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W8",
+      "name": "Infrastructure",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    },
+    {
+      "id": "W9",
+      "name": "Production acceptance",
+      "state": "BLOCKED",
+      "requiredEvidence": [
+        "All applicable task acceptance evidence",
+        "Relevant independent approvals and production verification"
+      ],
+      "evidence": []
+    }
+  ]
+}

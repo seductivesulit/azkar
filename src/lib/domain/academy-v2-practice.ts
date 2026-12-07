@@ -1,3 +1,4 @@
+import {practiceDiagrams} from "./practice-diagrams";
 import {additionalLessons} from "./academy-v2-practice-additions";
 export type Choice={id:string;label:string;feedback:string;critical:boolean;points:number;next:string|null};
 export type Node={id:string;prompt:string;evidence:string[];choices:Choice[]};
@@ -16,5 +17,5 @@ export const lessons:Lesson[]=[
 {id:"seal",prompt:"Receiving shows seal S-202 but dispatch shows S-201; no authorized change record. Next action?",evidence:["Dispatch S-201","Receipt S-202","No approved change"],choices:[c("reconcile","Preserve records, hold affected shipment as appropriate and investigate.","Correct; reconcile custody before authorized disposition.",null),c("overwrite","Overwrite dispatch seal to match receipt.","Critical error: original custody record must remain intact.",null,0,true)]}]}];
 lessons.push(...additionalLessons);
 function nodeView(n:Node){return {id:n.id,prompt:n.prompt,evidence:n.evidence,choices:n.choices.map(({id,label})=>({id,label}))};}
-export function lessonView(id:string){const l=lessons.find(x=>x.id===id);if(!l)return null;const {nodes,...content}=l;return {...content,entry:nodeView(nodes[0])};}
+export function lessonView(id:string){const l=lessons.find(x=>x.id===id);if(!l)return null;const {nodes,...content}=l;return {...content,diagram:practiceDiagrams[id as keyof typeof practiceDiagrams]??null,entry:nodeView(nodes[0])};}
 export function evaluatePractice(id:string,version:string,choices:unknown){const l=lessons.find(x=>x.id===id&&x.version===version);if(!l||!Array.isArray(choices)||choices.length>3||!choices.every(x=>typeof x==="string"))throw Error("Invalid practice path");let n:Node|null=l.nodes[0];const feedback:{stage:string;choice:string;feedback:string;critical:boolean;points:number}[]=[];for(const id of choices){if(!n)throw Error("Path already complete");const c:Choice|undefined=n.choices.find(x=>x.id===id);if(!c)throw Error("Invalid choice");feedback.push({stage:n.id,choice:c.id,feedback:c.feedback,critical:c.critical,points:c.points});n=c.next?l.nodes.find(x=>x.id===c.next)??null:null;}const complete=n===null;const critical=feedback.some(x=>x.critical);return {complete,critical,score:complete?Math.round(100*feedback.reduce((s,x)=>s+x.points,0)/feedback.length):null,remediation:complete&&(critical||feedback.some(x=>!x.points)),feedback,next:n?nodeView(n):null};}
