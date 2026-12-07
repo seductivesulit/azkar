@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "checked": "2026-12-08",
+  "acceptedTargetCounts": {},
+  "note": "Only independent accepted counts are recorded; empty counts are not a claim of zero existing learning content.",
+  "blockers": [
+    {
+      "id": "BACKEND",
+      "state": "BLOCKED",
+      "evidence": "Appwrite project inventory: one team-board database, one bucket, two functions, one site, one analytics property. Full core remains Prisma.",
+      "required": "Qualified target data model and migration/reconciliation/rollback"
+    },
+    {
+      "id": "CONTENT",
+      "state": "BLOCKED",
+      "required": "Authorized sources, clause mappings, qualified independent human approvals, rights and translations"
+    },
+    {
+      "id": "PRODUCTION",
+      "state": "BLOCKED",
+      "required": "Permanent hosting, authentic external browser acceptance, deployed version attestation"
+    },
+    {
+      "id": "RECOVERY",
+      "state": "BLOCKED",
+      "required": "Production backup scheduling and complete restoration/rollback drills"
+    },
+    {
+      "id": "EDUCATIONAL",
+      "state": "BLOCKED",
+      "required": "Approved curriculum, assessment item moderation, representative learner pilots and delayed retention"
+    },
+    {
+      "id": "SECURITY",
+      "state": "BLOCKED",
+      "required": "Latest release security, browser, accessibility and capacity acceptance"
+    },
+    {
+      "id": "AI",
+      "state": "BLOCKED",
+      "required": "20 agents with labelled evaluations, grounded citations and cross-language benchmark"
+    },
+    {
+      "id": "BOARD",
+      "state": "BLOCKED",
+      "required": "PR #4 integration and actual two-session realtime, attachments, analytics and email invitations"
+    }
+  ]
+}

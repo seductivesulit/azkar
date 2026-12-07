@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "items": [
+    {
+      "id": "PR7",
+      "type": "technical",
+      "commit": "17598053b8923bae07e0b0437be7ece7eb384844",
+      "url": "https://github.com/seductivesulit/azkar/pull/7",
+      "runs": [
+        47897830921,
+        47897830816,
+        47897830842
+      ],
+      "scope": "isolated technical acceptance, not production"
+    }
+  ]
+}

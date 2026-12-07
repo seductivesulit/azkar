@@ -1,0 +1,68 @@
+{
+  "schema": 1,
+  "workstreams": [
+    {
+      "id": "W1",
+      "name": "Appwrite migration",
+      "state": "IN_PROGRESS",
+      "accepted": 0,
+      "total": 7
+    },
+    {
+      "id": "W2",
+      "name": "Regulatory intelligence",
+      "state": "IN_PROGRESS",
+      "accepted": 0,
+      "total": 15
+    },
+    {
+      "id": "W3",
+      "name": "Academy",
+      "state": "IN_PROGRESS",
+      "accepted": 0,
+      "total": 26
+    },
+    {
+      "id": "W4",
+      "name": "Assessment",
+      "state": "IN_PROGRESS",
+      "accepted": 0,
+      "total": 11
+    },
+    {
+      "id": "W5",
+      "name": "Multimedia",
+      "state": "IN_PROGRESS",
+      "accepted": 0,
+      "total": 3
+    },
+    {
+      "id": "W6",
+      "name": "AI intelligence",
+      "state": "IN_PROGRESS",
+      "accepted": 0,
+      "total": 14
+    },
+    {
+      "id": "W7",
+      "name": "Internationalization",
+      "state": "IN_PROGRESS",
+      "accepted": 0,
+      "total": 2
+    },
+    {
+      "id": "W8",
+      "name": "Infrastructure",
+      "state": "IN_PROGRESS",
+      "accepted": 0,
+      "total": 7
+    },
+    {
+      "id": "W9",
+      "name": "Production acceptance",
+      "state": "IN_PROGRESS",
+      "accepted": 2,
+      "total": 9
+    }
+  ]
+}

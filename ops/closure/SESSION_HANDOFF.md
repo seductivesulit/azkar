@@ -1,0 +1,2 @@
+# Session handoff
+Baseline: 17598053b8923bae07e0b0437be7ece7eb384844 (PR #7 merged). Original 90 requirements retained. Four V3 execution requirements added. Start with closure validation and release metadata; continue synthetic migration qualification and diagram production. Do not repeat previous audit. Existing Appwrite is board-only; no live cutover approved by this checkpoint. No new content approved.
