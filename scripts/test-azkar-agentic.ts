@@ -22,8 +22,11 @@ async function main(){
  assert.equal((await mock([call(2),call(1,"call-2"),stop,final],"REFERENCE_NOT_AUTHORIZED")).model,"nvidia/nemotron-3.5-lightning-30b-a3b");
  await assert.rejects(mock([call(1),call(1),stop,final]),/AI_TOOL_PROTOCOL/);
  await assert.rejects(mock([stop]),/AI_NO_TOOL_EVIDENCE/);
- await assert.rejects(mock([call(1),stop,{finish_reason:"length",message:{content:"{}"}}]),/AI_INCOMPLETE_RESPONSE/);
- await assert.rejects(mock([call(1),stop,{finish_reason:"stop",message:{content:JSON.stringify({...schema,sections:[{...schema.sections[0],references:[2]}]})}}]),/AI_INVALID_REFERENCE/);
+ const truncated={finish_reason:"length",message:{content:"{}"}};
+ await assert.rejects(mock([call(1),stop,truncated,truncated]),/AI_INCOMPLETE_RESPONSE/);
+ assert.equal((await mock([call(1),stop,truncated,final])).structured.summary,schema.summary);
+ const invalid={finish_reason:"stop",message:{content:JSON.stringify({...schema,sections:[{...schema.sections[0],references:[2]}]})}};
+ await assert.rejects(mock([call(1),stop,invalid,invalid]),/AI_INVALID_REFERENCE/);
  console.log("PASS agent state loop, recoverable tool error, duplicate ID rejection, no-evidence rejection, truncation rejection, invalid citation rejection");
  if(process.env.AZKAR_KNOWLEDGE_DIR){
  const r=await retrieveDetailed("halal warehouse traceability segregation internal halal audit",6,{},p=>p.kind==="official-copy",false);assert(r.passages.length>0);
