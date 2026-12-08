@@ -26,8 +26,8 @@ export async function evaluateFixture(args:{fixtureId:string;authorized:boolean;
     return {kind:m.capability,provider:m.provider,model:m.id,namespace:m.namespace??null,result,fixture:f};
    }
    const res=m.provider==="nvidia"?await nvidiaChat(m,key,system,user,args.request):m.provider==="groq"?await groqChat(m,key,system,user,args.request):await cloudflareChat(m,e.CLOUDFLARE_ACCOUNT_ID!,key,system,user,args.request);
-   const x=JSON.parse(res.content);const structured=validateAnswer({title:x.title,summary:x.guidance,sections:[{heading:"Synthetic source evidence",paragraphs:[],bullets:[],references:x.references}],table:{heading:"",columns:[],rows:[]},actions:[],uncertainties:["Internal synthetic evaluation output; not approved training material or a regulatory determination."],followUp:[]},f.evidence.length);
    usage=res.usage;
+   const x=JSON.parse(res.content);const structured=validateAnswer({title:x.title,summary:x.guidance,sections:[{heading:"Synthetic source evidence",paragraphs:[],bullets:[],references:x.references}],table:{heading:"",columns:[],rows:[]},actions:[],uncertainties:["Internal synthetic evaluation output; not approved training material or a regulatory determination."],followUp:[]},f.evidence.length);
    await args.audit({provider:m.provider,model:m.id,fixture:f.id,status:"evaluation-success",elapsedMs:now()-start,usage});
    return {kind:"chat" as const,provider:m.provider,model:m.id,structured,usage,fixture:f};
   }catch(e){const code=e instanceof Error&&/^AI_[A-Z0-9_]+$/.test(e.message)?e.message:"AI_EVALUATION_FAILED";health.set(m.provider+":"+m.id,now()+60000);await args.audit({provider:m.provider,model:m.id,fixture:f.id,status:code,elapsedMs:now()-start,usage});}
