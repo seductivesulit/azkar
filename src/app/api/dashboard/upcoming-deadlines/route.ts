@@ -9,5 +9,7 @@ export async function GET(request: NextRequest) {
   const horizon = Number(request.nextUrl.searchParams.get("horizonDays") ?? 90);
   const horizonDays = Number.isFinite(horizon) && horizon > 0 ? horizon : 90;
 
-  return NextResponse.json(await buildUpcomingDeadlines(result.session.organizationId, horizonDays));
+  return NextResponse.json(
+    await buildUpcomingDeadlines(result.session.organizationId, horizonDays),
+  );
 }

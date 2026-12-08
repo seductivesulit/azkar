@@ -1,11 +1,11 @@
 import fs from "node:fs";
 import { PrismaClient } from "@prisma/client";
 
-const BASE = process.env.TAQYID_BASE_URL ?? "http://127.0.0.1:3111";
+const BASE = process.env.AZKAR_BASE_URL ?? "http://127.0.0.1:3111";
 const prisma = new PrismaClient();
 
 const routes = JSON.parse(
-  fs.readFileSync(new URL("../src/config/routes.generated.json", import.meta.url), "utf8")
+  fs.readFileSync(new URL("../src/config/routes.generated.json", import.meta.url), "utf8"),
 );
 
 const cookieJar = [];
@@ -79,7 +79,7 @@ const resourceIds = {
 const login = await request("/api/auth/login", {
   method: "POST",
   headers: { "content-type": "application/json" },
-  body: JSON.stringify({ email: "demo-admin@demo.taqyid.local", password: "Demo!2026" }),
+  body: JSON.stringify({ email: "demo-admin@demo.azkar.local", password: "Demo!2026" }),
 });
 if (login !== 200) throw new Error(`Login failed with status ${login}`);
 
@@ -154,7 +154,7 @@ for (const route of routes.dynamic) {
 // separately with that account.
 const ROLE_GATED_PATHS = new Set(["/super-admin"]);
 const failures = results.filter(
-  (result) => result.status !== 200 && !ROLE_GATED_PATHS.has(result.path)
+  (result) => result.status !== 200 && !ROLE_GATED_PATHS.has(result.path),
 );
 const gated = results.filter((result) => ROLE_GATED_PATHS.has(result.path));
 console.log(`checked ${results.length} routes — ${results.length - failures.length} returned 200`);
@@ -167,7 +167,7 @@ cookieJar.length = 0;
 const superAdminLogin = await request("/api/auth/login", {
   method: "POST",
   headers: { "content-type": "application/json" },
-  body: JSON.stringify({ email: "demo-superadmin@demo.taqyid.local", password: "Demo!2026" }),
+  body: JSON.stringify({ email: "demo-superadmin@demo.azkar.local", password: "Demo!2026" }),
 });
 if (superAdminLogin !== 200) throw new Error(`Super-admin login failed: ${superAdminLogin}`);
 const superAdminStatus = await request("/super-admin");

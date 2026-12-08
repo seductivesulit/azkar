@@ -9,7 +9,13 @@ export const metadata: Metadata = {
 
 export default function ResetPasswordUpdatePage() {
   return (
-    <Suspense fallback={<Card><CardContent className="h-48" /></Card>}>
+    <Suspense
+      fallback={
+        <Card>
+          <CardContent className="h-48" />
+        </Card>
+      }
+    >
       <ResetPasswordForm />
     </Suspense>
   );

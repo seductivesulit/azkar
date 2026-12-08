@@ -16,7 +16,7 @@ import { deriveEffectiveRegime, type EffectiveRegime } from "@/lib/domain/regime
 export async function persistOnboardingStep(
   userId: string,
   organizationId: string,
-  step: PersistedOnboardingStep
+  step: PersistedOnboardingStep,
 ): Promise<void> {
   const existing = await prisma.user_onboardings.findFirst({ where: { userId } });
   if (existing) {
@@ -64,7 +64,7 @@ export interface OnboardingContext {
 
 export async function loadOnboardingContext(
   userId: string,
-  organizationId: string
+  organizationId: string,
 ): Promise<OnboardingContext> {
   const [onboarding, organization, draftCount] = await Promise.all([
     prisma.user_onboardings.findFirst({ where: { userId } }),
@@ -84,7 +84,7 @@ export async function loadOnboardingContext(
 
   const record = (onboarding ?? {}) as unknown as Record<string, unknown>;
   const state = Object.fromEntries(
-    PERSISTED_ONBOARDING_STEPS.map((step) => [step, parseStepFlag(record[step])])
+    PERSISTED_ONBOARDING_STEPS.map((step) => [step, parseStepFlag(record[step])]),
   ) as OnboardingStepState;
   state.firstDraft = draftCount > 0;
 

@@ -24,7 +24,7 @@ const buttonVariants = cva(
       },
     },
     defaultVariants: { variant: "default", size: "md" },
-  }
+  },
 );
 
 export interface ButtonProps
@@ -39,7 +39,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     />
-  )
+  ),
 );
 Button.displayName = "Button";
 
@@ -68,7 +68,7 @@ const badgeVariants = cva(
       },
     },
     defaultVariants: { tone: "neutral" },
-  }
+  },
 );
 
 export interface BadgeProps
@@ -91,7 +91,10 @@ export function CardTitle({ className, ...props }: React.HTMLAttributes<HTMLHead
   return <h2 className={cn("text-base font-semibold text-tq-ink", className)} {...props} />;
 }
 
-export function CardDescription({ className, ...props }: React.HTMLAttributes<HTMLParagraphElement>) {
+export function CardDescription({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLParagraphElement>) {
   return <p className={cn("text-sm text-tq-mut", className)} {...props} />;
 }
 
@@ -104,33 +107,25 @@ export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDiv
 }
 
 export function Label({ className, ...props }: React.LabelHTMLAttributes<HTMLLabelElement>) {
-  return (
-    <label
-      className={cn("text-sm font-medium text-tq-ink", className)}
-      {...props}
-    />
-  );
+  return <label className={cn("text-sm font-medium text-tq-ink", className)} {...props} />;
 }
 
 const fieldClass =
   "flex h-9 w-full rounded-md border border-tq-ln bg-tq-over px-3 py-1 text-sm text-tq-ink placeholder:text-tq-ctl focus-visible:outline-2 focus-visible:outline-offset-0 focus-visible:outline-accent-primary disabled:cursor-not-allowed disabled:opacity-60";
 
-export const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(
-  ({ className, ...props }, ref) => (
-    <input ref={ref} className={cn(fieldClass, className)} {...props} />
-  )
-);
+export const Input = React.forwardRef<
+  HTMLInputElement,
+  React.InputHTMLAttributes<HTMLInputElement>
+>(({ className, ...props }, ref) => (
+  <input ref={ref} className={cn(fieldClass, className)} {...props} />
+));
 Input.displayName = "Input";
 
 export const Textarea = React.forwardRef<
   HTMLTextAreaElement,
   React.TextareaHTMLAttributes<HTMLTextAreaElement>
 >(({ className, ...props }, ref) => (
-  <textarea
-    ref={ref}
-    className={cn(fieldClass, "h-auto min-h-20 py-2", className)}
-    {...props}
-  />
+  <textarea ref={ref} className={cn(fieldClass, "h-auto min-h-20 py-2", className)} {...props} />
 ));
 Textarea.displayName = "Textarea";
 
@@ -150,7 +145,10 @@ export function Table({ className, ...props }: React.TableHTMLAttributes<HTMLTab
   );
 }
 
-export function TableHeader({ className, ...props }: React.HTMLAttributes<HTMLTableSectionElement>) {
+export function TableHeader({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLTableSectionElement>) {
   return <thead className={cn("border-b border-tq-ln", className)} {...props} />;
 }
 
@@ -167,7 +165,7 @@ export function TableHead({ className, ...props }: React.ThHTMLAttributes<HTMLTa
     <th
       className={cn(
         "h-10 px-3 text-left align-middle text-xs font-medium uppercase tracking-wide text-tq-mut",
-        className
+        className,
       )}
       {...props}
     />
@@ -204,7 +202,10 @@ export function Progress({
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div className={cn("h-full rounded-full transition-all", bar)} style={{ width: `${clamped}%` }} />
+      <div
+        className={cn("h-full rounded-full transition-all", bar)}
+        style={{ width: `${clamped}%` }}
+      />
     </div>
   );
 }
@@ -228,13 +229,14 @@ export function Avatar({
     .slice(0, 2)
     .map((part) => part[0]?.toUpperCase() ?? "")
     .join("");
-  const dimensions = size === "sm" ? "h-7 w-7 text-[10px]" : size === "lg" ? "h-12 w-12 text-sm" : "h-9 w-9 text-xs";
+  const dimensions =
+    size === "sm" ? "h-7 w-7 text-[10px]" : size === "lg" ? "h-12 w-12 text-sm" : "h-9 w-9 text-xs";
   return (
     <span
       className={cn(
         "inline-flex shrink-0 items-center justify-center rounded-full bg-tq-fill font-semibold text-tq-mut",
         dimensions,
-        className
+        className,
       )}
       aria-hidden
     >
@@ -261,7 +263,10 @@ export function Alert({
     danger: "border-tq-danger-soft-line bg-tq-danger-soft text-tq-danger-soft-text",
   };
   return (
-    <div className={cn("rounded-lg border px-4 py-3 text-sm", tones[tone], className)} role="status">
+    <div
+      className={cn("rounded-lg border px-4 py-3 text-sm", tones[tone], className)}
+      role="status"
+    >
       {title ? <p className="font-semibold">{title}</p> : null}
       {children ? <div className={cn(title && "mt-1")}>{children}</div> : null}
     </div>

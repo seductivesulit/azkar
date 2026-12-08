@@ -1,12 +1,17 @@
 "use client";
 
-import { useEffect,useState } from "react";
-import {BrandMark,BrandLockup} from "./brand";
-import {NavigationDialog} from "./navigation-dialog";
+import { useEffect, useState } from "react";
+import { BrandMark, BrandLockup } from "./brand";
+import { NavigationDialog } from "./navigation-dialog";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  BookOpen,Brain,ChartLine,GraduationCap,Library,ShieldCheck,
+  BookOpen,
+  Brain,
+  ChartLine,
+  GraduationCap,
+  Library,
+  ShieldCheck,
   BadgeCheck,
   Bell,
   Building2,
@@ -33,7 +38,12 @@ import { cn } from "@/lib/utils";
 import { visibleFooter, visibleNavGroups, type NavItem } from "@/config/navigation";
 
 const ICONS: Record<string, LucideIcon> = {
-  BookOpen,Brain,ChartLine,GraduationCap,Library,ShieldCheck,
+  BookOpen,
+  Brain,
+  ChartLine,
+  GraduationCap,
+  Library,
+  ShieldCheck,
   BadgeCheck,
   Bell,
   CalendarDays,
@@ -61,7 +71,9 @@ export function organizationInitials(name: string): string {
   return initials || "AZ";
 }
 
-export function AZKARLogo({className="size-7"}:{className?:string}){return <BrandMark className={className}/>;}
+export function AZKARLogo({ className = "size-7" }: { className?: string }) {
+  return <BrandMark className={className} />;
+}
 
 function NavLink({
   item,
@@ -86,7 +98,7 @@ function NavLink({
         "relative flex min-h-11 w-full items-center gap-2.5 rounded-lg px-2.5 text-[15px] transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring",
         active
           ? "bg-tq-fill font-semibold text-tq-ink"
-          : "font-medium text-tq-mut hover:bg-tq-fill hover:text-tq-ink"
+          : "font-medium text-tq-mut hover:bg-tq-fill hover:text-tq-ink",
       )}
     >
       <Icon className="size-[18px] shrink-0" strokeWidth={1.7} aria-hidden />
@@ -111,18 +123,27 @@ export function Sidebar({
 }: {
   organizationName: string;
   alertCount: number;
-  role:string;
+  role: string;
 }) {
   const [collapsed, setCollapsed] = useState(false);
   const pathname = usePathname();
-  const [searchOpen,setSearchOpen]=useState(false);
-  useEffect(()=>{const listener=(e:KeyboardEvent)=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();setSearchOpen(true);}};window.addEventListener("keydown",listener);return()=>window.removeEventListener("keydown",listener);},[]);
+  const [searchOpen, setSearchOpen] = useState(false);
+  useEffect(() => {
+    const listener = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setSearchOpen(true);
+      }
+    };
+    window.addEventListener("keydown", listener);
+    return () => window.removeEventListener("keydown", listener);
+  }, []);
 
   return (
     <aside
       className={cn(
         "relative z-20 hidden h-screen shrink-0 flex-col gap-3 border-r border-tq-ln bg-tq-sub px-3 pb-3 pt-3.5 transition-[width] duration-300 md:flex",
-        collapsed ? "w-16" : "w-[272px]"
+        collapsed ? "w-16" : "w-[272px]",
       )}
       aria-label="Main navigation"
     >
@@ -131,7 +152,7 @@ export function Sidebar({
         aria-label="AZKAR"
         className="flex min-h-11 items-center gap-2.5 rounded-lg px-2 text-tq-ink outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        {collapsed?<BrandMark className="size-8"/>:<BrandLockup/>}
+        {collapsed ? <BrandMark className="size-8" /> : <BrandLockup />}
       </Link>
 
       {!collapsed ? (
@@ -144,7 +165,8 @@ export function Sidebar({
           <button
             type="button"
             className="flex min-h-11 w-full items-center gap-2.5 rounded-lg border border-tq-ctl bg-tq-bg px-3 text-left text-[15px] text-tq-mut transition-colors hover:text-tq-ink outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            aria-label="Search Ctrl K" onClick={()=>setSearchOpen(true)}
+            aria-label="Search Ctrl K"
+            onClick={() => setSearchOpen(true)}
           >
             <Search className="size-[17px] shrink-0" strokeWidth={1.8} aria-hidden />
             <span className="flex-1">Search</span>
@@ -235,7 +257,7 @@ export function Sidebar({
           ) : null}
         </button>
       </div>
-      <NavigationDialog role={role} open={searchOpen} onClose={()=>setSearchOpen(false)}/>
+      <NavigationDialog role={role} open={searchOpen} onClose={() => setSearchOpen(false)} />
     </aside>
   );
 }

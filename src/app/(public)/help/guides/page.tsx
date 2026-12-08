@@ -12,7 +12,15 @@ export default async function GuidesPage() {
   const articles = await prisma.help_articles.findMany({
     where: { isPublished: true },
     orderBy: { sortOrder: "asc" },
-    select: { id: true, slug: true, title: true, titleEn: true, summary: true, summaryEn: true, mhmsReference: true },
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      titleEn: true,
+      summary: true,
+      summaryEn: true,
+      mhmsReference: true,
+    },
   });
 
   return (
@@ -24,7 +32,10 @@ export default async function GuidesPage() {
         <ul className="space-y-3">
           {articles.map((article) => (
             <li key={article.id} className="tq-card p-4">
-              <Link href={`/help/guides/${article.slug}`} className="text-sm font-medium text-tq-ink hover:underline">
+              <Link
+                href={`/help/guides/${article.slug}`}
+                className="text-sm font-medium text-tq-ink hover:underline"
+              >
                 {article.titleEn ?? article.title}
               </Link>
               <p className="mt-1 text-xs text-tq-mut">{article.summaryEn ?? article.summary}</p>

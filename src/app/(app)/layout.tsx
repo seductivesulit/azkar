@@ -6,7 +6,7 @@ import { Sidebar } from "@/components/layout/sidebar";
 import { Topbar } from "@/components/layout/topbar";
 import { TrialBanner } from "@/components/layout/trial-banner";
 import { FloatingActions } from "@/components/layout/floating-actions";
-import {COPYRIGHT} from "@/components/layout/brand";
+import { COPYRIGHT } from "@/components/layout/brand";
 import { MobileNav } from "@/components/layout/mobile-nav";
 
 export default async function AppLayout({ children }: { children: React.ReactNode }) {
@@ -18,12 +18,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     cookies(),
   ]);
 
-  const locale = resolveLocale(cookieStore.get("taqyid-locale")?.value);
+  const locale = resolveLocale(cookieStore.get("azkar-locale")?.value);
   const organizationName = organization?.name ?? "AZKAR";
 
   return (
     <div className="flex h-screen overflow-hidden">
-      <Sidebar role={context.role} organizationName={organizationName} alertCount={alertSummary.stats.total} />
+      <Sidebar
+        role={context.role}
+        organizationName={organizationName}
+        alertCount={alertSummary.stats.total}
+      />
       <div className="flex min-w-0 flex-1 flex-col overflow-hidden">
         <Topbar
           organizationName={organizationName}
@@ -35,7 +39,9 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         <TrialBanner subscription={subscription} />
         <main className="tq-scroll flex-1 overflow-y-auto bg-tq-bg p-4 pb-24 md:p-6 md:pb-6">
           {children}
-          <footer className="mt-10 border-t border-tq-ln py-5 text-center text-xs text-tq-mut">{COPYRIGHT}</footer>
+          <footer className="mt-10 border-t border-tq-ln py-5 text-center text-xs text-tq-mut">
+            {COPYRIGHT}
+          </footer>
         </main>
       </div>
       <FloatingActions />

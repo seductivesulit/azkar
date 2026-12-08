@@ -30,10 +30,9 @@ jobs:
       AZKAR_POSTGRES_TEST: "1"
       AZKAR_ALLOW_DEMO_RESET: "1"
       AZKAR_SEMANTIC: "0"
-      SUPABASE_PROJECT_REF: azkar-postgres-ci
       SESSION_SIGNING_SECRET: ci-only-postgres-synthetic-0000000000000000000
       SESSION_COOKIE_LEGACY_ATTRIBUTES: "false"
-      SEED_ADMIN_EMAIL: demo-admin@demo.taqyid.local
+      SEED_ADMIN_EMAIL: demo-admin@demo.azkar.local
       SEED_ADMIN_PASSWORD: Demo!2026
     steps:
       - uses: actions/checkout@v4
@@ -44,11 +43,11 @@ jobs:
       - run: npm install --global npm@11.13.0
       - run: npm ci
       - run: npm run db:generate
-      - run: npm run db:push
-      - run: npm run db:bootstrap
+      - run: npm run db:migrate
       - run: npm run db:seed
       - run: npm run typecheck
       - run: npm run lint
+      - run: npm run test:unit
       - run: npm test
       - run: npm run build
       - run: node scripts/test-preparation-http.mjs

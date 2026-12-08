@@ -1,5 +1,11 @@
 import { prisma } from "@/lib/db";
-import { ALERT_TYPES, ALERT_TYPE_ROUTES, emptyAlertStats, type Alert, type AlertType } from "@/lib/domain/alerts";
+import {
+  ALERT_TYPES,
+  ALERT_TYPE_ROUTES,
+  emptyAlertStats,
+  type Alert,
+  type AlertType,
+} from "@/lib/domain/alerts";
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -27,7 +33,9 @@ export interface OrganizationWithPlan {
   isEarlyAccess: boolean | null;
 }
 
-export async function getOrganization(organizationId: string): Promise<OrganizationWithPlan | null> {
+export async function getOrganization(
+  organizationId: string,
+): Promise<OrganizationWithPlan | null> {
   if (!organizationId) return null;
   const organization = await prisma.organizations.findUnique({ where: { id: organizationId } });
   if (!organization) return null;
@@ -87,12 +95,8 @@ export async function getSubscription(organizationId: string): Promise<Subscript
     trialEndsAt: subscription.trialEndsAt,
     currentPeriodEnd: subscription.currentPeriodEnd,
     cancelAtPeriodEnd: subscription.cancelAtPeriodEnd,
-    trialDaysRemaining:
-      trialEndsAtMs === null ? null : daysBetween(now, trialEndsAtMs),
-    trialDaysElapsed:
-      trialEndsAtMs === null
-        ? null
-        : Math.floor((now - trialEndsAtMs) / DAY_MS),
+    trialDaysRemaining: trialEndsAtMs === null ? null : daysBetween(now, trialEndsAtMs),
+    trialDaysElapsed: trialEndsAtMs === null ? null : Math.floor((now - trialEndsAtMs) / DAY_MS),
     periodEnded: periodEndMs === null ? false : periodEndMs <= now,
   };
 }
@@ -109,7 +113,7 @@ function alert(
   title: string,
   description: string,
   link: string,
-  metadata?: Record<string, unknown>
+  metadata?: Record<string, unknown>,
 ): Alert {
   return {
     id,
@@ -136,44 +140,45 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
   const now = Date.now();
   const in90Days = new Date(now + 90 * DAY_MS);
 
-  const [certificates, documents, suppliers, ncrs, manual, policy, meetings, reviews] = await Promise.all([
-    prisma.certificates.findMany({
-      where: { organizationId, archivedAt: null, status: "ACTIVE" },
-      select: { id: true, number: true, expiresAt: true },
-    }),
-    prisma.documents.findMany({
-      where: { organizationId, deletedAt: null },
-      select: { id: true, name: true, expiresAt: true },
-    }),
-    prisma.suppliers.findMany({
-      where: { organizationId, archivedAt: null },
-      select: { id: true, name: true, approvalStatus: true },
-    }),
-    prisma.ncrs.findMany({
-      where: { organizationId, archivedAt: null, status: { in: ["OPEN", "IN_PROGRESS"] } },
-      select: { id: true, ncrNumber: true, dueDate: true, assignedTo: true, severity: true },
-    }),
-    prisma.hasManual.findFirst({
-      where: { organizationId, archivedAt: null },
-      select: { id: true, status: true },
-    }),
-    prisma.halalPolicy.findFirst({
-      where: { organizationId, archivedAt: null },
-      select: { id: true, status: true },
-    }),
-    prisma.committeeMeeting.findMany({
-      where: { organizationId },
-      select: { id: true, date: true, status: true },
-    }),
-    prisma.hasReview.findMany({
-      where: { organizationId },
-      select: { id: true, reviewDate: true },
-    }),
-  ]);
+  const [certificates, documents, suppliers, ncrs, manual, policy, meetings, reviews] =
+    await Promise.all([
+      prisma.certificates.findMany({
+        where: { organizationId, archivedAt: null, status: "ACTIVE" },
+        select: { id: true, number: true, expiresAt: true },
+      }),
+      prisma.documents.findMany({
+        where: { organizationId, deletedAt: null },
+        select: { id: true, name: true, expiresAt: true },
+      }),
+      prisma.suppliers.findMany({
+        where: { organizationId, archivedAt: null },
+        select: { id: true, name: true, approvalStatus: true },
+      }),
+      prisma.ncrs.findMany({
+        where: { organizationId, archivedAt: null, status: { in: ["OPEN", "IN_PROGRESS"] } },
+        select: { id: true, ncrNumber: true, dueDate: true, assignedTo: true, severity: true },
+      }),
+      prisma.hasManual.findFirst({
+        where: { organizationId, archivedAt: null },
+        select: { id: true, status: true },
+      }),
+      prisma.halalPolicy.findFirst({
+        where: { organizationId, archivedAt: null },
+        select: { id: true, status: true },
+      }),
+      prisma.committeeMeeting.findMany({
+        where: { organizationId },
+        select: { id: true, date: true, status: true },
+      }),
+      prisma.hasReview.findMany({
+        where: { organizationId },
+        select: { id: true, reviewDate: true },
+      }),
+    ]);
 
   const currentYear = new Date().getFullYear();
   const reviewsThisYear = reviews.filter(
-    (review) => review.reviewDate && review.reviewDate.getFullYear() === currentYear
+    (review) => review.reviewDate && review.reviewDate.getFullYear() === currentYear,
   ).length;
   const lastReviewDate = reviews
     .map((review) => review.reviewDate)
@@ -193,8 +198,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `Halal certificate expiring soon: ${certificate.number ?? certificate.id}`,
           `${days} day(s) until expiry`,
           "/certificates",
-          { days, certificateId: certificate.id }
-        )
+          { days, certificateId: certificate.id },
+        ),
       );
     }
   }
@@ -210,8 +215,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `Expired document: ${document.name}`,
           "The document is past its validity or retention date",
           "/documents",
-          { documentId: document.id }
-        )
+          { documentId: document.id },
+        ),
       );
     }
   }
@@ -226,8 +231,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `Supplier pending approval: ${supplier.name}`,
           "A supplier is awaiting Halal approval",
           "/suppliers/requests/review",
-          { supplierId: supplier.id }
-        )
+          { supplierId: supplier.id },
+        ),
       );
     }
   }
@@ -242,8 +247,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `Overdue NCR: ${ncr.ncrNumber ?? ncr.id}`,
           "The corrective action is past its due date",
           "/ncrs",
-          { ncrId: ncr.id }
-        )
+          { ncrId: ncr.id },
+        ),
       );
     } else if (ncr.assignedTo) {
       alerts.push(
@@ -254,8 +259,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
           `Assigned NCR: ${ncr.ncrNumber ?? ncr.id}`,
           "A non-conformity has been assigned to you",
           "/ncrs",
-          { ncrId: ncr.id }
-        )
+          { ncrId: ncr.id },
+        ),
       );
     }
   }
@@ -269,8 +274,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         "Annual HAS review required",
         "No HAS review conducted (MHMS §5(10))",
         "/has/review",
-        { lastReviewDate: lastReviewDate ? lastReviewDate.toISOString() : null }
-      )
+        { lastReviewDate: lastReviewDate ? lastReviewDate.toISOString() : null },
+      ),
     );
   }
 
@@ -283,8 +288,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         "HAS manual not approved",
         "The HAS manual must be approved (MHMS §5(1))",
         "/has/manual",
-        { manualId: manual.id }
-      )
+        { manualId: manual.id },
+      ),
     );
   }
 
@@ -297,8 +302,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         "Halal policy not activated",
         "The Halal policy must be signed and communicated (MHMS §5(2))",
         "/has/policy",
-        { policyId: policy.id }
-      )
+        { policyId: policy.id },
+      ),
     );
   }
 
@@ -315,8 +320,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         "Insufficient JKHD meetings",
         `${meetingsThisYear}/2 meetings this year (MHMS §5(4)(l))`,
         "/has/committee/meetings",
-        { meetingCount: meetingsThisYear, required: 2 }
-      )
+        { meetingCount: meetingsThisYear, required: 2 },
+      ),
     );
   }
 
@@ -332,8 +337,8 @@ export async function getAlertSummary(organizationId: string): Promise<AlertSumm
         "Upcoming JKHD meeting",
         "A committee meeting is scheduled within the next 90 days.",
         "/has/committee/meetings",
-        { date: nextMeeting.toISOString() }
-      )
+        { date: nextMeeting.toISOString() },
+      ),
     );
   }
 

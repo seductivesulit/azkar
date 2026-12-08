@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { resolveApiSession } from "@/lib/api/session";
 import { prisma } from "@/lib/db";
 import { getSubscription } from "@/lib/data/organization";
-import {loadInstitutionalProfile} from "@/lib/data/institutional-governance";
+import { loadInstitutionalProfile } from "@/lib/data/institutional-governance";
 
 /** The production payload carries `custom_permissions` as a JSON object. */
 function parseCustomPermissions(raw: string | null): Record<string, unknown> {
@@ -57,7 +57,7 @@ export async function GET() {
     phone: organization.phone,
     logoUrl: organization.logoUrl,
     country: organization.country,
-    institutionalGovernance: await loadInstitutionalProfile(organizationId,organization.country),
+    institutionalGovernance: await loadInstitutionalProfile(organizationId, organization.country),
     createdAt: organization.createdAt?.toISOString() ?? null,
     updatedAt: organization.updatedAt?.toISOString() ?? null,
     industry: organization.industry,

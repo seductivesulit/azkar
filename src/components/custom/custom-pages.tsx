@@ -99,7 +99,10 @@ export function CalendarPage({ deadlines }: { deadlines: Deadline[] }) {
         </CardHeader>
         <CardContent>
           {deadlines.length === 0 ? (
-            <EmptyState title="Nothing scheduled" description="No deadlines in the next 180 days." />
+            <EmptyState
+              title="Nothing scheduled"
+              description="No deadlines in the next 180 days."
+            />
           ) : (
             <Table>
               <TableHeader>
@@ -185,7 +188,10 @@ export function HasOverviewPage({ data }: { data: HasOverviewData }) {
                 </Badge>
               </div>
             ) : (
-              <EmptyState title="No manual" description="MHMS §5(1) requires a Halal assurance manual." />
+              <EmptyState
+                title="No manual"
+                description="MHMS §5(1) requires a Halal assurance manual."
+              />
             )}
             <ButtonLink size="sm" href="/has/manual/new" className="mt-4">
               New manual
@@ -206,7 +212,10 @@ export function HasOverviewPage({ data }: { data: HasOverviewData }) {
                 </Badge>
               </div>
             ) : (
-              <EmptyState title="No policy" description="MHMS §5(2) requires a signed halal policy." />
+              <EmptyState
+                title="No policy"
+                description="MHMS §5(2) requires a signed halal policy."
+              />
             )}
             <ButtonLink size="sm" href="/has/policy/new" className="mt-4">
               New policy
@@ -280,15 +289,25 @@ export function TraceabilityPage({ data }: { data: TraceabilityData }) {
           <p className="text-sm text-tq-mut">
             {data.validatedRawMaterials} of {data.rawMaterials} raw materials validated
           </p>
-          <Progress value={coverage} className="mt-2" tone={coverage >= 80 ? "success" : "warning"} />
+          <Progress
+            value={coverage}
+            className="mt-2"
+            tone={coverage >= 80 ? "success" : "warning"}
+          />
         </CardContent>
       </Card>
 
-      <SectionTitle title="Recall readiness" description="MHMS §5(12)(d) requires a four-hour recall window." />
+      <SectionTitle
+        title="Recall readiness"
+        description="MHMS §5(12)(d) requires a four-hour recall window."
+      />
       <Card>
         <CardContent className="p-4">
           {data.lastRecallDurationMs === null ? (
-            <EmptyState title="No simulation yet" description="Run a recall simulation to measure recovery time." />
+            <EmptyState
+              title="No simulation yet"
+              description="Run a recall simulation to measure recovery time."
+            />
           ) : (
             <p className="text-sm text-tq-ink">
               Last simulation completed in {Math.round(data.lastRecallDurationMs / 1000)} seconds.
@@ -320,7 +339,10 @@ export interface SettingsData {
 export function SettingsPage({ data }: { data: SettingsData }) {
   return (
     <div className="space-y-5">
-      <PageHeader title="Settings" description="Organisation profile, team members and preferences." />
+      <PageHeader
+        title="Settings"
+        description="Organisation profile, team members and preferences."
+      />
 
       <Card>
         <CardHeader>
@@ -385,7 +407,10 @@ export interface SuperAdminData {
 export function SuperAdminPage({ data }: { data: SuperAdminData }) {
   return (
     <div className="space-y-5">
-      <PageHeader title="Super Admin" description="Platform-wide organisation and account statistics." />
+      <PageHeader
+        title="Super Admin"
+        description="Platform-wide organisation and account statistics."
+      />
       <div className="grid gap-4 sm:grid-cols-3">
         {[
           { label: "Organisations", value: data.organizations },

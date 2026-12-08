@@ -78,9 +78,14 @@ export function labelForPath(path: string): string {
     .join(" ");
 }
 
-export function crumbsForPath(pathname: string, organizationName: string): { label: string; href?: string }[] {
+export function crumbsForPath(
+  pathname: string,
+  organizationName: string,
+): { label: string; href?: string }[] {
   const segments = pathname.split("/").filter(Boolean);
-  const crumbs: { label: string; href?: string }[] = [{ label: organizationName, href: "/dashboard" }];
+  const crumbs: { label: string; href?: string }[] = [
+    { label: organizationName, href: "/dashboard" },
+  ];
 
   let accumulated = "";
   segments.forEach((segment, index) => {

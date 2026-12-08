@@ -1,9 +1,43 @@
 export type StatusTone = "success" | "warning" | "danger" | "info" | "neutral";
 
-const SUCCESS_VALUES = ["ACTIVE", "APPROVED", "COMPLETED", "CLOSED", "PUBLISHED", "RELEASED", "RESOLVED", "VERIFIED"];
-const INFO_VALUES = ["PENDING", "UNDER_REVIEW", "DRAFT", "PLANNED", "SCHEDULED", "IN_PROGRESS", "PENDING_REVIEW", "SUBMITTED"];
-const DANGER_VALUES = ["REJECTED", "REVOKED", "OVERDUE", "CRITICAL", "ARCHIVED", "CANCELLED", "CANCELED", "NON_COMPLIANT"];
-const WARNING_VALUES = ["SUSPENDED", "WARNING", "EXPIRED", "QUARANTINE", "PAST_DUE", "TRIAL_EXPIRED"];
+const SUCCESS_VALUES = [
+  "ACTIVE",
+  "APPROVED",
+  "COMPLETED",
+  "CLOSED",
+  "PUBLISHED",
+  "RELEASED",
+  "RESOLVED",
+  "VERIFIED",
+];
+const INFO_VALUES = [
+  "PENDING",
+  "UNDER_REVIEW",
+  "DRAFT",
+  "PLANNED",
+  "SCHEDULED",
+  "IN_PROGRESS",
+  "PENDING_REVIEW",
+  "SUBMITTED",
+];
+const DANGER_VALUES = [
+  "REJECTED",
+  "REVOKED",
+  "OVERDUE",
+  "CRITICAL",
+  "ARCHIVED",
+  "CANCELLED",
+  "CANCELED",
+  "NON_COMPLIANT",
+];
+const WARNING_VALUES = [
+  "SUSPENDED",
+  "WARNING",
+  "EXPIRED",
+  "QUARANTINE",
+  "PAST_DUE",
+  "TRIAL_EXPIRED",
+];
 
 export function statusTone(value: unknown): StatusTone {
   const text = String(value ?? "").toUpperCase();

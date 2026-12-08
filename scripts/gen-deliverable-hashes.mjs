@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 
-const root = "C:/Users/Maverick/GHSC JAKIM/taqyid_web";
+const root = process.cwd();
 const skip = new Set([
   "node_modules",
   ".next",
@@ -32,9 +32,9 @@ function walk(dir, prefix) {
 }
 
 const header = [
-  "# Taqyid Web Platform - Deliverable SHA-256 Manifest",
-  "# Project root: C:\\Users\\Maverick\\GHSC JAKIM\\taqyid_web",
-  "# Generated: 2026-12-05",
+  "# AZKAR Web Platform - Deliverable SHA-256 Manifest",
+  "# Project root: repository root",
+  "# Generated: " + new Date().toISOString(),
   "# Format: <sha256>  <size-bytes>  <path-relative-to-project-root>",
   "# Excludes: node_modules, .next, prisma/dev.db, tsconfig.tsbuildinfo",
   "",

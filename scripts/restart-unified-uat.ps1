@@ -31,6 +31,6 @@ if($listener){
   Stop-Process -Id $listener.OwningProcess -Force
 }
 Set-Location -LiteralPath $root
-$groqEnv=Join-Path (Split-Path $root -Parent) 'taqyid_web\.env.local'
+$groqEnv=Join-Path $root '.env.local'
 if(Test-Path -LiteralPath $groqEnv){node "--env-file=$groqEnv" scripts/start-unified-uat-local.mjs}
 else{node scripts/start-unified-uat-local.mjs}

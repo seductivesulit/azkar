@@ -80,9 +80,7 @@ export function emptyAlertStats() {
 }
 
 /** Canonical English alert text. Localization belongs at presentation boundaries. */
-export const ALERT_TEXT: Partial<
-  Record<AlertType, { title: string; description: string }>
-> = {
+export const ALERT_TEXT: Partial<Record<AlertType, { title: string; description: string }>> = {
   has_meeting_overdue: {
     title: "Insufficient JKHD meetings",
     description: "0/2 meetings this year (MHMS §5(4)(l))",

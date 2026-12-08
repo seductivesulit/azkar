@@ -7,10 +7,7 @@ export interface RouteMatch {
   isDynamic: boolean;
 }
 
-function matchPattern(
-  route: RouteDefinition,
-  pathname: string
-): Record<string, string> | null {
+function matchPattern(route: RouteDefinition, pathname: string): Record<string, string> | null {
   const patternSegments = route.path.split("/");
   const pathSegments = pathname.split("/");
   if (patternSegments.length !== pathSegments.length) return null;
@@ -50,8 +47,14 @@ export function resolveRoute(pathname: string): RouteMatch | null {
       params: matchPattern(route, normalized),
       literalCount: route.path.split("/").filter((segment) => !segment.startsWith(":")).length,
     }))
-    .filter((candidate): candidate is { route: RouteDefinition; params: Record<string, string>; literalCount: number } =>
-      candidate.params !== null
+    .filter(
+      (
+        candidate,
+      ): candidate is {
+        route: RouteDefinition;
+        params: Record<string, string>;
+        literalCount: number;
+      } => candidate.params !== null,
     )
     .sort((left, right) => right.literalCount - left.literalCount);
 

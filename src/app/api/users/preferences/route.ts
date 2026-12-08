@@ -63,8 +63,7 @@ export async function GET() {
       weeklyReport: stored.weeklyReport ?? DEFAULTS.weeklyReport,
       theme: stored.theme ?? DEFAULTS.theme,
       disabledAlerts: stored.disabledAlerts ?? DEFAULTS.disabledAlerts,
-      jakimStrictMode:
-        stored.jakimStrictMode ?? organization?.compliance_mode === "STRICT",
+      jakimStrictMode: stored.jakimStrictMode ?? organization?.compliance_mode === "STRICT",
       organizationSize: stored.organizationSize ?? organization?.industry_size ?? null,
       analyticsConsent: stored.analyticsConsent ?? DEFAULTS.analyticsConsent,
       analyticsConsentAt: stored.analyticsConsentAt ?? user.createdAt?.toISOString() ?? null,

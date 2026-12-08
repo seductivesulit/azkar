@@ -11,7 +11,7 @@ import {
   updateResourceRecord,
 } from "@/lib/data/registry";
 import { RESOURCE_PERMISSIONS } from "@/config/resources";
-import {safeInternalPath} from "@/lib/domain/safe-navigation";
+import { safeInternalPath } from "@/lib/domain/safe-navigation";
 
 export interface CreateResourceState {
   error: string | null;
@@ -26,7 +26,11 @@ function collectValues(formData: FormData, ignored: string[]): Record<string, st
   return values;
 }
 
-function assertPermission(role: string, resourceKey: string, action: "create" | "update" | "archive") {
+function assertPermission(
+  role: string,
+  resourceKey: string,
+  action: "create" | "update" | "archive",
+) {
   const permission = RESOURCE_PERMISSIONS[resourceKey]?.[action];
   if (!permission || !can(role, permission)) {
     throw new Error("You are not allowed to perform this action.");
@@ -41,23 +45,30 @@ function assertPermission(role: string, resourceKey: string, action: "create" | 
  */
 async function resolveParentValues(
   formData: FormData,
-  resourceKey:string,
-  role:string,
+  resourceKey: string,
+  role: string,
   organizationId: string,
-  userId: string
+  userId: string,
 ): Promise<Record<string, string | null>> {
   const parentResourceKey = formData.get("parentResourceKey");
   const parentId = formData.get("parentId");
   const childFilterKey = formData.get("childFilterKey");
 
   if (!parentResourceKey && !parentId && !childFilterKey) return {};
-  if(parentResourceKey!=="audits"||childFilterKey!=="auditId"||typeof parentId!=="string"||!["auditChecklists","ncrs"].includes(resourceKey)||!can(role,"audits:view"))throw Error("Invalid parent relation");
+  if (
+    parentResourceKey !== "audits" ||
+    childFilterKey !== "auditId" ||
+    typeof parentId !== "string" ||
+    !["auditChecklists", "ncrs"].includes(resourceKey) ||
+    !can(role, "audits:view")
+  )
+    throw Error("Invalid parent relation");
 
   const parent = await loadResourceRow(
     String(parentResourceKey),
     String(parentId),
     organizationId,
-    userId
+    userId,
   );
   if (!parent) throw new Error("The parent record no longer exists.");
 
@@ -66,7 +77,7 @@ async function resolveParentValues(
 
 export async function createResourceAction(
   _previousState: CreateResourceState,
-  formData: FormData
+  formData: FormData,
 ): Promise<CreateResourceState> {
   const { user, organizationId, role } = await requireUser();
 
@@ -83,7 +94,13 @@ export async function createResourceAction(
 
   try {
     assertPermission(role, resourceKey, "create");
-    const extraValues = await resolveParentValues(formData, resourceKey, role, organizationId, user.id);
+    const extraValues = await resolveParentValues(
+      formData,
+      resourceKey,
+      role,
+      organizationId,
+      user.id,
+    );
     await createResourceRecord({
       resourceKey,
       organizationId,
@@ -103,7 +120,7 @@ export async function createResourceAction(
 
 export async function updateResourceAction(
   _previousState: CreateResourceState,
-  formData: FormData
+  formData: FormData,
 ): Promise<CreateResourceState> {
   const { user, organizationId, role } = await requireUser();
 

@@ -1,26 +1,9 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { PrismaClient } from "@prisma/client";
 import { hashPassword } from "../src/lib/auth/password";
 
 const prisma = new PrismaClient();
 
 const DEMO_PASSWORD = "Demo!2026";
-
-async function applyReconstructionSchema() {
-  const sql = readFileSync(join(process.cwd(), "prisma", "reconstruction-auth.sql"), "utf8");
-  const statements = sql
-    .split("\n")
-    .filter((line) => !line.trim().startsWith("--"))
-    .join("\n")
-    .split(";")
-    .map((statement) => statement.trim())
-    .filter((statement) => statement.length > 0);
-
-  for (const statement of statements) {
-    await prisma.$executeRawUnsafe(statement);
-  }
-}
 
 async function reset() {
   const ordered = [
@@ -74,13 +57,13 @@ async function reset() {
     await (operation as () => Promise<unknown>)();
   }
 
-  await prisma.$executeRawUnsafe(`DELETE FROM "TqyidCredential"`);
-  await prisma.$executeRawUnsafe(`DELETE FROM "TqyidRefreshSession"`);
+  await prisma.$executeRawUnsafe(`DELETE FROM "AzkarCredential"`);
+  await prisma.$executeRawUnsafe(`DELETE FROM "AzkarRefreshSession"`);
 }
 
 async function setCredential(userId: string, password: string) {
   const passwordHash = await hashPassword(password);
-  await prisma.$executeRaw`INSERT INTO "TqyidCredential" ("userId","passwordHash","updatedAt") VALUES (${userId},${passwordHash},${new Date().toISOString()}) ON CONFLICT("userId") DO UPDATE SET "passwordHash"=excluded."passwordHash","updatedAt"=excluded."updatedAt"`;
+  await prisma.$executeRaw`INSERT INTO "AzkarCredential" ("userId","passwordHash","updatedAt") VALUES (${userId},${passwordHash},${new Date().toISOString()}) ON CONFLICT("userId") DO UPDATE SET "passwordHash"=excluded."passwordHash","updatedAt"=excluded."updatedAt"`;
 }
 
 const day = 24 * 60 * 60 * 1000;
@@ -116,7 +99,7 @@ async function seedDemoOrganisation() {
 
   const halalExecutive = await prisma.users.create({
     data: {
-      email: "demo-he@demo.taqyid.local",
+      email: "demo-he@demo.azkar.local",
       name: "Demo Halal Executive",
       firstName: "Halal",
       department: "Quality",
@@ -143,7 +126,7 @@ async function seedDemoOrganisation() {
 
   const admin = await prisma.users.create({
     data: {
-      email: "demo-admin@demo.taqyid.local",
+      email: "demo-admin@demo.azkar.local",
       name: "Demo Administrator",
       firstName: "Demo",
       department: "Compliance",
@@ -164,7 +147,7 @@ async function seedDemoOrganisation() {
 
   const auditor = await prisma.users.create({
     data: {
-      email: "demo-auditor@demo.taqyid.local",
+      email: "demo-auditor@demo.azkar.local",
       name: "Demo Internal Auditor",
       firstName: "Demo",
       department: "Quality",
@@ -176,7 +159,7 @@ async function seedDemoOrganisation() {
 
   const certifier = await prisma.users.create({
     data: {
-      email: "demo-certifier@demo.taqyid.local",
+      email: "demo-certifier@demo.azkar.local",
       name: "Demo Certifier",
       firstName: "Demo",
       organizationId: organization.id,
@@ -187,7 +170,7 @@ async function seedDemoOrganisation() {
 
   const companyUser = await prisma.users.create({
     data: {
-      email: "demo-user@demo.taqyid.local",
+      email: "demo-user@demo.azkar.local",
       name: "Demo Operator",
       firstName: "Demo",
       department: "Operations",
@@ -199,7 +182,7 @@ async function seedDemoOrganisation() {
 
   const superAdmin = await prisma.users.create({
     data: {
-      email: "demo-superadmin@demo.taqyid.local",
+      email: "demo-superadmin@demo.azkar.local",
       name: "Demo Platform Super Administrator",
       firstName: "Demo",
       department: "Platform",
@@ -250,7 +233,7 @@ async function seedDemoOrganisation() {
 async function seedOrganisationRecords(
   organizationId: string,
   adminId: string,
-  halalExecutiveId: string
+  halalExecutiveId: string,
 ) {
   const certificate = await prisma.certificates.create({
     data: {
@@ -406,7 +389,7 @@ async function seedOrganisationRecords(
       version: "1.0",
       title: "Demo Halal Policy",
       status: "PUBLISHED",
-      content: "Synthetic demonstration policy text for the reconstruction seed.",
+      content: "Synthetic demonstration policy text for the AZKAR seed.",
       effectiveDate: new Date(Date.now() - 100 * day),
       signedById: halalExecutiveId,
       signedAt: new Date(Date.now() - 100 * day),
@@ -514,8 +497,10 @@ async function seedHelpArticles() {
       slug: "designate-your-halal-executive",
       title: "Désignez votre executive halal",
       titleEn: "Designate your Halal Executive",
-      summary: "Le rôle de l'executive halal doit être pourvu par un musulman employé en permanence.",
-      summaryEn: "The Halal Executive must be a permanently employed Muslim appointed by the company.",
+      summary:
+        "Le rôle de l'executive halal doit être pourvu par un musulman employé en permanence.",
+      summaryEn:
+        "The Halal Executive must be a permanently employed Muslim appointed by the company.",
       content:
         "MHMS 2020 §5(3). Une fois désigné, l'executive halal signe la politique halal et approuve l'audit halal interne. Le rôle lui est réservé.",
       contentEn:
@@ -532,7 +517,8 @@ async function seedHelpArticles() {
       titleEn: "Internal halal audit frequency",
       summary: "L'audit halal interne doit être effectué au moins une fois par an et par local.",
       summaryEn: "The internal halal audit must be carried out at least once a year per premises.",
-      content: "MHMS 2020 §5(5)(b). Pour les industries de grande taille (HAS), deux audits par an sont requis.",
+      content:
+        "MHMS 2020 §5(5)(b). Pour les industries de grande taille (HAS), deux audits par an sont requis.",
       contentEn:
         "MHMS 2020 §5(5)(b). Large industry (HAS) operations require two internal audits per year.",
       category: "AUDIT",
@@ -848,8 +834,7 @@ async function seedExtendedRecords(organizationId: string, adminId: string) {
         "Collect the missing supplier certificates",
         "Close the open NCR from the internal audit",
       ]),
-      reportContent:
-        "Synthetic readiness report generated for the reconstruction demonstration.",
+      reportContent: "Synthetic readiness report generated for the AZKAR demonstration.",
       reportUrl: "/readiness/r/demo-readiness-token",
       validationScore: 61,
       metadata: JSON.stringify({ source: "SEED", synthetic: true }),
@@ -871,7 +856,7 @@ async function seedExtendedRecords(organizationId: string, adminId: string) {
 
   const invitation = await prisma.invitation.create({
     data: {
-      email: "demo-member@demo.taqyid.local",
+      email: "demo-member@demo.azkar.local",
       role: "COMPANY_USER",
       status: "PENDING",
       token: "demo-invitation-token",
@@ -883,13 +868,13 @@ async function seedExtendedRecords(organizationId: string, adminId: string) {
 
   await prisma.organizationInvitation.create({
     data: {
-      email: "demo-new-org@demo.taqyid.local",
+      email: "demo-new-org@demo.azkar.local",
       organizationName: "Demo New Organisation",
       plan: "PROFESSIONAL",
       token: "demo-org-invitation-token",
       status: "PENDING",
       expiresAt: new Date(Date.now() + 14 * day),
-      createdByEmail: "demo-admin@demo.taqyid.local",
+      createdByEmail: "demo-admin@demo.azkar.local",
     },
   });
 
@@ -900,7 +885,7 @@ async function seedExtendedRecords(organizationId: string, adminId: string) {
       requestedById: adminId,
       type: "HALAL_CERTIFICATE",
       status: "SENT",
-      recipientEmail: "demo-supplier@demo.taqyid.local",
+      recipientEmail: "demo-supplier@demo.azkar.local",
       recipientName: "Demo Ingredients Sdn Bhd",
       message: "Please provide your renewed halal certificate.",
       dueDate: new Date(Date.now() + 10 * day),
@@ -928,7 +913,7 @@ async function seedExtendedRecords(organizationId: string, adminId: string) {
       issuedAt: certificate?.issuedAt ?? null,
       expiresAt: certificate?.expiresAt ?? null,
       submitterName: "Demo Supplier",
-      submitterEmail: "demo-supplier@demo.taqyid.local",
+      submitterEmail: "demo-supplier@demo.azkar.local",
       declarationAcceptedAt: new Date(Date.now() - 2 * day),
     },
   });
@@ -937,8 +922,10 @@ async function seedExtendedRecords(organizationId: string, adminId: string) {
 }
 
 async function main() {
-  if (process.env.AZKAR_ALLOW_DEMO_RESET !== "1") throw new Error("Demo seed is destructive. Set AZKAR_ALLOW_DEMO_RESET=1 only for a disposable database.");
-  await applyReconstructionSchema();
+  if (process.env.AZKAR_ALLOW_DEMO_RESET !== "1")
+    throw new Error(
+      "Demo seed is destructive. Set AZKAR_ALLOW_DEMO_RESET=1 only for a disposable database.",
+    );
   await reset();
   await seedHelpArticles();
   const { organization, admin } = await seedDemoOrganisation();

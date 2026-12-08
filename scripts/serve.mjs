@@ -63,6 +63,6 @@ const child = spawn(process.execPath, [nextBin, "start"], {
 child.unref();
 
 fs.writeFileSync(pidFile, String(child.pid));
-console.log(`taqyid-web started detached on http://127.0.0.1:${port} (pid ${child.pid}).`);
+console.log(`azkar-web started detached on http://127.0.0.1:${port} (pid ${child.pid}).`);
 console.log(`Logs: ${logFile}`);
 console.log(`Stop:  node scripts/serve.mjs --stop`);

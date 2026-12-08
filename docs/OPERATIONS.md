@@ -6,7 +6,7 @@ AZKAR is a Halal certification preparation, mock audit, evidence management and 
 
 1. Use Node.js 22 and npm. Run `npm ci`.
 2. Copy `.env.example` to `.env`, set DATABASE_URL to a new local SQLite database and generate a fresh SESSION_SIGNING_SECRET (32 or more characters).
-3. Run `npx prisma generate` and `npx prisma db push`. Do not use destructive flags on existing databases.
+3. Run `npm run db:generate` and `npm run db:migrate`. Do not use destructive flags on existing databases.
 4. For a disposable training database only, set AZKAR_ALLOW_DEMO_RESET=1 and run `npm run db:seed`. This seed resets existing records and creates publicly known demonstration accounts. Never run against genuine applicant records.
 5. Run `npm run build` and `npm start` or `npm run dev`.
 
@@ -16,7 +16,7 @@ Provide GROQ_API_KEY in .env.local or the deployment secret store; the default m
 
 ## Checks
 
-`npm run typecheck`, `npm run lint`, `npm test`, `npm run build`. HTTP acceptance tests use a copy of the synthetic database. GitHub Actions uses a fresh seeded fixture database and does not need a real Groq key.
+`npm run typecheck`, `npm run lint`, `npm test, npm run test:unit`, `npm run build`. HTTP acceptance tests use a copy of the synthetic database. GitHub Actions uses a fresh seeded fixture database and does not need a real Groq key.
 
 ## Release gates
 

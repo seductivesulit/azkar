@@ -15,7 +15,7 @@ interface MhmsRequirement {
   key: string;
   document: string;
   clause: string;
-  titre: string;
+  title: string;
   kind: string;
 }
 
@@ -40,16 +40,20 @@ export async function loadHasOverview(organizationId: string): Promise<HasOvervi
   });
 
   const applicableKeys = new Set(
-    requirementKeysForRegime(regime, organization?.jakimScheme ?? null, organization?.industryCategory ?? null)
+    requirementKeysForRegime(
+      regime,
+      organization?.jakimScheme ?? null,
+      organization?.industryCategory ?? null,
+    ),
   );
 
-  const requirements = MHMS_REQUIREMENTS.filter((requirement) => applicableKeys.has(requirement.key)).map(
-    (requirement) => ({
-      key: requirement.key,
-      label: `${requirement.titre} — ${requirement.clause}`,
-      mandatory: requirement.kind === "REGULATORY",
-    })
-  );
+  const requirements = MHMS_REQUIREMENTS.filter((requirement) =>
+    applicableKeys.has(requirement.key),
+  ).map((requirement) => ({
+    key: requirement.key,
+    label: `${requirement.title} — ${requirement.clause}`,
+    mandatory: requirement.kind === "REGULATORY",
+  }));
 
   return {
     regime,
@@ -86,7 +90,8 @@ export async function loadTraceability(organizationId: string): Promise<Traceabi
     batches: batches.length,
     releasedBatches: batches.filter((batch) => batch.status === "RELEASED").length,
     rawMaterials: rawMaterials.length,
-    validatedRawMaterials: rawMaterials.filter((material) => material.halalStatus === "APPROVED").length,
+    validatedRawMaterials: rawMaterials.filter((material) => material.halalStatus === "APPROVED")
+      .length,
     controlPoints,
     recallSimulations: simulations.length,
     lastRecallDurationMs: simulations[0]?.executionTimeMs ?? null,

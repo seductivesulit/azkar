@@ -15,9 +15,9 @@ export default function ContactPage() {
         </CardHeader>
         <CardContent>
           <p className="text-sm text-tq-mut">
-            Use the Feedback Center in the bottom-right corner of the workspace to report a problem or
-            request a feature. For certification questions, contact JAKIM directly — the readiness
-            score shown in AZKAR is informative only.
+            Use the Feedback Center in the bottom-right corner of the workspace to report a problem
+            or request a feature. For certification questions, contact JAKIM directly — the
+            readiness score shown in AZKAR is informative only.
           </p>
         </CardContent>
       </Card>

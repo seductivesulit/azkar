@@ -18,19 +18,21 @@ export function createRefreshToken(): string {
 
 export async function storeRefreshSession(
   userId: string,
-  token: string
+  token: string,
 ): Promise<RefreshSessionRecord> {
   const now = new Date();
   const expiresAt = new Date(now.getTime() + REFRESH_TOKEN_TTL_SECONDS * 1000);
   const id = randomUUID();
 
-  await prisma.$executeRaw`INSERT INTO "TqyidRefreshSession" ("id","userId","tokenHash","issuedAt","expiresAt") VALUES (${id},${userId},${hashToken(token)},${now.toISOString()},${expiresAt.toISOString()})`;
+  await prisma.$executeRaw`INSERT INTO "AzkarRefreshSession" ("id","userId","tokenHash","issuedAt","expiresAt") VALUES (${id},${userId},${hashToken(token)},${now.toISOString()},${expiresAt.toISOString()})`;
 
   return { id, userId, issuedAt: now, expiresAt, revokedAt: null };
 }
 
 export async function findRefreshSession(token: string): Promise<RefreshSessionRecord | null> {
-  const rows = await prisma.$queryRaw<{ id: string; userId: string; issuedAt: string; expiresAt: string; revokedAt: string | null }[]>`SELECT "id","userId","issuedAt","expiresAt","revokedAt" FROM "TqyidRefreshSession" WHERE "tokenHash"=${hashToken(token)}`;
+  const rows = await prisma.$queryRaw<
+    { id: string; userId: string; issuedAt: string; expiresAt: string; revokedAt: string | null }[]
+  >`SELECT "id","userId","issuedAt","expiresAt","revokedAt" FROM "AzkarRefreshSession" WHERE "tokenHash"=${hashToken(token)}`;
   const row = rows[0];
   if (!row) return null;
   return {
@@ -44,21 +46,24 @@ export async function findRefreshSession(token: string): Promise<RefreshSessionR
 
 export async function rotateRefreshSession(
   previous: RefreshSessionRecord,
-  nextToken: string
+  nextToken: string,
 ): Promise<RefreshSessionRecord> {
-  const now=new Date(),id=randomUUID(),expiresAt=previous.expiresAt;
-  return prisma.$transaction(async tx=>{
-    const changed=await tx.$executeRaw`UPDATE "TqyidRefreshSession" SET "revokedAt"=${now.toISOString()},"rotatedTo"=${id} WHERE "id"=${previous.id} AND "userId"=${previous.userId} AND "revokedAt" IS NULL AND "expiresAt">${now.toISOString()}`;
-    if(changed!==1)throw new Error("Refresh session already used or expired");
-    await tx.$executeRaw`INSERT INTO "TqyidRefreshSession" ("id","userId","tokenHash","issuedAt","expiresAt") VALUES (${id},${previous.userId},${hashToken(nextToken)},${now.toISOString()},${expiresAt.toISOString()})`;
-    return {id,userId:previous.userId,issuedAt:now,expiresAt,revokedAt:null};
+  const now = new Date(),
+    id = randomUUID(),
+    expiresAt = previous.expiresAt;
+  return prisma.$transaction(async (tx) => {
+    const changed =
+      await tx.$executeRaw`UPDATE "AzkarRefreshSession" SET "revokedAt"=${now.toISOString()},"rotatedTo"=${id} WHERE "id"=${previous.id} AND "userId"=${previous.userId} AND "revokedAt" IS NULL AND "expiresAt">${now.toISOString()}`;
+    if (changed !== 1) throw new Error("Refresh session already used or expired");
+    await tx.$executeRaw`INSERT INTO "AzkarRefreshSession" ("id","userId","tokenHash","issuedAt","expiresAt") VALUES (${id},${previous.userId},${hashToken(nextToken)},${now.toISOString()},${expiresAt.toISOString()})`;
+    return { id, userId: previous.userId, issuedAt: now, expiresAt, revokedAt: null };
   });
 }
 
 export async function revokeRefreshSession(token: string): Promise<void> {
-  await prisma.$executeRaw`UPDATE "TqyidRefreshSession" SET "revokedAt"=${new Date().toISOString()} WHERE "tokenHash"=${hashToken(token)}`;
+  await prisma.$executeRaw`UPDATE "AzkarRefreshSession" SET "revokedAt"=${new Date().toISOString()} WHERE "tokenHash"=${hashToken(token)}`;
 }
 
 export async function revokeAllRefreshSessions(userId: string): Promise<void> {
-  await prisma.$executeRaw`UPDATE "TqyidRefreshSession" SET "revokedAt"=${new Date().toISOString()} WHERE "userId"=${userId} AND "revokedAt" IS NULL`;
+  await prisma.$executeRaw`UPDATE "AzkarRefreshSession" SET "revokedAt"=${new Date().toISOString()} WHERE "userId"=${userId} AND "revokedAt" IS NULL`;
 }

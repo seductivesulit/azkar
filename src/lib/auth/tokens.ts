@@ -2,8 +2,8 @@ import { SignJWT, jwtVerify } from "jose";
 
 const ALGORITHM = "HS256";
 const ACCESS_TOKEN_TTL_SECONDS = 3600;
-const ISSUER = "taqyid-web";
-const AUDIENCE = "taqyid-web";
+const ISSUER = "azkar-web";
+const AUDIENCE = "azkar-web";
 
 export interface AccessTokenClaims {
   sub: string;
@@ -26,7 +26,7 @@ function signingKey(): Uint8Array {
   const secret = process.env.SESSION_SIGNING_SECRET;
   if (!secret || secret.length < 32) {
     throw new Error(
-      "SESSION_SIGNING_SECRET must be set to at least 32 characters before sessions can be issued."
+      "SESSION_SIGNING_SECRET must be set to at least 32 characters before sessions can be issued.",
     );
   }
   return new TextEncoder().encode(secret);
@@ -34,7 +34,7 @@ function signingKey(): Uint8Array {
 
 export async function signAccessToken(
   claims: Omit<AccessTokenClaims, "aal" | "amr">,
-  issuedAtSeconds = Math.floor(Date.now() / 1000)
+  issuedAtSeconds = Math.floor(Date.now() / 1000),
 ): Promise<string> {
   return new SignJWT({
     email: claims.email,
@@ -72,7 +72,9 @@ export async function verifyAccessToken(token: string): Promise<AccessTokenClaim
     };
   } catch (error) {
     if (error instanceof InvalidTokenError) throw error;
-    throw new InvalidTokenError(error instanceof Error ? error.message : "Token verification failed");
+    throw new InvalidTokenError(
+      error instanceof Error ? error.message : "Token verification failed",
+    );
   }
 }
 

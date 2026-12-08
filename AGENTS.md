@@ -1,2 +1,3 @@
-# AZKAR execution instructions
-Read MASTER_DEVELOPMENT_MANDATE.md and AUTONOMOUS_COMPLETION_DIRECTIVE.md. Resume from ops/closure/EXECUTION_STATE.json and SESSION_HANDOFF.md. Preserve existing branding, records, authority boundaries and no-unauthorized-expenditure constraint. Use node scripts/closure.mjs validate and next. Never accept untested or unreviewed work. Do not publish confidential corpus or credentials. docs/v2/MASTER_REQUIREMENTS_REGISTER.json remains the original requirements source; ops/closure is the execution view. Keep original requirement states reconciled. Commit tested increments and preserve rollback. Do not fabricate human review or claim asynchronous work without an actual process.
+# AZKAR engineering rules
+
+Use docs/v2/MASTER_REQUIREMENTS_REGISTER.json and ops/closure/MASTER_CLOSURE_REGISTER.json as the requirements and execution registers. Preserve IDs and acceptance evidence; do not mark untested work complete. Require independent review where applicable. Keep secrets and private evidence out of commits. Avoid unauthorized costs. AZKAR is not an official certification authority. See CONTRIBUTING.md and SECURITY.md.

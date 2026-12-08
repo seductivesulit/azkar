@@ -32,7 +32,7 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
    page.wait_for_function('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)')
    output=ROOT/'knowledge'/'brand-test-evidence'/engine;output.mkdir(parents=True,exist_ok=True)
    page.screenshot(path=str(output/'home-desktop.png'),full_page=True)
-   login=c.request.post(base+'/api/auth/login',headers={'origin':base},data={'email':'demo-admin@demo.taqyid.local','password':'Demo!2026'})
+   login=c.request.post(base+'/api/auth/login',headers={'origin':base},data={'email':'demo-admin@demo.azkar.local','password':'Demo!2026'})
    assert login.status==200,login.text()
    assert page.goto(base+'/dashboard').status==200
    page.keyboard.press('Control+k');page.get_by_role('dialog',name='Navigate AZKAR').wait_for()
@@ -99,7 +99,7 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
    page.screenshot(path=str(output/'knowledge-mobile.png'),full_page=True)
    auditor=browser.new_context(viewport={'width':1440,'height':900})
-   auth=auditor.request.post(base+'/api/auth/login',headers={'origin':base},data={'email':'demo-auditor@demo.taqyid.local','password':'Demo!2026'})
+   auth=auditor.request.post(base+'/api/auth/login',headers={'origin':base},data={'email':'demo-auditor@demo.azkar.local','password':'Demo!2026'})
    assert auth.status==200
    ap=auditor.new_page();ap.goto(base+'/dashboard');ap.keyboard.press('Control+k');ap.get_by_role('dialog').wait_for()
    assert ap.get_by_role('dialog').get_by_role('link',name='Predictive Workload').count()==0

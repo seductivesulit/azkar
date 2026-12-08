@@ -1,5 +1,11 @@
 import { prisma } from "@/lib/db";
-import { computeReadiness, weightedScore, PILLAR_WEIGHTS, type CompliancePillar, type ReadinessRecommendation } from "@/lib/domain/compliance";
+import {
+  computeReadiness,
+  weightedScore,
+  PILLAR_WEIGHTS,
+  type CompliancePillar,
+  type ReadinessRecommendation,
+} from "@/lib/domain/compliance";
 import { deriveEffectiveRegime } from "@/lib/domain/regime";
 import { parseStepFlag } from "@/lib/domain/onboarding";
 import type { DocumentType } from "@prisma/client";
@@ -18,7 +24,12 @@ export interface DashboardStats {
     byStatus: Record<string, number>;
     weekOverWeek: number;
   };
-  documents: { total: number; byType: Record<string, number>; byCategory: Record<string, number>; weekOverWeek: number };
+  documents: {
+    total: number;
+    byType: Record<string, number>;
+    byCategory: Record<string, number>;
+    weekOverWeek: number;
+  };
   audits: { total: number; completed: number; inProgress: number };
   ncrs: {
     total: number;
@@ -79,7 +90,10 @@ function emptyTrend(): TrendBlock {
   };
 }
 
-function countBy<T extends Record<string, unknown>>(items: T[], key: keyof T): Record<string, number> {
+function countBy<T extends Record<string, unknown>>(
+  items: T[],
+  key: keyof T,
+): Record<string, number> {
   const counts: Record<string, number> = {};
   for (const item of items) {
     const value = item[key];
@@ -97,15 +111,27 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
   const in30Days = new Date(now.getTime() + 30 * DAY_MS);
 
   const [certificates, documents, audits, ncrs, suppliers] = await Promise.all([
-    prisma.certificates.findMany({ where: { organizationId }, select: { status: true, expiresAt: true, createdAt: true } }),
+    prisma.certificates.findMany({
+      where: { organizationId },
+      select: { status: true, expiresAt: true, createdAt: true },
+    }),
     prisma.documents.findMany({
       where: { organizationId },
       select: { type: true, category: true, expiresAt: true, createdAt: true },
     }),
-    prisma.audits.findMany({ where: { organizationId }, select: { status: true, createdAt: true } }),
+    prisma.audits.findMany({
+      where: { organizationId },
+      select: { status: true, createdAt: true },
+    }),
     prisma.ncrs.findMany({
       where: { organizationId },
-      select: { status: true, severity: true, createdAt: true, resolvedAt: true, identifiedAt: true },
+      select: {
+        status: true,
+        severity: true,
+        createdAt: true,
+        resolvedAt: true,
+        identifiedAt: true,
+      },
     }),
     prisma.suppliers.findMany({
       where: { organizationId },
@@ -115,7 +141,7 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
 
   const activeCertificates = certificates.filter((item) => item.status === "ACTIVE");
   const expiringSoon = activeCertificates.filter(
-    (item) => item.expiresAt && item.expiresAt.getTime() <= in30Days.getTime()
+    (item) => item.expiresAt && item.expiresAt.getTime() <= in30Days.getTime(),
   );
   const certificateByStatus = countBy(certificates, "status");
   const documentByType = countBy(documents, "type");
@@ -139,13 +165,15 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
       ncrTrend90d[severity].current += 1;
     }
   }
-  const resolvedLast30 = ncrs.filter((ncr) => ncr.resolvedAt && ncr.resolvedAt.getTime() >= monthAgo.getTime()).length;
+  const resolvedLast30 = ncrs.filter(
+    (ncr) => ncr.resolvedAt && ncr.resolvedAt.getTime() >= monthAgo.getTime(),
+  ).length;
   const openedLast30 = ncrs.filter((ncr) => {
     const identifiedAt = ncr.identifiedAt ?? ncr.createdAt;
     return identifiedAt && identifiedAt.getTime() >= monthAgo.getTime();
   }).length;
   ncrTrend90d.resolutionRate.current =
-    openedLast30 > 0 ? Math.min(100,Math.round((resolvedLast30 / openedLast30) * 100)) : 0;
+    openedLast30 > 0 ? Math.min(100, Math.round((resolvedLast30 / openedLast30) * 100)) : 0;
 
   const byRequirement = DOCUMENT_REQUIREMENTS.map((requirement) => {
     const count = documents.filter((document) => document.type === requirement.key).length;
@@ -165,9 +193,13 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
     .filter((value): value is Date => Boolean(value))
     .sort((a, b) => a.getTime() - b.getTime())[0];
 
-  const completedAudits = audits.filter((audit) => audit.status === "COMPLETED" || audit.status === "CLOSED").length;
+  const completedAudits = audits.filter(
+    (audit) => audit.status === "COMPLETED" || audit.status === "CLOSED",
+  ).length;
   const inProgressAudits = audits.filter((audit) => audit.status === "IN_PROGRESS").length;
-  const openNcrs = ncrs.filter((ncr) => ncr.status === "OPEN" || ncr.status === "IN_PROGRESS").length;
+  const openNcrs = ncrs.filter(
+    (ncr) => ncr.status === "OPEN" || ncr.status === "IN_PROGRESS",
+  ).length;
   const closedNcrs = ncrs.filter((ncr) => ncr.status === "CLOSED").length;
 
   return {
@@ -193,7 +225,11 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
       total: ncrs.length,
       open: openNcrs,
       closed: closedNcrs,
-      bySeverity: { MINOR: ncrBySeverity.MINOR ?? 0, MAJOR: ncrBySeverity.MAJOR ?? 0, CRITICAL: ncrBySeverity.CRITICAL ?? 0 },
+      bySeverity: {
+        MINOR: ncrBySeverity.MINOR ?? 0,
+        MAJOR: ncrBySeverity.MAJOR ?? 0,
+        CRITICAL: ncrBySeverity.CRITICAL ?? 0,
+      },
       weekOverWeek: weekCount(ncrs),
     },
     suppliers: {
@@ -213,7 +249,7 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
       total: documents.length,
       coverageRatio,
       expiringIn30Days: documents.filter(
-        (document) => document.expiresAt && document.expiresAt.getTime() <= in30Days.getTime()
+        (document) => document.expiresAt && document.expiresAt.getTime() <= in30Days.getTime(),
       ).length,
       byRequirement,
     },
@@ -224,46 +260,177 @@ export async function buildDashboardStats(organizationId: string): Promise<Dashb
 }
 
 export async function buildReadiness(organizationId: string) {
-  const now=new Date(),yearStart=new Date(now.getFullYear(),0,1);
-  const [certificates, documents, audits, suppliers, rawMaterials, batches, usages, distributions, personnel, trainingRecords, manual, ihcs, policy, ncrs, organization] = await Promise.all([
-    prisma.certificates.findMany({where:{organizationId,archivedAt:null},select:{status:true,expiresAt:true}}),
-    prisma.documents.findMany({where:{organizationId,deletedAt:null,archivedAt:null},select:{approvalStatus:true,approvedAt:true,fileUrl:true,filePath:true,expiresAt:true,isTemplate:true}}),
-    prisma.audits.findMany({where:{organizationId,archivedAt:null,type:"INTERNAL",status:{in:["COMPLETED","CLOSED"]}},select:{completedAt:true,completedDate:true,location:true}}),
-    prisma.suppliers.findMany({where:{organizationId,archivedAt:null},select:{approvalStatus:true}}),
-    prisma.rawMaterial.findMany({where:{organizationId,archivedAt:null},select:{halalStatus:true}}),
-    prisma.productionBatch.findMany({where:{organizationId,archivedAt:null},select:{id:true,status:true}}),
-    prisma.rawMaterialUsage.findMany({where:{organizationId},select:{productionBatchId:true,rawMaterialId:true,batchNumber:true,quantityUsed:true}}),
-    prisma.batchDistribution.findMany({where:{organizationId},select:{productionBatchId:true,quantityDistributed:true,distributionDate:true}}),
-    prisma.personnel.findMany({where:{organizationId,deletedAt:null},select:{id:true}}),
-    prisma.trainingRecord.findMany({where:{organizationId},select:{personnelId:true,attended:true,assessmentPassed:true}}),
-    prisma.hasManual.findFirst({where:{organizationId,archivedAt:null,status:{in:["APPROVED","PUBLISHED"]}},select:{status:true}}),
-    prisma.ihcsManual.findFirst({where:{organizationId,archivedAt:null,status:{in:["APPROVED","PUBLISHED"]}},select:{status:true}}),
-    prisma.halalPolicy.findFirst({where:{organizationId,archivedAt:null,status:"PUBLISHED"},select:{status:true}}),
-    prisma.ncrs.count({where:{organizationId,archivedAt:null,severity:"CRITICAL",status:{notIn:["VERIFIED","CLOSED","ARCHIVED"]}}}),
-    prisma.organizations.findUnique({where:{id:organizationId},select:{mhmsMode:true,jakimScheme:true,industryCategory:true,brandEstablishmentCount:true,siteCount:true}}),
+  const now = new Date(),
+    yearStart = new Date(now.getFullYear(), 0, 1);
+  const [
+    certificates,
+    documents,
+    audits,
+    suppliers,
+    rawMaterials,
+    batches,
+    usages,
+    distributions,
+    personnel,
+    trainingRecords,
+    manual,
+    ihcs,
+    policy,
+    ncrs,
+    organization,
+  ] = await Promise.all([
+    prisma.certificates.findMany({
+      where: { organizationId, archivedAt: null },
+      select: { status: true, expiresAt: true },
+    }),
+    prisma.documents.findMany({
+      where: { organizationId, deletedAt: null, archivedAt: null },
+      select: {
+        approvalStatus: true,
+        approvedAt: true,
+        fileUrl: true,
+        filePath: true,
+        expiresAt: true,
+        isTemplate: true,
+      },
+    }),
+    prisma.audits.findMany({
+      where: {
+        organizationId,
+        archivedAt: null,
+        type: "INTERNAL",
+        status: { in: ["COMPLETED", "CLOSED"] },
+      },
+      select: { completedAt: true, completedDate: true, location: true },
+    }),
+    prisma.suppliers.findMany({
+      where: { organizationId, archivedAt: null },
+      select: { approvalStatus: true },
+    }),
+    prisma.rawMaterial.findMany({
+      where: { organizationId, archivedAt: null },
+      select: { halalStatus: true },
+    }),
+    prisma.productionBatch.findMany({
+      where: { organizationId, archivedAt: null },
+      select: { id: true, status: true },
+    }),
+    prisma.rawMaterialUsage.findMany({
+      where: { organizationId },
+      select: {
+        productionBatchId: true,
+        rawMaterialId: true,
+        batchNumber: true,
+        quantityUsed: true,
+      },
+    }),
+    prisma.batchDistribution.findMany({
+      where: { organizationId },
+      select: { productionBatchId: true, quantityDistributed: true, distributionDate: true },
+    }),
+    prisma.personnel.findMany({ where: { organizationId, deletedAt: null }, select: { id: true } }),
+    prisma.trainingRecord.findMany({
+      where: { organizationId },
+      select: { personnelId: true, attended: true, assessmentPassed: true },
+    }),
+    prisma.hasManual.findFirst({
+      where: { organizationId, archivedAt: null, status: { in: ["APPROVED", "PUBLISHED"] } },
+      select: { status: true },
+    }),
+    prisma.ihcsManual.findFirst({
+      where: { organizationId, archivedAt: null, status: { in: ["APPROVED", "PUBLISHED"] } },
+      select: { status: true },
+    }),
+    prisma.halalPolicy.findFirst({
+      where: { organizationId, archivedAt: null, status: "PUBLISHED" },
+      select: { status: true },
+    }),
+    prisma.ncrs.count({
+      where: {
+        organizationId,
+        archivedAt: null,
+        severity: "CRITICAL",
+        status: { notIn: ["VERIFIED", "CLOSED", "ARCHIVED"] },
+      },
+    }),
+    prisma.organizations.findUnique({
+      where: { id: organizationId },
+      select: {
+        mhmsMode: true,
+        jakimScheme: true,
+        industryCategory: true,
+        brandEstablishmentCount: true,
+        siteCount: true,
+      },
+    }),
   ]);
-  const regime=organization?deriveEffectiveRegime(organization):"HAS";
-  const requiredAudits=regime==="IHCS"?0:Math.max(1,organization?.siteCount??1);
-  const completedSites=new Set(audits.filter(a=>{const date=a.completedAt??a.completedDate;return date&&date>=yearStart&&date<=now&&a.location?.trim();}).map(a=>a.location!.trim().toLowerCase()));
-  const ids=new Set(personnel.map(p=>p.id));
-  const trainedPersonnel=new Set(trainingRecords.filter(r=>r.personnelId&&ids.has(r.personnelId)&&r.attended===true&&parseStepFlag(r.assessmentPassed)).map(r=>r.personnelId)).size;
-  const validDocuments=documents.filter(d=>!d.isTemplate);
-  const approved=validDocuments.filter(d=>d.approvalStatus==="APPROVED"&&d.approvedAt&&(d.fileUrl||d.filePath)&&(!d.expiresAt||d.expiresAt>=now)).length;
-  const linkedInputs=new Set(usages.filter(u=>u.productionBatchId&&u.rawMaterialId&&u.batchNumber&&(u.quantityUsed??0)>0).map(u=>u.productionBatchId));
-  const linkedDispatches=new Set(distributions.filter(u=>u.productionBatchId&&u.distributionDate&&(u.quantityDistributed??0)>0).map(u=>u.productionBatchId));
-  const traced=batches.filter(b=>linkedInputs.has(b.id)&&(b.status!=="RELEASED"||linkedDispatches.has(b.id))).length;
-  const readiness=computeReadiness({
-   activeCertificates:certificates.filter(c=>c.status==="ACTIVE"&&c.expiresAt&&c.expiresAt>=now).length,
-   certificateTrackingApplicable:certificates.length>0,
-   approvedDocuments:approved,requiredDocuments:validDocuments.length,
-   completedAudits:Math.min(completedSites.size,requiredAudits),requiredAudits,
-   approvedSuppliers:suppliers.filter(x=>x.approvalStatus==="APPROVED").length,totalSuppliers:suppliers.length,
-   validatedRawMaterials:rawMaterials.filter(x=>x.halalStatus==="APPROVED").length,totalRawMaterials:rawMaterials.length,
-   tracedBatches:traced,totalBatches:batches.length,
-   hasManualApproved:Boolean(regime==="IHCS"?ihcs:manual),halalPolicyActive:Boolean(policy),
-   trainedPersonnel,totalPersonnel:personnel.length,openBlockingNcrs:ncrs
+  const regime = organization ? deriveEffectiveRegime(organization) : "HAS";
+  const requiredAudits = regime === "IHCS" ? 0 : Math.max(1, organization?.siteCount ?? 1);
+  const completedSites = new Set(
+    audits
+      .filter((a) => {
+        const date = a.completedAt ?? a.completedDate;
+        return date && date >= yearStart && date <= now && a.location?.trim();
+      })
+      .map((a) => a.location!.trim().toLowerCase()),
+  );
+  const ids = new Set(personnel.map((p) => p.id));
+  const trainedPersonnel = new Set(
+    trainingRecords
+      .filter(
+        (r) =>
+          r.personnelId &&
+          ids.has(r.personnelId) &&
+          r.attended === true &&
+          parseStepFlag(r.assessmentPassed),
+      )
+      .map((r) => r.personnelId),
+  ).size;
+  const validDocuments = documents.filter((d) => !d.isTemplate);
+  const approved = validDocuments.filter(
+    (d) =>
+      d.approvalStatus === "APPROVED" &&
+      d.approvedAt &&
+      (d.fileUrl || d.filePath) &&
+      (!d.expiresAt || d.expiresAt >= now),
+  ).length;
+  const linkedInputs = new Set(
+    usages
+      .filter(
+        (u) => u.productionBatchId && u.rawMaterialId && u.batchNumber && (u.quantityUsed ?? 0) > 0,
+      )
+      .map((u) => u.productionBatchId),
+  );
+  const linkedDispatches = new Set(
+    distributions
+      .filter((u) => u.productionBatchId && u.distributionDate && (u.quantityDistributed ?? 0) > 0)
+      .map((u) => u.productionBatchId),
+  );
+  const traced = batches.filter(
+    (b) => linkedInputs.has(b.id) && (b.status !== "RELEASED" || linkedDispatches.has(b.id)),
+  ).length;
+  const readiness = computeReadiness({
+    activeCertificates: certificates.filter(
+      (c) => c.status === "ACTIVE" && c.expiresAt && c.expiresAt >= now,
+    ).length,
+    certificateTrackingApplicable: certificates.length > 0,
+    approvedDocuments: approved,
+    requiredDocuments: validDocuments.length,
+    completedAudits: Math.min(completedSites.size, requiredAudits),
+    requiredAudits,
+    approvedSuppliers: suppliers.filter((x) => x.approvalStatus === "APPROVED").length,
+    totalSuppliers: suppliers.length,
+    validatedRawMaterials: rawMaterials.filter((x) => x.halalStatus === "APPROVED").length,
+    totalRawMaterials: rawMaterials.length,
+    tracedBatches: traced,
+    totalBatches: batches.length,
+    hasManualApproved: Boolean(regime === "IHCS" ? ihcs : manual),
+    halalPolicyActive: Boolean(policy),
+    trainedPersonnel,
+    totalPersonnel: personnel.length,
+    openBlockingNcrs: ncrs,
   });
-  return {...readiness,effectiveRegime:regime};
+  return { ...readiness, effectiveRegime: regime };
 }
 
 export interface Deadline {
@@ -287,7 +454,11 @@ export async function buildUpcomingDeadlines(organizationId: string, horizonDays
       select: { id: true, number: true, expiresAt: true },
     }),
     prisma.audits.findMany({
-      where: { organizationId, archivedAt: null, scheduledDate: { gte: new Date(now), lte: horizon } },
+      where: {
+        organizationId,
+        archivedAt: null,
+        scheduledDate: { gte: new Date(now), lte: horizon },
+      },
       select: { id: true, auditNumber: true, scheduledDate: true },
     }),
     prisma.halalTraining.findMany({
@@ -381,7 +552,12 @@ export async function buildExpiringCertificates(organizationId: string) {
     const daysRemaining = certificate.expiresAt
       ? Math.ceil((certificate.expiresAt.getTime() - now) / DAY_MS)
       : null;
-    const bucket = daysRemaining !== null && daysRemaining <= 7 ? "critical" : daysRemaining !== null && daysRemaining <= 30 ? "warning" : "info";
+    const bucket =
+      daysRemaining !== null && daysRemaining <= 7
+        ? "critical"
+        : daysRemaining !== null && daysRemaining <= 30
+          ? "warning"
+          : "info";
     stats[bucket as keyof typeof stats] += 1;
     return { ...certificate, daysRemaining, bucket };
   });
@@ -409,7 +585,10 @@ export async function buildTimeline(organizationId: string, period: string) {
     }),
   ]);
 
-  const bucket = new Map<string, { certificates: number; documents: number; ncrs: number; ncrsResolved: number }>();
+  const bucket = new Map<
+    string,
+    { certificates: number; documents: number; ncrs: number; ncrsResolved: number }
+  >();
   for (let index = 0; index < days; index += 1) {
     const date = new Date(start.getTime() + index * DAY_MS);
     bucket.set(date.toISOString().slice(0, 10), {
@@ -470,24 +649,88 @@ export interface BiannualStatus {
 }
 
 export async function buildBiannualStatus(organizationId: string): Promise<BiannualStatus> {
-  const now=new Date(),year=now.getFullYear();
-  const organization=await prisma.organizations.findUnique({where:{id:organizationId},select:{industry_size:true,siteCount:true,mhmsMode:true,jakimScheme:true,industryCategory:true,brandEstablishmentCount:true}});
-  const regime=organization?deriveEffectiveRegime(organization):"HAS";
-  const audits=await prisma.audits.findMany({where:{organizationId,archivedAt:null,type:"INTERNAL"},select:{id:true,auditNumber:true,status:true,completedAt:true,completedDate:true,scheduledDate:true,auditCycleNumber:true,location:true}});
-  const siteCount=organization?.siteCount??null;
-  const requiredCount=regime==="IHCS"?0:Math.max(1,siteCount??1);
-  const completed=audits.filter(a=>{const date=a.completedAt??a.completedDate;return (a.status==="COMPLETED"||a.status==="CLOSED")&&date&&date.getFullYear()===year&&date<=now&&a.location?.trim();});
-  const locations=new Set(completed.map(a=>a.location!.trim().toLowerCase()));
-  const completedCount=Math.min(requiredCount,locations.size);
-  const perSiteAssessable=regime!=="IHCS"&&siteCount===1;
-  const nextDue=new Date(year,11,31);
-  const cycles=requiredCount?[{cycle:1,label:"Annual minimum",period:"January–December",minMonth:0,maxMonth:11,dueDateMonth:11,audit:completed[0]??null}]:[];
+  const now = new Date(),
+    year = now.getFullYear();
+  const organization = await prisma.organizations.findUnique({
+    where: { id: organizationId },
+    select: {
+      industry_size: true,
+      siteCount: true,
+      mhmsMode: true,
+      jakimScheme: true,
+      industryCategory: true,
+      brandEstablishmentCount: true,
+    },
+  });
+  const regime = organization ? deriveEffectiveRegime(organization) : "HAS";
+  const audits = await prisma.audits.findMany({
+    where: { organizationId, archivedAt: null, type: "INTERNAL" },
+    select: {
+      id: true,
+      auditNumber: true,
+      status: true,
+      completedAt: true,
+      completedDate: true,
+      scheduledDate: true,
+      auditCycleNumber: true,
+      location: true,
+    },
+  });
+  const siteCount = organization?.siteCount ?? null;
+  const requiredCount = regime === "IHCS" ? 0 : Math.max(1, siteCount ?? 1);
+  const completed = audits.filter((a) => {
+    const date = a.completedAt ?? a.completedDate;
+    return (
+      (a.status === "COMPLETED" || a.status === "CLOSED") &&
+      date &&
+      date.getFullYear() === year &&
+      date <= now &&
+      a.location?.trim()
+    );
+  });
+  const locations = new Set(completed.map((a) => a.location!.trim().toLowerCase()));
+  const completedCount = Math.min(requiredCount, locations.size);
+  const perSiteAssessable = regime !== "IHCS" && siteCount === 1;
+  const nextDue = new Date(year, 11, 31);
+  const cycles = requiredCount
+    ? [
+        {
+          cycle: 1,
+          label: "Annual minimum",
+          period: "January–December",
+          minMonth: 0,
+          maxMonth: 11,
+          dueDateMonth: 11,
+          audit: completed[0] ?? null,
+        },
+      ]
+    : [];
   return {
-   year,size:organization?.industry_size??"UNDETERMINED",audits:completed,cyclesWithAudits:cycles,hasEverAudited:audits.length>0,
-   isCompliant:perSiteAssessable&&completedCount>=requiredCount,perSiteAssessable,siteCount,requiredCount,completedCount,missingCount:Math.max(0,requiredCount-completedCount),
-   audit1:completed[0]??null,audit2:completed[1]??null,nextDueDate:nextDue.toISOString(),daysUntilDue:Math.ceil((nextDue.getTime()-now.getTime())/DAY_MS),
-   tracking:null,
-   message:regime==="IHCS"?"IHCS: review any scheme-specific audit obligations and internal audit plan.":completedCount+"/"+requiredCount+" site audit records for "+year+". MHMS 2020 §5(5)(b) annual minimum; Appendix D sample SOP uses six-month planning. Verify site identity and applicable additional requirements."
+    year,
+    size: organization?.industry_size ?? "UNDETERMINED",
+    audits: completed,
+    cyclesWithAudits: cycles,
+    hasEverAudited: audits.length > 0,
+    isCompliant: perSiteAssessable && completedCount >= requiredCount,
+    perSiteAssessable,
+    siteCount,
+    requiredCount,
+    completedCount,
+    missingCount: Math.max(0, requiredCount - completedCount),
+    audit1: completed[0] ?? null,
+    audit2: completed[1] ?? null,
+    nextDueDate: nextDue.toISOString(),
+    daysUntilDue: Math.ceil((nextDue.getTime() - now.getTime()) / DAY_MS),
+    tracking: null,
+    message:
+      regime === "IHCS"
+        ? "IHCS: review any scheme-specific audit obligations and internal audit plan."
+        : completedCount +
+          "/" +
+          requiredCount +
+          " site audit records for " +
+          year +
+          ". MHMS 2020 §5(5)(b) annual minimum; Appendix D sample SOP uses six-month planning. Verify site identity and applicable additional requirements.",
   };
 }
 
@@ -505,20 +748,24 @@ export interface ComplianceScorePayload {
   provisional: boolean | null;
 }
 
-export async function buildComplianceScore(organizationId: string): Promise<ComplianceScorePayload> {
+export async function buildComplianceScore(
+  organizationId: string,
+): Promise<ComplianceScorePayload> {
   const readiness = await buildReadiness(organizationId);
   return {
     effectiveRegime: readiness.effectiveRegime,
     score: readiness.score,
-    rawScore: Math.round(weightedScore(readiness.scoreBreakdown,readiness.neutralizedPillars)),
-    potentialScore: Math.round(weightedScore(readiness.scoreBreakdown,readiness.neutralizedPillars)),
+    rawScore: Math.round(weightedScore(readiness.scoreBreakdown, readiness.neutralizedPillars)),
+    potentialScore: Math.round(
+      weightedScore(readiness.scoreBreakdown, readiness.neutralizedPillars),
+    ),
     status: "COMPUTED",
     grade: readiness.level,
     cappedBy: readiness.levelBlocked ? "OPEN_CRITICAL_NCR" : null,
     pillars: (Object.keys(readiness.scoreBreakdown) as CompliancePillar[]).map((pillar) => ({
       key: pillar,
       score: readiness.scoreBreakdown[pillar],
-      weight: readiness.neutralizedPillars.includes(pillar)?0:PILLAR_WEIGHTS[pillar],
+      weight: readiness.neutralizedPillars.includes(pillar) ? 0 : PILLAR_WEIGHTS[pillar],
     })),
     topActions: readiness.recommendations,
     jakimPenalties: [],

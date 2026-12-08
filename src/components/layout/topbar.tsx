@@ -34,11 +34,11 @@ function useClickOutside(onClose: () => void) {
  * server render and the first client render identical and avoids a cascading
  * re-render on hydration.
  */
-const THEME_EVENT = "taqyid-theme-change";
+const THEME_EVENT = "azkar-theme-change";
 type Theme = "light" | "dark";
 
 function readStoredTheme(): Theme {
-  const stored = window.localStorage.getItem("taqyid-theme");
+  const stored = window.localStorage.getItem("azkar-theme");
   if (stored === "dark" || stored === "light") return stored;
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
@@ -66,12 +66,18 @@ function ThemeToggle() {
 
   const toggle = () => {
     const next: Theme = dark ? "light" : "dark";
-    window.localStorage.setItem("taqyid-theme", next);
+    window.localStorage.setItem("azkar-theme", next);
     window.dispatchEvent(new Event(THEME_EVENT));
   };
 
   return (
-    <Button variant="ghost" size="icon" onClick={toggle} aria-label="Change theme" title="Change theme">
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={toggle}
+      aria-label="Change theme"
+      title="Change theme"
+    >
       {dark ? <Sun aria-hidden /> : <Moon aria-hidden />}
     </Button>
   );
@@ -90,7 +96,7 @@ function LanguageMenu({ locale }: { locale: Locale }) {
    */
   useEffect(() => {
     if (!pending || pending === locale) return;
-    document.cookie = `taqyid-locale=${pending}; path=/; max-age=31536000; samesite=lax`;
+    document.cookie = `azkar-locale=${pending}; path=/; max-age=31536000; samesite=lax`;
     router.refresh();
   }, [pending, locale, router]);
 
@@ -230,9 +236,7 @@ export function Topbar({
         <ol className="flex flex-wrap items-center gap-x-1.5 text-sm text-tq-mut">
           {crumbs.map((crumb, index) => (
             <li key={`${crumb.label}-${index}`} className="flex min-w-0 items-center gap-1.5">
-              {index > 0 ? (
-                <span aria-hidden="true">/</span>
-              ) : null}
+              {index > 0 ? <span aria-hidden="true">/</span> : null}
               {crumb.href ? (
                 <Link href={crumb.href} className="truncate hover:text-tq-ink">
                   {crumb.label}

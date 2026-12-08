@@ -37,7 +37,7 @@ export type PersistedOnboardingStep = (typeof PERSISTED_ONBOARDING_STEPS)[number
 export type OnboardingStepState = Record<OnboardingStep, boolean>;
 
 export const EMPTY_ONBOARDING_STATE: OnboardingStepState = Object.fromEntries(
-  ONBOARDING_STEPS.map((step) => [step, false])
+  ONBOARDING_STEPS.map((step) => [step, false]),
 ) as OnboardingStepState;
 
 /**
@@ -223,13 +223,21 @@ export function applicableStepsForRegime(regime: "HAS" | "IHCS" | "STRICT"): Onb
 
 export function computeProgress(
   state: OnboardingStepState,
-  applicable: OnboardingStep[]
-): { completed: number; percent: number; phase1Complete: boolean; phase2Complete: boolean; fullyCompleted: boolean } {
+  applicable: OnboardingStep[],
+): {
+  completed: number;
+  percent: number;
+  phase1Complete: boolean;
+  phase2Complete: boolean;
+  fullyCompleted: boolean;
+} {
   const completed = applicable.filter((step) => state[step]).length;
   const percent = applicable.length === 0 ? 0 : Math.round((completed / applicable.length) * 100);
-  const phase1Complete = ["heDesignated", "firstCertificate"].every((step) => state[step as OnboardingStep]);
+  const phase1Complete = ["heDesignated", "firstCertificate"].every(
+    (step) => state[step as OnboardingStep],
+  );
   const phase2Complete = ["firstAudit", "firstSupplier", "firstBatchTraced"].every(
-    (step) => state[step as OnboardingStep]
+    (step) => state[step as OnboardingStep],
   );
   return {
     completed,

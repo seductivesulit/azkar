@@ -9,7 +9,13 @@ export const metadata: Metadata = {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<Card><CardContent className="h-64" /></Card>}>
+    <Suspense
+      fallback={
+        <Card>
+          <CardContent className="h-64" />
+        </Card>
+      }
+    >
       <LoginForm />
     </Suspense>
   );

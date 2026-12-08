@@ -146,12 +146,33 @@ const SUPPLIER_APPROVAL_STATUSES = [
   "UNDER_REVIEW",
 ];
 
-const RAW_MATERIAL_CATEGORIES = ["INGREDIENT", "ADDITIVE", "PACKAGING", "CLEANING_AGENT", "PROCESSING_AID", "OTHER"];
+const RAW_MATERIAL_CATEGORIES = [
+  "INGREDIENT",
+  "ADDITIVE",
+  "PACKAGING",
+  "CLEANING_AGENT",
+  "PROCESSING_AID",
+  "OTHER",
+];
 const MEASUREMENT_UNITS = ["KG", "G", "L", "ML", "TON", "PACK", "UNIT", "PALLET"];
-const RAW_MATERIAL_HALAL_STATUSES = ["PENDING", "APPROVED", "REJECTED", "CONDITIONAL", "EXPIRED", "UNDER_REVIEW"];
+const RAW_MATERIAL_HALAL_STATUSES = [
+  "PENDING",
+  "APPROVED",
+  "REJECTED",
+  "CONDITIONAL",
+  "EXPIRED",
+  "UNDER_REVIEW",
+];
 const RAW_MATERIAL_SOURCES = ["SUPPLIER", "IMPORT", "INTERNAL", "CONTRACT_MANUFACTURER"];
 
-const PRODUCTION_STATUSES = ["IN_PRODUCTION", "COMPLETED", "QUARANTINE", "RELEASED", "RECALLED", "DISPOSED"];
+const PRODUCTION_STATUSES = [
+  "IN_PRODUCTION",
+  "COMPLETED",
+  "QUARANTINE",
+  "RELEASED",
+  "RECALLED",
+  "DISPOSED",
+];
 
 const EMPLOYMENT_TYPES = ["FULL_TIME", "PART_TIME", "CONTRACT", "TEMPORARY", "INTERN"];
 const PERSONNEL_HALAL_ROLES = [
@@ -163,7 +184,14 @@ const PERSONNEL_HALAL_ROLES = [
   "NONE",
 ];
 
-const HAS_MANUAL_STATUSES = ["DRAFT", "UNDER_REVIEW", "APPROVED", "PUBLISHED", "OUTDATED", "ARCHIVED"];
+const HAS_MANUAL_STATUSES = [
+  "DRAFT",
+  "UNDER_REVIEW",
+  "APPROVED",
+  "PUBLISHED",
+  "OUTDATED",
+  "ARCHIVED",
+];
 
 export const RESOURCES: ResourceDefinition[] = [
   {
@@ -211,7 +239,12 @@ export const RESOURCES: ResourceDefinition[] = [
       { name: "name", label: "Name", type: "text", required: true },
       { name: "type", label: "Type", type: "select", options: DOCUMENT_TYPES },
       { name: "category", label: "Category", type: "select", options: DOCUMENT_CATEGORIES },
-      { name: "approvalStatus", label: "Approval status", type: "select", options: DOCUMENT_APPROVAL_STATUSES },
+      {
+        name: "approvalStatus",
+        label: "Approval status",
+        type: "select",
+        options: DOCUMENT_APPROVAL_STATUSES,
+      },
       { name: "description", label: "Description", type: "textarea" },
       { name: "expiresAt", label: "Expires at", type: "date" },
     ],
@@ -313,7 +346,12 @@ export const RESOURCES: ResourceDefinition[] = [
       { name: "name", label: "Name", type: "text", required: true },
       { name: "code", label: "Code", type: "text" },
       { name: "type", label: "Type", type: "select", options: SUPPLIER_TYPES },
-      { name: "approvalStatus", label: "Approval status", type: "select", options: SUPPLIER_APPROVAL_STATUSES },
+      {
+        name: "approvalStatus",
+        label: "Approval status",
+        type: "select",
+        options: SUPPLIER_APPROVAL_STATUSES,
+      },
       { name: "email", label: "Email", type: "text" },
       { name: "phone", label: "Phone", type: "text" },
       { name: "address", label: "Address", type: "text" },
@@ -344,7 +382,12 @@ export const RESOURCES: ResourceDefinition[] = [
       { name: "unit", label: "Unit", type: "select", options: MEASUREMENT_UNITS },
       { name: "currentStock", label: "Current stock", type: "number" },
       { name: "minStockThreshold", label: "Minimum threshold", type: "number" },
-      { name: "halalStatus", label: "Halal status", type: "select", options: RAW_MATERIAL_HALAL_STATUSES },
+      {
+        name: "halalStatus",
+        label: "Halal status",
+        type: "select",
+        options: RAW_MATERIAL_HALAL_STATUSES,
+      },
       { name: "source", label: "Source", type: "select", options: RAW_MATERIAL_SOURCES },
       { name: "description", label: "Description", type: "textarea" },
     ],
@@ -419,7 +462,12 @@ export const RESOURCES: ResourceDefinition[] = [
       { name: "email", label: "Email", type: "text" },
       { name: "department", label: "Department", type: "text" },
       { name: "position", label: "Position", type: "text" },
-      { name: "employmentType", label: "Employment type", type: "select", options: EMPLOYMENT_TYPES },
+      {
+        name: "employmentType",
+        label: "Employment type",
+        type: "select",
+        options: EMPLOYMENT_TYPES,
+      },
       { name: "halalRole", label: "Halal role", type: "select", options: PERSONNEL_HALAL_ROLES },
       { name: "isMuslim", label: "Muslim", type: "boolean" },
       { name: "notes", label: "Notes", type: "textarea" },
