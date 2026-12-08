@@ -12,6 +12,7 @@ export function eligibleModels(p:Policy,env:Env):Model[]{
   const prefix=m.provider.toUpperCase();
   if(env["AZKAR_"+prefix+"_FREE_ACCOUNT_VERIFIED"]!=="1")return [];
   if(m.provider==="groq"&&(!env.GROQ_API_KEY||env.AZKAR_ENABLE_GROQ!=="1"))return [];
+  if(m.provider==="openrouter"&&(!env.OPENROUTER_API_KEY||!m.id.endsWith(":free")))return [];
   if(m.provider==="nvidia"&&!env.NVIDIA_API_KEY)return [];
   if(m.provider==="cloudflare"&&(!env.CLOUDFLARE_AI_TOKEN||! /^[a-f0-9]{32}$/i.test(env.CLOUDFLARE_ACCOUNT_ID||"")))return [];
   return [m];
