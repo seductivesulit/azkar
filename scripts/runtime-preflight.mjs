@@ -31,15 +31,15 @@ export async function preflight({directory=process.env.AZKAR_KNOWLEDGE_DIR,provi
  const excelRequire=createRequire(require.resolve("exceljs/package.json"));
  const unzipper=excelRequire("unzipper/package.json").version;
  if(unzipper!=="0.12.5")throw Error("UNZIPPER_RELEASE_NOT_QUALIFIED");
- if(!["retrieval","ollama","groq"].includes(provider))throw Error("AI_PROVIDER_INVALID");
+ if(!["retrieval","ollama","groq","hybrid"].includes(provider))throw Error("AI_PROVIDER_INVALID");
  if(provider==="groq")throw Error("HOSTED_AI_REQUIRES_SEPARATE_QUALIFICATION");
- if(provider==="ollama"){
+ if(provider==="ollama"||provider==="hybrid"){
   const response=await request("http://127.0.0.1:11434/api/tags",{redirect:"error",signal:AbortSignal.timeout(10000)});
   if(!response.ok)throw Error("OLLAMA_NOT_READY");
   const data=await response.json();
   if(!Array.isArray(data.models)||!data.models.some(m=>m.name===model||m.model===model))throw Error("OLLAMA_MODEL_NOT_AVAILABLE");
  }
- return {status:"PASS",corpus,unzipper,provider,model:provider==="ollama"?model:null,scope:"Local dependency and corpus readiness, not professional content review or full model inference"};
+ return {status:"PASS",corpus,unzipper,provider,model:provider==="ollama"||provider==="hybrid"?model:null,scope:"Local dependency and corpus readiness, not professional content review or full model inference"};
 }
 if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
  preflight().then(r=>console.log(JSON.stringify(r,null,2))).catch(e=>{console.error("PREFLIGHT_FAILED",e instanceof Error&&/^[A-Z_]+$/.test(e.message)?e.message:e?.code||e?.name||"UNKNOWN");process.exitCode=1;});
