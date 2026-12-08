@@ -7,7 +7,7 @@ import {sourceReviewMap} from "./azkar-regulatory";
 import {answerSchema,validateAnswer,answerMarkdown,parseProfessionalMarkdown,type AiAnswer} from "@/lib/domain/azkar-ai-answer";
 export const personas=["knowledge","compliance","auditor"] as const;
 export type Persona=typeof personas[number];
-const instructions:Record<Persona,string>={knowledge:"Explain sources and distinguish official text, training and recommendations.",compliance:"Prioritize implementation, dependencies, evidence, responsible roles and verification.",auditor:"Conduct mock audit coaching: explain intent, evidence, potential findings and corrective actions; ask a useful follow-up."};
+import {specialistInstructions as instructions} from "@/lib/domain/azkar-specialist-prompts";
 export async function askAzkar(persona:Persona,question:string,language:"en"|"ms",difficulty:string,context="",org=""){
  const provider=resolveAiProcessingMode(process.env);
  const local=provider==="ollama";
