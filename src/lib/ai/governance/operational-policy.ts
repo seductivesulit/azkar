@@ -55,6 +55,10 @@ export function providerOrder(
   _level: string,
   _language: string,
 ): readonly HostedProvider[] {
+  // Global order is intentional for every specialist, difficulty and language.
+  void _persona;
+  void _level;
+  void _language;
   return ["nvidia", "groq", "cloudflare", "openrouter"];
 }
 export function operationalCandidates(

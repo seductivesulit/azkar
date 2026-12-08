@@ -9,6 +9,7 @@ assert.equal(body.status, "ok");
 assert.equal(body.service, "azkar-web");
 assert.equal(typeof body.time, "string");
 assert.equal(typeof body.release, "object");
+assert.equal(typeof body.databaseMigrationVersion, "string");
 const response = await fetch(new URL("/api/azkar/ai", base), {
   method: "POST",
   redirect: "manual",

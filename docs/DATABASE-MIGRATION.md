@@ -27,8 +27,8 @@ The upgrade copies matching columns in all mapped tables in a transaction, rejec
 - SQLite baseline migration and client generation: passed.
 - Existing local UAT copy: 110 tables, 159 records, 11 demo email fields changed, 32 refresh sessions revoked, zero foreign-key violations, source unchanged.
 - New synthetic database recovery drill: 111 tables including Prisma migration history, 64 records, authenticated-encryption tamper rejection and zero foreign-key violations.
-- TypeScript, production Webpack build, formatting: passed on the installed Node 26.2.0 workstation. CI remains pinned to Node 22; its separate result is not represented as a local Node 22 run.
-- Unit/component tests: seven passed. Existing 24-script regression suite: passed, including operational provider routing.
+- TypeScript, production Webpack build, formatting: passed on the installed Node 26.2.0 workstation. Node 22 GitHub build/acceptance run 48127085614 and PostgreSQL run 48127086123 passed on the first housekeeping revision.
+- Unit/component tests: seven passed, including after upgrading Vitest to 4.1.12. Local npm audit reported zero vulnerabilities after the dependency upgrade. Existing 24-script regression suite: passed, including operational provider routing.
 - Regulatory catalogue: 167 records normalized; original source-language titles retained. English dictionary: 7,730 entries; duplicate translation conflicts require language review.
 - The 90-item requirements register remains the acceptance record. Independent review and unqualified features remain open; no completion or review is fabricated.
 - Existing MIT grant and copyright remain valid; the corporate brand/asset rights are addressed in COPYRIGHT.md.

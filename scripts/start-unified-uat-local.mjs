@@ -35,7 +35,6 @@ const flags = [
   "AZKAR_OPENROUTER_FREE_ACCOUNT_VERIFIED",
   "AZKAR_TAVILY_FREE_ACCOUNT_VERIFIED",
   "AZKAR_ENABLE_WEB_SEARCH",
-  "AZKAR_ENABLE_OPERATIONAL_HOSTED",
   "AZKAR_OPERATIONAL_SOURCE_APPROVALS",
   "AZKAR_KNOWLEDGE_DIR",
 ];
@@ -49,6 +48,7 @@ const env = {
   NODE_ENV: "production",
   DATABASE_URL: "file:" + path.join(root, "prisma", "uat.db").replaceAll("\\", "/"),
   AZKAR_DB_PROVIDER: "sqlite",
+  AZKAR_DEPLOYED_AT: new Date().toISOString(),
   SESSION_SIGNING_SECRET: randomBytes(48).toString("hex"),
   AZKAR_KNOWLEDGE_DIR: inherited.AZKAR_KNOWLEDGE_DIR || path.resolve(root, "knowledge", "azkar"),
   AZKAR_SOURCE_ROOT: path.join(root, "no-originals"),
@@ -65,9 +65,16 @@ console.log(
   JSON.stringify({
     port: 3262,
     mode: "hybrid",
-    groqConfigured: !!env.GROQ_API_KEY,
-    nvidiaConfigured: !!env.NVIDIA_API_KEY,
-    operationalHosted: env.AZKAR_ENABLE_OPERATIONAL_HOSTED === "1",
+    providerOrder: ["nvidia", "groq", "cloudflare", "openrouter", "ollama"],
+    configured: {
+      nvidia: !!env.NVIDIA_API_KEY && env.AZKAR_NVIDIA_FREE_ACCOUNT_VERIFIED === "1",
+      groq: !!env.GROQ_API_KEY && env.AZKAR_GROQ_FREE_ACCOUNT_VERIFIED === "1",
+      cloudflare:
+        !!env.CLOUDFLARE_AI_TOKEN &&
+        /^[a-f0-9]{32}$/i.test(env.CLOUDFLARE_ACCOUNT_ID || "") &&
+        env.AZKAR_CLOUDFLARE_FREE_ACCOUNT_VERIFIED === "1",
+      openrouter: !!env.OPENROUTER_API_KEY && env.AZKAR_OPENROUTER_FREE_ACCOUNT_VERIFIED === "1",
+    },
   }),
 );
 const child = spawn(
