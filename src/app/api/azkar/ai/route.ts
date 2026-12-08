@@ -4,6 +4,7 @@ import {isSameOrigin} from "@/lib/api/preparation-origin";
 import {can} from "@/lib/domain/rbac";
 import {conversation,recordTurn} from "@/lib/data/azkar-conversations";
 import {prisma} from "@/lib/db";
+import {resolveAiProcessingMode,processingConfirmed} from "@/lib/domain/azkar-ai-processing";
 import {askAzkar,personas,type Persona} from "@/lib/data/azkar-ai";
 export const runtime="nodejs";
 export const dynamic="force-dynamic";
@@ -14,7 +15,7 @@ export async function POST(req:Request){
  if(!isSameOrigin(req))return NextResponse.json({error:"Invalid origin"},{status:403});
  try{
  const raw=await req.text();if(raw.length>12000)return NextResponse.json({error:"Question too long"},{status:413});
- const b=JSON.parse(raw);if(!personas.includes(b.persona)||typeof b.question!=="string"||b.question.trim().length<4||b.question.length>3000||!["en","ms"].includes(b.language)||!["beginner","intermediate","advanced"].includes(b.difficulty)||b.confirmExternal!==true||(b.context!==undefined&&(typeof b.context!=="string"||b.context.length>2200)))return NextResponse.json({error:"Invalid request or external processing not confirmed"},{status:400});
+ const b=JSON.parse(raw);if(!b||typeof b!=="object"||Array.isArray(b)||!personas.includes(b.persona)||typeof b.question!=="string"||b.question.trim().length<4||b.question.length>3000||!["en","ms"].includes(b.language)||!["beginner","intermediate","advanced"].includes(b.difficulty)||!processingConfirmed(resolveAiProcessingMode(process.env),b)||(b.context!==undefined&&(typeof b.context!=="string"||b.context.length>2200)))return NextResponse.json({error:"Invalid request or required processing confirmation missing"},{status:400});
  await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "AzkarAiUsage" ("organizationId" TEXT NOT NULL,"userId" TEXT NOT NULL,"minute" INTEGER NOT NULL,"count" INTEGER NOT NULL,PRIMARY KEY("organizationId","userId","minute"))`;
  const minute=Math.floor(Date.now()/60000);
  const n=await prisma.$executeRaw`INSERT INTO "AzkarAiUsage" ("organizationId","userId","minute","count") VALUES (${organizationId},${context.user.id},${minute},1) ON CONFLICT("organizationId","userId","minute") DO UPDATE SET "count"="AzkarAiUsage"."count"+1 WHERE "AzkarAiUsage"."count"<5`;

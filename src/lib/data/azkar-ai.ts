@@ -1,6 +1,7 @@
 import "server-only";
 import Groq from "groq-sdk";
 import {askLocalModel} from "@/lib/domain/azkar-local-ai";
+import {resolveAiProcessingMode} from "@/lib/domain/azkar-ai-processing";
 import {retrieveDetailed} from "./azkar-knowledge";
 import {sourceReviewMap} from "./azkar-regulatory";
 import {answerSchema,validateAnswer,answerMarkdown,parseProfessionalMarkdown,type AiAnswer} from "@/lib/domain/azkar-ai-answer";
@@ -8,12 +9,12 @@ export const personas=["knowledge","compliance","auditor"] as const;
 export type Persona=typeof personas[number];
 const instructions:Record<Persona,string>={knowledge:"Explain sources and distinguish official text, training and recommendations.",compliance:"Prioritize implementation, dependencies, evidence, responsible roles and verification.",auditor:"Conduct mock audit coaching: explain intent, evidence, potential findings and corrective actions; ask a useful follow-up."};
 export async function askAzkar(persona:Persona,question:string,language:"en"|"ms",difficulty:string,context="",org=""){
- const provider=process.env.AZKAR_AI_PROVIDER||"retrieval";
- const local=provider==="ollama"&&!process.env.VERCEL;
+ const provider=resolveAiProcessingMode(process.env);
+ const local=provider==="ollama";
  const retrieval=await retrieveDetailed((context+" "+question).slice(-5000),local?3:6,org?await sourceReviewMap(org):{},p=>["official-copy","training","training-reference"].includes(p.kind)&&!p.source.startsWith("web-reference-")&&!p.source.startsWith("local-"),!local);const references=retrieval.passages;
  if(!references.length){const structured:AiAnswer={title:language==="ms"?"Sumber tidak ditemui":"No matching source",summary:language==="ms"?"Nyatakan skim atau topik yang lebih khusus.":"Specify a certification scheme or a more specific topic to search the local knowledge library.",sections:[],table:{heading:"",columns:[],rows:[]},actions:[],uncertainties:[],followUp:[]};return {answer:answerMarkdown(structured),structured,retrievalMode:retrieval.mode,sources:[],model:null,usage:null};}
  const fallback=()=>{const ms=language==="ms";const structured:AiAnswer={title:ms?"Petikan sumber tempatan":"Local source excerpts",summary:ms?"Penjanaan AI tidak tersedia. Berikut ialah petikan yang ditemui, bukan keputusan pensijilan.":"AI generation is disabled or unavailable. These are retrieved excerpts, not a synthesized regulatory determination.",sections:references.map((s,i)=>({heading:s.title.slice(0,240),paragraphs:[s.locator+" · "+s.reviewStatus,s.text.slice(0,700)],bullets:[],references:[i+1]})),table:{heading:"",columns:[],rows:[]},actions:[],uncertainties:[ms?"Sahkan edisi, pindaan dan status semakan dengan sumber rasmi.":"Confirm edition, amendments, applicability and review status with authoritative sources."],followUp:[]};return {answer:answerMarkdown(structured),structured,retrievalMode:retrieval.mode,sources:references.map((s,i)=>({number:i+1,...s,text:s.text.slice(0,700)})),model:null,usage:null};};
- const hosted=provider==="groq"&&process.env.AZKAR_ENABLE_GROQ==="1"&&Boolean(process.env.GROQ_API_KEY);
+ const hosted=provider==="groq";
  if(!local&&!hosted)return fallback();
  const key=process.env.GROQ_API_KEY||"";
  const model=local?(process.env.AZKAR_OLLAMA_MODEL||"qwen3:4b"):(process.env.GROQ_MODEL||"openai/gpt-oss-20b"),strict=hosted&&process.env.AZKAR_AI_FORMAT==="strict"&&["openai/gpt-oss-20b","openai/gpt-oss-120b"].includes(model);
