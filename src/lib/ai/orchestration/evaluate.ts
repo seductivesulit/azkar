@@ -7,18 +7,20 @@ import {evaluationPrompt} from "../governance/specialist-prompts";
 import {openrouterChat} from "../providers/openrouter";
 import {groqChat} from "../providers/groq";
 import {validateAnswer} from "../../domain/azkar-ai-answer";
+import {providerTaskPrompt} from "../governance/task-contracts";
 import type {Requester} from "../providers/http";
 const health=new Map<string,number>();
 export async function evaluateFixture(args:{fixtureId:string;authorized:boolean;externalConsent:boolean;env:Env;reserve:Reserve;audit:Audit;request?:Requester;now?:()=>number;provider?:string}){
  const f=fixtureById(args.fixtureId);if(!f||!args.authorized||!args.externalConsent)return null;
- const system=evaluationPrompt(f.task);
+ const baseSystem=evaluationPrompt(f.task);
  const user=JSON.stringify({question:f.question,evidence:f.evidence.map((text,i)=>({number:i+1,text}))});
- rejectSensitiveText(system+user);
+ rejectSensitiveText(baseSystem+user);
  const now=args.now??Date.now,deadline=now()+85000;let attempts=0;
  const eligible=eligibleModels({authorized:args.authorized,classification:"synthetic",rightsApproved:true,fixtureApproved:true,externalConsent:args.externalConsent,task:f.task},args.env).filter(m=>!args.provider||m.provider===args.provider);
  for(const m of eligible){
   if(m.provider==="ollama"||attempts>=3||now()+m.timeoutMs>deadline)break; // caller owns private local fallback; never route back to cloud.
   if((health.get(m.provider+":"+m.id)??0)>now())continue;
+  const system=baseSystem+" "+providerTaskPrompt(m.provider,f.task);
   if(!await args.reserve(budgetFor(m,system,user,now())))continue;
   attempts++;const start=now();let usage=null;
   try{

@@ -12,9 +12,9 @@ export const models:readonly Model[]=[
  {id:"qwen3:4b",provider:"ollama",capability:"chat",status:"qualified",permittedData:local,requiresPaidBilling:false,contextWindow:4096,maxOutputTokens:384,maxInputBytes:8000,timeoutMs:75000},
  {id:"bge-m3:latest",provider:"ollama",capability:"embedding",status:"qualified",permittedData:local,requiresPaidBilling:false,contextWindow:null,maxOutputTokens:0,maxInputBytes:4096,timeoutMs:30000,namespace:"private-bge-m3-v1",dimensions:1024},
  chat("groq","openai/gpt-oss-20b",131072),chat("groq","openai/gpt-oss-120b",131072),chat("groq","qwen/qwen3.8-27b",null),
- chat("nvidia","nvidia/nemotron-3.5-super-vl-120b-a12b",null),chat("nvidia","moonshotai/kimi-k3.1-pro",null),chat("nvidia","mistralai/mistral-large-4-1t-a52b",null),chat("nvidia","nvidia/nemotron-3.5-bolt-e4b",null),
+ chat("nvidia","nvidia/nemotron-3.5-super-vl-120b-a12b",null),chat("nvidia","moonshotai/kimi-k3.1-pro",null),chat("nvidia","mistralai/mistral-large-4-1t-a52b",null),chat("nvidia","nvidia/nemotron-3.5-bolt-e4b",null),chat("nvidia","nvidia/nemotron-3.5-lightning-30b-a3b",null),
  chat("openrouter","google/gemma-4-26b-a4b-it:free",null),chat("openrouter","nvidia/nemotron-3-ultra-550b-a55b:free",null),chat("openrouter","nvidia/nemotron-3.5-super-vl:free",null),chat("openrouter","nvidia/nemotron-3.5-lightning:free",null),
- chat("cloudflare","@cf/qwen/qwen3.8-27b",262144,[40909,290909]),chat("cloudflare","@cf/aisingapore/gemma-sea-lion-v4-27b-it",null,[31876,50488]),
+ chat("cloudflare","@cf/meta/llama-3.3-70b-instruct-fp8-fast",24000,[27000,206000]),chat("cloudflare","@cf/qwen/qwen3.8-27b",262144,[40909,290909]),chat("cloudflare","@cf/aisingapore/gemma-sea-lion-v4-27b-it",null,[31876,50488]),
  retrieval("cloudflare","@cf/baai/bge-m3","embedding",[1075,0],"public-cf-bge-m3-v1",1024),
  retrieval("cloudflare","@cf/baai/bge-reranker-base","rerank",[283,0]),
  retrieval("nvidia","nvidia/nemotron-3.5-embed-1b","embedding",undefined,"eval-nemotron-embed-v1"),
@@ -32,7 +32,7 @@ export const models:readonly Model[]=[
 export const chains:Readonly<Record<Workload,readonly string[]>>={
  reasoning:["nvidia/nemotron-3.5-super-vl-120b-a12b","moonshotai/kimi-k3.1-pro","openai/gpt-oss-120b","google/gemma-4-26b-a4b-it:free","nvidia/nemotron-3-ultra-550b-a55b:free","qwen3:4b"],
  synthesis:["mistralai/mistral-large-4-1t-a52b","nvidia/nemotron-3.5-super-vl-120b-a12b","openai/gpt-oss-120b","qwen3:4b"],
- tutor:["openai/gpt-oss-20b","@cf/qwen/qwen3.8-27b","nvidia/nemotron-3.5-bolt-e4b","google/gemma-4-26b-a4b-it:free","nvidia/nemotron-3.5-lightning:free","qwen3:4b"],
+ tutor:["openai/gpt-oss-20b","@cf/meta/llama-3.3-70b-instruct-fp8-fast","@cf/qwen/qwen3.8-27b","nvidia/nemotron-3.5-lightning-30b-a3b","nvidia/nemotron-3.5-bolt-e4b","google/gemma-4-26b-a4b-it:free","nvidia/nemotron-3.5-lightning:free","qwen3:4b"],
  multilingual:["qwen/qwen3.8-27b","@cf/aisingapore/gemma-sea-lion-v4-27b-it","@cf/qwen/qwen3.8-27b","google/gemma-4-26b-a4b-it:free","qwen3:4b"],
  embedding:["@cf/baai/bge-m3","nvidia/nemotron-3.5-embed-1b","bge-m3:latest"],
  rerank:["@cf/baai/bge-reranker-base","nvidia/nemotron-3.5-rerank-8b"],parse:[],speech:[],safety:[],coding:[]
