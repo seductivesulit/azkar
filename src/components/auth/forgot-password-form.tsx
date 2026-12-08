@@ -35,7 +35,7 @@ export function ForgotPasswordForm() {
             from your inbox to choose a new password.
           </Alert>
         ) : (
-          <form onSubmit={submit} className="space-y-4">
+          <form method="post" onSubmit={submit} className="space-y-4">
             <div>
               <Label htmlFor="email">Work email</Label>
               <div className="mt-1.5">
