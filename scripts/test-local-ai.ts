@@ -4,7 +4,7 @@ import {resolveAiProcessingMode,processingConfirmed} from "../src/lib/domain/azk
 async function main(){
  assert.equal(resolveAiProcessingMode({AZKAR_AI_PROVIDER:"ollama"}),"ollama");
  assert.equal(resolveAiProcessingMode({AZKAR_AI_PROVIDER:"ollama",VERCEL:"1"}),"retrieval");
- assert.equal(resolveAiProcessingMode({AZKAR_AI_PROVIDER:"groq",AZKAR_ENABLE_GROQ:"1",GROQ_API_KEY:"synthetic-fixture"}),"groq");
+ assert.equal(resolveAiProcessingMode({AZKAR_AI_PROVIDER:"groq",AZKAR_ENABLE_GROQ:"1",GROQ_API_KEY:"synthetic-fixture"}),"hybrid");
  assert.equal(resolveAiProcessingMode({AZKAR_AI_PROVIDER:"groq"}),"retrieval");
  assert.equal(processingConfirmed("ollama",{confirmProcessing:true,confirmExternal:false}),true);
  assert.equal(processingConfirmed("retrieval",{confirmExternal:true}),true);

@@ -49,6 +49,10 @@ jobs:
       - run: npm run db:seed
       - run: npm run typecheck
       - run: npm run lint
+      - name: Isolated persistent AI quota ledger acceptance
+        run: npx tsx scripts/test-hybrid-ai-ledger.ts
+        env:
+          AZKAR_LEDGER_TEST: "1"
       - run: npm test
       - run: npm run build
       - run: node scripts/test-preparation-http.mjs
