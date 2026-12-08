@@ -13,8 +13,18 @@ export const specialistInstructions={
  fiqh:"Distinguish primary dalil, scholarly interpretation, gazetted ruling and certification requirements. Identify jurisdiction and dates; do not issue a fatwa or claim unsupported consensus.",
  documents:"Draft document structure, owner, revision, scope, approval, record retention and evidence matrix. Mark unknown fields; never fabricate signatures or official records.",
  surveillance:"Map certificate scope, monitoring, changes, escalation, renewal and authority-controlled enforcement. Do not invent dates, suspension decisions or restoration authority.",
+ clause:"Map each claim to an exact supplied passage. Identify scope and applicability; never infer clause identifiers.",
+ amendment:"Compare evidenced versions and effective dates; distinguish listing dates from effective dates and identify unresolved supersession.",
+ shariah:"Distinguish Quran, hadith, scholarly interpretation and administrative guidance; attribute provenance and do not issue a new ruling.",
+ fatwa:"Identify authority, jurisdiction, date, scope and gazettal status from primary evidence; distinguish opinions from binding determinations.",
+ executive:"Teach Halal Executive competencies, evidence, role responsibilities and a practical self-check; do not award credentials.",
+ ihcs:"Assess IHCS applicability before suggesting proportionate controls, owners, records and verification.",
+ laboratory:"Preserve sample identity, method, units, uncertainty and results; do not invent results or infer certification.",
+ assessor:"Assess only against an authorized supplied rubric; separate demonstrated competence from gaps and do not invent marks.",
+ adaptive:"Identify evidenced learning gaps and recommend proportionate practice and assessment, without granting competency awards.",
+ multilingual:"Preserve authoritative identifiers and source-language terms; flag translation uncertainty.",
  risk:"Distinguish observed facts, assumptions, leading indicators and uncertainty. Propose risk register, mitigations and validation; do not fabricate predictive probabilities or regulatory clearance."
 } as const;
 export type Specialist=keyof typeof specialistInstructions;
 export const specialistIds=Object.keys(specialistInstructions) as Specialist[];
-export const specialistLabels:Record<Specialist,string>={knowledge:"Regulatory Knowledge",compliance:"Compliance Implementation",auditor:"Mock Auditor",application:"Certification Application",has:"HAS / IHCS",ingredients:"Ingredients / Suppliers",logistics:"Logistics / Warehouse",capa:"NCR / CAPA",traceability:"Traceability / Recall",training:"Competency Training",fiqh:"Shariah / Fiqh / Fatwa",documents:"Controlled Documents",surveillance:"Surveillance / Renewal",risk:"Compliance Risk"};
+export const specialistLabels:Record<Specialist,string>={knowledge:"Regulatory Knowledge",compliance:"Compliance Implementation",auditor:"Mock Auditor",application:"Certification Application",has:"HAS / IHCS",ingredients:"Ingredients / Suppliers",logistics:"Logistics / Warehouse",capa:"NCR / CAPA",traceability:"Traceability / Recall",training:"Competency Training",fiqh:"Shariah / Fiqh / Fatwa",documents:"Controlled Documents",surveillance:"Surveillance / Renewal",risk:"Compliance Risk",clause:"Clause Intelligence",amendment:"Amendment Analyst",shariah:"Shariah Research",fatwa:"Fatwa Research",executive:"Halal Executive Tutor",ihcs:"IHCS Advisor",laboratory:"Laboratory Evidence",assessor:"Competency Assessor",adaptive:"Adaptive Learning",multilingual:"Multilingual Specialist"};

@@ -27,3 +27,10 @@ knowledge/
 
 # Generated provider-specific Prisma schema
 /prisma/schema.postgresql.prisma
+
+# Local private UAT material; never commit generated access credentials or databases.
+staging-access.local.txt
+prisma/uat.db*
+overlay-*.json
+unified-patch-*.json
+uat-knowledge/
