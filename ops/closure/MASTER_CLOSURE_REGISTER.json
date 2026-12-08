@@ -41,9 +41,9 @@
       "description": "Deploy the latest compiled release to the actual testing instance",
       "priority": "P0",
       "dependencies": [],
-      "state": "IMPLEMENTED",
+      "state": "TECHNICALLY_VALIDATED",
       "implementationLocation": [],
-      "nextAction": "Authenticated external acceptance; full latest release promotion",
+      "nextAction": "Verify authenticated external browser against exact deployed build; permanent hosting is separate.",
       "acceptanceCriteria": [
         "Deploy the latest compiled release to the actual testing instance",
         "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
@@ -51,12 +51,13 @@
       "testIdentifiers": [],
       "evidence": [
         "PR #6 merged 1c06076b651c9912dc49a0cba3267acee547a244",
-        "V2_BUILD_PASS, local landing/signup/health 200, remote gateway 401"
+        "V2_BUILD_PASS, local landing/signup/health 200, remote gateway 401",
+        "UAT-20261208-01: Latest production build 8f3c002f-96a8-45d6-a137-422c0a282644 deployed at port 3249; source tree matches main; local authenticated smoke passed."
       ],
       "responsibleComponent": "release and infrastructure",
       "failureHistory": [],
       "reviewRequirements": "pending",
-      "deploymentStatus": "V2 preview origin 3244 HTTP 200; Cloudflare private gateway reachable",
+      "deploymentStatus": "verified protected UAT, not final production",
       "completionStatus": "OPEN"
     },
     {
@@ -68,7 +69,7 @@
       "dependencies": [],
       "state": "TECHNICALLY_VALIDATED",
       "implementationLocation": [],
-      "nextAction": "External browser verification",
+      "nextAction": "Verify three country selectors in authenticated external deployment browser.",
       "acceptanceCriteria": [
         "Verify all 249 country and territory options in the live browser",
         "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
@@ -77,12 +78,13 @@
         "test-countries"
       ],
       "evidence": [
-        "249 catalogue entries tested in previous release; candidate signup has three global selectors"
+        "249 catalogue entries tested in previous release; candidate signup has three global selectors",
+        "UAT-20261208-01: Local Chrome browser verified 249 unique options and three identical country catalogues; no page error."
       ],
       "responsibleComponent": "release and infrastructure",
       "failureHistory": [],
       "reviewRequirements": "pending",
-      "deploymentStatus": "candidate only",
+      "deploymentStatus": "verified protected UAT, not final production",
       "completionStatus": "OPEN"
     },
     {
@@ -122,22 +124,25 @@
       "description": "Preserve the original AZKAR landing-page design",
       "priority": "P0",
       "dependencies": [],
-      "state": "TECHNICALLY_VALIDATED",
+      "state": "ACCEPTED",
       "implementationLocation": [],
-      "nextAction": "Visual browser comparison",
+      "nextAction": null,
       "acceptanceCriteria": [
         "Preserve the original AZKAR landing-page design",
         "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
       ],
-      "testIdentifiers": [],
+      "testIdentifiers": [
+        "landing-and-registration-qa; pixel comparison"
+      ],
       "evidence": [
-        "candidate homepage contains original headline"
+        "candidate homepage contains original headline",
+        "UAT-20261208-01: Chrome 1440×1210 full-page original port 3111 vs verified port 3249 screenshots pixel-identical; both SHA-256 df14346e0667e07b25ae48415afc47b6616977db138583a8a88178b47fb001c6; heading/text/image metadata match; 2026-12-08."
       ],
       "responsibleComponent": "release and infrastructure",
       "failureHistory": [],
-      "reviewRequirements": "pending",
-      "deploymentStatus": "candidate only",
-      "completionStatus": "OPEN"
+      "reviewRequirements": "automated visual equivalence verified",
+      "deploymentStatus": "verified protected UAT, not final production",
+      "completionStatus": "ACCEPTED"
     },
     {
       "id": "P0-06",
@@ -351,7 +356,7 @@
       "implementationLocation": [
         "scripts/test-v2-recovery.mjs"
       ],
-      "nextAction": "Production scheduled protected backups, full evidence restoration and rollback remain outstanding",
+      "nextAction": "Qualify off-host backup retention, key management, complete recovery and executed rollback.",
       "acceptanceCriteria": [
         "Implement and test backup, restoration and rollback",
         "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
@@ -360,12 +365,13 @@
         "encrypted synthetic SQLite and evidence recovery drill"
       ],
       "evidence": [
-        "Synthetic recovery drill: 106 tables, 63 records, zero FK violations, authenticated encryption and tamper rejection; CI 47897830816 passed"
+        "Synthetic recovery drill: 106 tables, 63 records, zero FK violations, authenticated encryption and tamper rejection; CI 47897830816 passed",
+        "UAT-20261208-01: Encrypted isolated fixture restore: 108 tables, 111 records, zero FK violations, AES-256-GCM and tamper rejection passed."
       ],
       "responsibleComponent": "release and infrastructure",
       "failureHistory": [],
       "reviewRequirements": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "completionStatus": "OPEN"
     },
     {
@@ -375,19 +381,21 @@
       "description": "Close dependency, authorization and data-isolation security gaps",
       "priority": "P0",
       "dependencies": [],
-      "state": "DISCOVERED",
+      "state": "TECHNICALLY_VALIDATED",
       "implementationLocation": [],
-      "nextAction": "Detailed implementation and acceptance evidence required",
+      "nextAction": "Verify Dependabot status, prior deployment retirement, expanded authorization and security acceptance.",
       "acceptanceCriteria": [
         "Close dependency, authorization and data-isolation security gaps",
         "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
       ],
       "testIdentifiers": [],
-      "evidence": [],
+      "evidence": [
+        "UAT-20261208-01: Production npm audit zero reported vulnerabilities; security CI passed, local 403/404 negative authorization tests passed."
+      ],
       "responsibleComponent": "release and infrastructure",
       "failureHistory": [],
       "reviewRequirements": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "completionStatus": "OPEN"
     },
     {
@@ -397,19 +405,21 @@
       "description": "Complete mobile, accessibility and browser acceptance",
       "priority": "P0",
       "dependencies": [],
-      "state": "DISCOVERED",
+      "state": "TESTING",
       "implementationLocation": [],
-      "nextAction": "Detailed implementation and acceptance evidence required",
+      "nextAction": "Diagnose Firefox dashboard navigation timeout; complete remaining engine, WCAG and authenticated external tests.",
       "acceptanceCriteria": [
         "Complete mobile, accessibility and browser acceptance",
         "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
       ],
       "testIdentifiers": [],
-      "evidence": [],
+      "evidence": [
+        "UAT-20261208-01: Isolated authenticated 29-route suite passed on Chromium; mobile navigation, source reader, Academy and role restrictions passed. Firefox dashboard load timed out."
+      ],
       "responsibleComponent": "release and infrastructure",
       "failureHistory": [],
       "reviewRequirements": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "completionStatus": "OPEN"
     },
     {
@@ -419,22 +429,24 @@
       "description": "Establish release version visibility and deployment verification",
       "priority": "P0",
       "dependencies": [],
-      "state": "IN_PROGRESS",
+      "state": "TECHNICALLY_VALIDATED",
       "implementationLocation": [
         "scripts/check-v2-release.mjs",
         "docs/v2/PRODUCTION_BLOCKERS_REGISTER.json"
       ],
-      "nextAction": "Signed release attestation and deployed version verification",
+      "nextAction": "Complete signed artifact attestation and external authenticated release reconciliation.",
       "acceptanceCriteria": [
         "Establish release version visibility and deployment verification",
         "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
       ],
       "testIdentifiers": [],
-      "evidence": [],
+      "evidence": [
+        "UAT-20261208-01: Running sourceVerified=true; Git tree 17c4336e588b106a2ee194fd4f804a7a47174430 matches merged main."
+      ],
       "responsibleComponent": "release and infrastructure",
       "failureHistory": [],
       "reviewRequirements": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "completionStatus": "OPEN"
     },
     {
@@ -444,19 +456,21 @@
       "description": "Implement monitoring, error tracking and service health checks",
       "priority": "P0",
       "dependencies": [],
-      "state": "DISCOVERED",
+      "state": "IMPLEMENTED",
       "implementationLocation": [],
-      "nextAction": "Detailed implementation and acceptance evidence required",
+      "nextAction": "Qualify persistent monitoring, escalation and supervised restart.",
       "acceptanceCriteria": [
         "Implement monitoring, error tracking and service health checks",
         "Reproducible acceptance evidence for the exact requirement; independent review where applicable"
       ],
       "testIdentifiers": [],
-      "evidence": [],
+      "evidence": [
+        "UAT-20261208-01: One-shot origin/gateway/external/Ollama health monitor passed; no persistent supervisor acceptance."
+      ],
       "responsibleComponent": "release and infrastructure",
       "failureHistory": [],
       "reviewRequirements": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "completionStatus": "OPEN"
     },
     {

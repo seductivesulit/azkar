@@ -12,6 +12,19 @@
         47897830842
       ],
       "scope": "isolated technical acceptance, not production"
+    },
+    {
+      "id": "UAT-20261208-01",
+      "type": "technical",
+      "commit": "98a8829c9eaeab3617523bc6c7badfb828def89b",
+      "mainCommit": "46fe72eff481cfc309d5b2d82f2d3a65b1379ce4",
+      "runs": [
+        47982819935,
+        47982819936,
+        47982819929
+      ],
+      "scope": "isolated and local UAT evidence; only landing-page preservation accepted; external browser and institutional gates remain open",
+      "landingScreenshotSha256": "df14346e0667e07b25ae48415afc47b6616977db138583a8a88178b47fb001c6"
     }
   ]
 }
