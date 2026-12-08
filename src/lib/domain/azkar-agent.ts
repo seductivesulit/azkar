@@ -34,10 +34,17 @@ export async function generateAgentAnswer(provider:Provider,prompt:string,questi
    }if(!stopped)throw Error("AI_TOOL_ROUND_LIMIT");
   }else{for(const e of evidence)await get(e.number);}
   if(!observed.size)throw Error("AI_NO_TOOL_EVIDENCE");
-  const c=await complete([{role:"system",content:prompt+" Return only a JSON object matching this exact schema: "+JSON.stringify(answerSchema)+". Use citations only from observed evidence. Every substantive section and action requires at least one numeric reference. If evidence is inadequate, state uncertainty."},{role:"user",content:JSON.stringify({question,evidence:[...observed.values()]})}]);
-  if(c.finish_reason!=="stop"||c.message?.tool_calls?.length||!c.message?.content)throw Error("AI_INCOMPLETE_RESPONSE");
-  const structured=validateAnswer(JSON.parse(c.message.content.replace(/^\s*```(?:json)?\s*/i,"").replace(/\s*```\s*$/,"")),evidence.length);
-  const refs=[...structured.sections.flatMap(s=>s.references),...structured.actions.flatMap(a=>a.references),...Array.from(JSON.stringify(structured).matchAll(/\[(\d+)\]/g),m=>Number(m[1]))];if(!refs.length||refs.some(n=>!observed.has(n))||structured.sections.some(s=>(s.paragraphs.length||s.bullets.length)&&!s.references.length)||structured.actions.some(a=>!a.references.length))throw Error("AI_UNOBSERVED_REFERENCE");
-  return {structured,model,usage:{promptTokens:input,completionTokens:output},observedReferences:[...observed.keys()]};
+  const validIds=[...observed.keys()];
+  const contract=" Return ONLY valid JSON matching this exact schema: "+JSON.stringify(answerSchema)+". Allowed reference numbers: "+validIds.join(", ")+". Do not use any other reference numbers. The references field of EVERY section containing paragraphs or bullets and EVERY action MUST be a nonempty array of allowed integers. For a simple question, return one concise cited section; leave actions, table, followUp and uncertainties empty if unnecessary. Put limitations in uncertainties, not uncited sections. Do not invent claims or citations. If evidence is inadequate, state uncertainty.";
+  for(let attempt=0;attempt<2;attempt++){
+   const c=await complete([{role:"system",content:prompt+contract+(attempt?" Your previous response failed validation. Produce the simplest valid answer, with one cited section and no actions unless strictly necessary.":"")},{role:"user",content:JSON.stringify({question,evidence:[...observed.values()]})}]);
+   try{
+    if(c.finish_reason!=="stop"||c.message?.tool_calls?.length||!c.message?.content)throw Error("AI_INCOMPLETE_RESPONSE");
+    const structured=validateAnswer(JSON.parse(c.message.content.replace(/^\s*```(?:json)?\s*/i,"").replace(/\s*```\s*$/,"")),evidence.length);
+    const refs=[...structured.sections.flatMap(s=>s.references),...structured.actions.flatMap(a=>a.references),...Array.from(JSON.stringify(structured).matchAll(/\[(\d+)\]/g),m=>Number(m[1]))];if(!refs.length||refs.some(n=>!observed.has(n))||structured.sections.some(s=>(s.paragraphs.length||s.bullets.length)&&!s.references.length)||structured.actions.some(a=>!a.references.length))throw Error("AI_UNOBSERVED_REFERENCE");
+    return {structured,model,usage:{promptTokens:input,completionTokens:output},observedReferences:validIds};
+   }catch(e){if(attempt===1)throw e;}
+  }throw Error("AI_SYNTHESIS_VALIDATION");
+
  });
 }
