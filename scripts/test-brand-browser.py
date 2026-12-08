@@ -2,7 +2,11 @@ from pathlib import Path
 import os, tempfile, shutil, subprocess, time, json, urllib.request, sys
 from playwright.sync_api import sync_playwright
 ROOT=Path(__file__).resolve().parents[1]
-base='http://127.0.0.1:3221'
+engine=os.environ.get('AZKAR_BROWSER_ENGINE','edge')
+if engine not in ('edge','chromium','firefox','webkit'): raise ValueError('Unsupported browser engine')
+port=int(os.environ.get('AZKAR_BROWSER_PORT','3221'))
+if not 3221<=port<=3239: raise ValueError('Isolated browser test port out of range')
+base=f'http://127.0.0.1:{port}'
 routes=['/command-centre','/dashboard','/notifications','/forecast','/alerts','/regulatory','/knowledge','/clauses','/academy','/curriculum','/intelligence','/preparation','/simulator','/evidence-review','/controlled-documents','/team-compliance','/audits','/has/policy','/has','/certificates','/products','/suppliers','/raw-materials','/traceability','/documents','/personnel','/calendar','/help','/settings']
 with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
  t=Path(tmp); db=t/'fixture.db'; shutil.copyfile(ROOT/'prisma'/'dev.db',db)
@@ -10,7 +14,7 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
  if not (corpus/'import-report.json').exists(): corpus=ROOT/'knowledge'/'azkar-import-stage'
  log=(t/'server.log').open('w',encoding='utf-8')
  env={**os.environ,'DATABASE_URL':'file:'+db.as_posix(),'AZKAR_KNOWLEDGE_DIR':str(corpus),'AZKAR_SEMANTIC':'0','NODE_ENV':'production'}
- proc=subprocess.Popen(['node',str(ROOT/'node_modules'/'next'/'dist'/'bin'/'next'),'start','-H','127.0.0.1','-p','3221'],cwd=ROOT,env=env,stdout=log,stderr=log)
+ proc=subprocess.Popen(['node',str(ROOT/'node_modules'/'next'/'dist'/'bin'/'next'),'start','-H','127.0.0.1','-p',str(port)],cwd=ROOT,env=env,stdout=log,stderr=log)
  try:
   for _ in range(90):
    try:
@@ -18,15 +22,15 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
    except Exception:time.sleep(1)
   else:raise RuntimeError('fixture server not ready')
   with sync_playwright() as p:
-   try:browser=p.chromium.launch(channel='msedge',headless=True)
-   except Exception:browser=p.chromium.launch(headless=True)
+   if engine=='edge': browser=p.chromium.launch(channel='msedge',headless=True)
+   else: browser=getattr(p,engine).launch(headless=True)
    c=browser.new_context(viewport={'width':1440,'height':900},device_scale_factor=1)
    page=c.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    assert page.goto(base+'/').status==200
    page.get_by_role('heading',name='Confidence in every Halal preparation.').wait_for()
    page.locator('img[alt="AZKAR — Halal Audit & Compliance Training"]').wait_for()
    page.wait_for_function('Array.from(document.images).every(i=>i.complete&&i.naturalWidth>0)')
-   output=ROOT/'knowledge'/'brand-test-evidence';output.mkdir(exist_ok=True)
+   output=ROOT/'knowledge'/'brand-test-evidence'/engine;output.mkdir(parents=True,exist_ok=True)
    page.screenshot(path=str(output/'home-desktop.png'),full_page=True)
    login=c.request.post(base+'/api/auth/login',headers={'origin':base},data={'email':'demo-admin@demo.taqyid.local','password':'Demo!2026'})
    assert login.status==200,login.text()
@@ -102,7 +106,7 @@ with tempfile.TemporaryDirectory(prefix='azkar-browser-') as tmp:
    assert ap.get_by_role('dialog').get_by_role('link',name='Clause Assurance').count()==1
    auditor.close()
    assert not errors,errors
-   print(json.dumps({'routes':len(routes),'desktopSearch':'passed','mobileNavigation':'passed','sourceReader':'passed','inventory':'passed','academy':'passed','knowledgeExplorer':'passed','citationNavigation':'passed','pageErrors':errors,'screenshots':str(output)}))
+   print(json.dumps({'engine':engine,'browserVersion':browser.version,'routes':len(routes),'desktopSearch':'passed','mobileNavigation':'passed','sourceReader':'passed','inventory':'passed','academy':'passed','knowledgeExplorer':'passed','citationNavigation':'passed','pageErrors':errors,'screenshots':str(output)}))
    browser.close()
  finally:
   proc.terminate()

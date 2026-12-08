@@ -44,13 +44,14 @@
       "testCaseIdentifiers": [],
       "acceptanceEvidence": [
         "PR #6 merged 1c06076b651c9912dc49a0cba3267acee547a244",
-        "V2_BUILD_PASS, local landing/signup/health 200, remote gateway 401"
+        "V2_BUILD_PASS, local landing/signup/health 200, remote gateway 401",
+        "UAT-20261208-01: Latest production build 8f3c002f-96a8-45d6-a137-422c0a282644 deployed at port 3249; source tree matches main; local authenticated smoke passed."
       ],
-      "implementationStatus": "deployment pending",
+      "implementationStatus": "technically validated",
       "reviewStatus": "pending",
-      "deploymentStatus": "V2 preview origin 3244 HTTP 200; Cloudflare private gateway reachable",
+      "deploymentStatus": "verified protected UAT, not final production",
       "remainingBlockers": [
-        "Authenticated external acceptance; full latest release promotion"
+        "Verify authenticated external browser against exact deployed build; permanent hosting is separate."
       ]
     },
     {
@@ -68,13 +69,14 @@
         "test-countries"
       ],
       "acceptanceEvidence": [
-        "249 catalogue entries tested in previous release; candidate signup has three global selectors"
+        "249 catalogue entries tested in previous release; candidate signup has three global selectors",
+        "UAT-20261208-01: Local Chrome browser verified 249 unique options and three identical country catalogues; no page error."
       ],
       "implementationStatus": "technically validated",
       "reviewStatus": "pending",
-      "deploymentStatus": "candidate only",
+      "deploymentStatus": "verified protected UAT, not final production",
       "remainingBlockers": [
-        "External browser verification"
+        "Verify three country selectors in authenticated external deployment browser."
       ]
     },
     {
@@ -114,16 +116,17 @@
       "associatedAPI": [],
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
-      "testCaseIdentifiers": [],
-      "acceptanceEvidence": [
-        "candidate homepage contains original headline"
+      "testCaseIdentifiers": [
+        "landing-and-registration-qa; pixel comparison"
       ],
-      "implementationStatus": "technically validated",
-      "reviewStatus": "pending",
-      "deploymentStatus": "candidate only",
-      "remainingBlockers": [
-        "Visual browser comparison"
-      ]
+      "acceptanceEvidence": [
+        "candidate homepage contains original headline",
+        "UAT-20261208-01: Chrome 1440×1210 full-page original port 3111 vs verified port 3249 screenshots pixel-identical; both SHA-256 df14346e0667e07b25ae48415afc47b6616977db138583a8a88178b47fb001c6; heading/text/image metadata match; 2026-12-08."
+      ],
+      "implementationStatus": "accepted",
+      "reviewStatus": "automated visual equivalence verified",
+      "deploymentStatus": "verified protected UAT, not final production",
+      "remainingBlockers": []
     },
     {
       "id": "P0-06",
@@ -325,13 +328,14 @@
         "encrypted synthetic SQLite and evidence recovery drill"
       ],
       "acceptanceEvidence": [
-        "Synthetic recovery drill: 106 tables, 63 records, zero FK violations, authenticated encryption and tamper rejection; CI 47897830816 passed"
+        "Synthetic recovery drill: 106 tables, 63 records, zero FK violations, authenticated encryption and tamper rejection; CI 47897830816 passed",
+        "UAT-20261208-01: Encrypted isolated fixture restore: 108 tables, 111 records, zero FK violations, AES-256-GCM and tamper rejection passed."
       ],
       "implementationStatus": "technically validated",
       "reviewStatus": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "remainingBlockers": [
-        "Production scheduled protected backups, full evidence restoration and rollback remain outstanding"
+        "Qualify off-host backup retention, key management, complete recovery and executed rollback."
       ]
     },
     {
@@ -346,12 +350,14 @@
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
       "testCaseIdentifiers": [],
-      "acceptanceEvidence": [],
-      "implementationStatus": "not started",
+      "acceptanceEvidence": [
+        "UAT-20261208-01: Production npm audit zero reported vulnerabilities; security CI passed, local 403/404 negative authorization tests passed."
+      ],
+      "implementationStatus": "technically validated",
       "reviewStatus": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "remainingBlockers": [
-        "Detailed implementation and acceptance evidence required"
+        "Verify Dependabot status, prior deployment retirement, expanded authorization and security acceptance."
       ]
     },
     {
@@ -366,12 +372,14 @@
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
       "testCaseIdentifiers": [],
-      "acceptanceEvidence": [],
-      "implementationStatus": "not started",
+      "acceptanceEvidence": [
+        "UAT-20261208-01: Isolated authenticated 29-route suite passed on Chromium; mobile navigation, source reader, Academy and role restrictions passed. Firefox dashboard load timed out."
+      ],
+      "implementationStatus": "in progress",
       "reviewStatus": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "remainingBlockers": [
-        "Detailed implementation and acceptance evidence required"
+        "Diagnose Firefox dashboard navigation timeout; complete remaining engine, WCAG and authenticated external tests."
       ]
     },
     {
@@ -389,12 +397,14 @@
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
       "testCaseIdentifiers": [],
-      "acceptanceEvidence": [],
-      "implementationStatus": "in progress",
+      "acceptanceEvidence": [
+        "UAT-20261208-01: Running sourceVerified=true; Git tree 17c4336e588b106a2ee194fd4f804a7a47174430 matches merged main."
+      ],
+      "implementationStatus": "technically validated",
       "reviewStatus": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "remainingBlockers": [
-        "Signed release attestation and deployed version verification"
+        "Complete signed artifact attestation and external authenticated release reconciliation."
       ]
     },
     {
@@ -409,12 +419,14 @@
       "uiWorkflow": [],
       "securityImplications": "Evaluate tenant scope, access permissions and evidence integrity before acceptance.",
       "testCaseIdentifiers": [],
-      "acceptanceEvidence": [],
-      "implementationStatus": "not started",
+      "acceptanceEvidence": [
+        "UAT-20261208-01: One-shot origin/gateway/external/Ollama health monitor passed; no persistent supervisor acceptance."
+      ],
+      "implementationStatus": "in progress",
       "reviewStatus": "pending",
-      "deploymentStatus": "not deployed",
+      "deploymentStatus": "verified protected UAT, not final production",
       "remainingBlockers": [
-        "Detailed implementation and acceptance evidence required"
+        "Qualify persistent monitoring, escalation and supervised restart."
       ]
     },
     {
