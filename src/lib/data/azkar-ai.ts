@@ -103,13 +103,22 @@ export async function askAzkar(
       );
       selected = r.extracts;
       providerUsed = "ollama";
-      model = "qwen3:4b";
+      model = r.model;
+      routing.attempts.push({ provider: "ollama", model: r.model, status: "completed" });
+      routing.reason = "local-fallback-completed";
       usage = r.usage;
       mode = retrieval.mode + " / local AI-selected exact extracts";
-    } catch {
-      /* fail closed to deterministic source excerpts */
+    } catch (error) {
+      const status =
+        error instanceof Error && /^AI_[A-Z0-9_]+$/.test(error.message)
+          ? error.message
+          : "AI_LOCAL_FAILED";
+      routing.attempts.push({ provider: "ollama", model: "local-allowlist", status });
+      routing.reason = "retrieval-fallback";
     }
   }
+  if (!model && routing.reason !== "local-mode" && routing.reason !== "retrieval-fallback")
+    routing.reason = "retrieval-fallback";
   const structured: AiAnswer = {
     title:
       provider === "retrieval"

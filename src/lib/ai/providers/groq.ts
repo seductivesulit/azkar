@@ -6,6 +6,7 @@ export async function groqChat(
   system: string,
   user: string,
   request?: Requester,
+  structured = false,
 ) {
   return chatResult(
     await jsonRequest(
@@ -19,6 +20,27 @@ export async function groqChat(
         ],
         max_completion_tokens: m.maxOutputTokens,
         temperature: 0.1,
+        ...(structured
+          ? {
+              reasoning_effort: "low",
+              response_format: {
+                type: "json_schema",
+                json_schema: {
+                  name: "azkar_operational",
+                  strict: true,
+                  schema: {
+                    type: "object",
+                    properties: {
+                      guidance: { type: "string" },
+                      references: { type: "array", items: { type: "integer" } },
+                    },
+                    required: ["guidance", "references"],
+                    additionalProperties: false,
+                  },
+                },
+              },
+            }
+          : {}),
         stream: false,
       },
       m.timeoutMs,

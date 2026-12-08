@@ -6,6 +6,7 @@ export async function openrouterChat(
   system: string,
   user: string,
   request: Requester = fetch,
+  operational = false,
 ) {
   if (
     m.provider !== "openrouter" ||
@@ -14,17 +15,21 @@ export async function openrouterChat(
   )
     throw Error("AI_OPENROUTER_NOT_FREE");
   // Refuse unknown, unavailable or nonzero-priced catalogue entries before inference.
-  const catalog = await request("https://openrouter.ai/api/v1/models", {
-    method: "GET",
-    redirect: "error",
-    cache: "no-store",
-    signal: AbortSignal.timeout(8000),
-  });
+  const catalog = await request(
+    "https://openrouter.ai/api/v1/models" + (operational ? "?zdr=true" : ""),
+    {
+      method: "GET",
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(8000),
+    },
+  );
   if (!catalog.ok) throw Error("AI_OPENROUTER_CATALOG");
   const data = await catalog.json();
   const entry = Array.isArray(data?.data)
     ? data.data.find((x: { id: string }) => x.id === m.id)
     : null;
+  if (!entry && operational) throw Error("AI_OPENROUTER_NO_ZDR_ENDPOINT");
   const p = entry?.pricing;
   const zero = (x: unknown) =>
     (typeof x === "number" || (typeof x === "string" && x.trim() !== "")) && Number(x) === 0;

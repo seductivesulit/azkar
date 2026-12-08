@@ -108,8 +108,26 @@ async function main() {
     const body = String(init?.body);
     assert(!body.includes("PRIVATE-TRAINING-STRING"));
     assert(body.includes("How should I verify receiving records?"));
+    if (String(url).includes("groq")) {
+      const b = JSON.parse(body);
+      assert.equal(b.reasoning_effort, "low");
+      assert.equal(b.response_format.json_schema.strict, true);
+    }
     if (String(url).includes("nvidia") || String(url).includes("groq"))
       return new Response("", { status: 429 });
+    if (String(url).includes("/ai/run/")) {
+      assert.equal(JSON.parse(body).response_format.type, "json_object");
+      return Response.json({
+        success: true,
+        result: {
+          response: JSON.stringify({
+            guidance: "Verify the fictional record against the supplied example [1].",
+            references: [1],
+          }),
+          usage: { prompt_tokens: 30, completion_tokens: 40 },
+        },
+      });
+    }
     return Response.json({
       choices: [
         {

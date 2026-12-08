@@ -1,5 +1,8 @@
 import { extractSchema, verifyExtracts, type ClaimEvidence } from "../governance/grounded-claims";
 let busy = false;
+export function selectLocalModel(names: string[]): string | null {
+  return ["qwen3:4b", "llama3.2:3b", "qwen3:8b"].find((model) => names.includes(model)) ?? null;
+}
 export async function selectGroundedExtracts(
   prompt: string,
   question: string,
@@ -9,6 +12,20 @@ export async function selectGroundedExtracts(
   if (busy) throw Error("AI_LOCAL_BUSY");
   busy = true;
   try {
+    const tags = await request("http://127.0.0.1:11434/api/tags", {
+      method: "GET",
+      redirect: "error",
+      cache: "no-store",
+      signal: AbortSignal.timeout(3000),
+    });
+    if (!tags.ok) throw Error("AI_LOCAL_CATALOG");
+    const catalog = await tags.json();
+    const model = selectLocalModel(
+      Array.isArray(catalog?.models)
+        ? catalog.models.map((m: { name?: string }) => m.name ?? "")
+        : [],
+    );
+    if (!model) throw Error("AI_LOCAL_MODEL_UNAVAILABLE");
     const r = await request("http://127.0.0.1:11434/api/chat", {
       method: "POST",
       redirect: "error",
@@ -16,7 +33,7 @@ export async function selectGroundedExtracts(
       signal: AbortSignal.timeout(45000),
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        model: "qwen3:4b",
+        model,
         stream: false,
         think: false,
         format: extractSchema,
@@ -42,6 +59,7 @@ export async function selectGroundedExtracts(
     if (j.done !== true || j.done_reason === "length" || typeof j.message?.content !== "string")
       throw Error("AI_LOCAL_INCOMPLETE");
     return {
+      model,
       extracts: verifyExtracts(JSON.parse(j.message.content), evidence),
       usage:
         Number.isSafeInteger(j.prompt_eval_count) && Number.isSafeInteger(j.eval_count)

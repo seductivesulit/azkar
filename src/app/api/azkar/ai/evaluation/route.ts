@@ -69,7 +69,7 @@ export async function POST(req: Request) {
         status: "passed",
         provider: "ollama",
         kind: "chat",
-        model: "qwen3:4b",
+        model: v.model,
         extracts: v.extracts,
         usage: v.usage,
       });
