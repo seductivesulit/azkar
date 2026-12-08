@@ -1,12 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import {safeInternalPath} from "@/lib/domain/safe-navigation";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Alert, Button, Card, CardContent, CardHeader, CardTitle, Input, Label } from "@/components/ui/primitives";
 
+const subscribeHydration = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 export function LoginForm() {
+  const hydrated = useSyncExternalStore(subscribeHydration, clientReady, serverReady);
   const router = useRouter();
   const searchParams = useSearchParams();
   const [email, setEmail] = useState("");
@@ -48,7 +53,7 @@ export function LoginForm() {
         <CardTitle>Sign in to AZKAR</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={submit} className="space-y-4">
+        <form method="post" onSubmit={submit} className="space-y-4">
           {error ? <Alert tone="danger">{error}</Alert> : null}
 
           <div>
@@ -86,7 +91,7 @@ export function LoginForm() {
             </div>
           </div>
 
-          <Button type="submit" disabled={pending} className="w-full">
+          <Button type="submit" disabled={!hydrated || pending} className="w-full">
             {pending ? "Signing in…" : "Sign in"}
           </Button>
         </form>

@@ -57,7 +57,7 @@ export function ResetPasswordForm() {
         <CardTitle>Choose a new password</CardTitle>
       </CardHeader>
       <CardContent>
-        <form onSubmit={submit} className="space-y-4">
+        <form method="post" onSubmit={submit} className="space-y-4">
           {error ? <Alert tone="danger">{error}</Alert> : null}
 
           <div>
