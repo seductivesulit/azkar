@@ -47,3 +47,70 @@ describe("Telegram public service boundaries", () => {
     });
   });
 });
+
+// Additional platform-wide channel contract tests.
+import { courseOverview, serviceAreas, webLink } from "../scripts/telegram-bot";
+import { specialistIds } from "../src/lib/domain/azkar-specialist-prompts";
+import { curricula } from "../src/lib/domain/azkar-curriculum";
+describe("AZKAR platform Telegram service catalogue", () => {
+  it("lists every specialist from the authoritative registry", async () => {
+    const menu = await reply(
+      dm("/specialists"),
+      vi.fn(async () => "answer"),
+    );
+    for (const id of specialistIds) expect(menu).toContain(id + " —");
+  });
+  it("lists all current authenticated service areas", async () => {
+    const menu = await reply(
+      dm("/services"),
+      vi.fn(async () => "answer"),
+    );
+    for (const [, label] of serviceAreas) expect(menu).toContain(label);
+    expect(serviceAreas).toHaveLength(17);
+  });
+  it("exposes curriculum metadata without revealing assessment keys", async () => {
+    const handler = vi.fn(async () => "answer");
+    const menu = await reply(dm("/academy"), handler);
+    for (const c of curricula) {
+      expect(menu).toContain(c.id);
+      const overview = courseOverview(c.id);
+      expect(overview).toContain(c.title);
+      for (const q of c.questions) expect(overview).not.toContain(q.prompt);
+    }
+    expect(handler).not.toHaveBeenCalled();
+  });
+  it("requires explicit AI command for hosted consent and supports language selection", () => {
+    expect(parseQuestion("/ai ms has Apakah HAS?")).toEqual({
+      persona: "has",
+      question: "Apakah HAS?",
+      hosted: true,
+      language: "ms",
+    });
+    expect(parseQuestion("/ask has What is HAS?")).not.toHaveProperty("hosted");
+    expect(parseQuestion("/logistics What controls apply?")).toEqual({
+      persona: "logistics",
+      question: "What controls apply?",
+    });
+  });
+  it("handles bare specialist commands and never accepts arbitrary web routes", async () => {
+    const handler = vi.fn(async () => "answer");
+    expect(await reply(dm("/auditor"), handler)).toMatch(/Mock Auditor/);
+    expect(await reply(dm("/open https://bad.example"), handler)).toMatch(/valid routes/);
+    expect(webLink("../api/auth")).toBeNull();
+    expect(handler).not.toHaveBeenCalled();
+  });
+  it("validates configured HTTPS handoff origin", () => {
+    const old = process.env.AZKAR_TELEGRAM_WEB_URL;
+    try {
+      process.env.AZKAR_TELEGRAM_WEB_URL = "https://azkar.example";
+      expect(webLink("academy")).toBe("https://azkar.example/academy");
+      process.env.AZKAR_TELEGRAM_WEB_URL = "http://azkar.example";
+      expect(webLink("academy")).toBeNull();
+      process.env.AZKAR_TELEGRAM_WEB_URL = "https://user:pass@azkar.example";
+      expect(webLink("academy")).toBeNull();
+    } finally {
+      if (old === undefined) delete process.env.AZKAR_TELEGRAM_WEB_URL;
+      else process.env.AZKAR_TELEGRAM_WEB_URL = old;
+    }
+  });
+});

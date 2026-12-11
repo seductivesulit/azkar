@@ -1,11 +1,27 @@
-# AZKAR Telegram public service
+# AZKAR Telegram service channel
 
-Bot: https://t.me/adzkar_bot. The independent long-polling worker serves only short, eligible public official excerpts from the same hash-verified corpus as the web application. It does not authenticate a tenant, accept attachments, persist chat text, perform certification actions or expose private training or applicant records. Commands: /start, /help, /ask, /specialists, /privacy, /web. Use /ask has What is a Halal Assurance System?
+Bot: https://t.me/adzkar_bot
+
+The worker shares the platform's 24 specialist definitions, task contracts, hash-verified public regulatory corpus, curriculum catalogue, and quota-governed operational AI routing. The 17 authenticated web service routes are listed by /services; /open ROUTE opens a configured HTTPS web origin. The Telegram channel does not expose tenant data, official assessment answer keys, credentials or certification actions.
+
+## Commands
+
+- /start, /menu, /help: service menu and keyboard.
+- /specialists: current specialist registry; each specialist is also a command.
+- /ask [specialist] question: public retrieval and checklist; no hosted AI egress.
+- /ai [en|ms|ar|zh] [specialist] question: explicit consent for configured public-only AI; shared NVIDIA, Groq, Cloudflare and OpenRouter policy and quotas, optional Ollama extract selection, deterministic retrieval fallback. Source excerpts remain in their original language.
+- /academy and /course ID: original course overviews, not training accreditation or formal exam results.
+- /services and /open ROUTE: authenticated workflow handoff.
+- /privacy, /status, /language, /web: data handling and service information.
 
 ## Windows deployment
 
-Run scripts/start-telegram.ps1 -Provision on the authorized workstation; enter a current BotFather token at the secure prompt. The token is encrypted under the current Windows account in LOCALAPPDATA, outside Git. Rotate any token disclosed in chat. The launcher deliberately selects public retrieval only; hosted generation requires separately validated provider credentials and explicit operator authorization. No public web server or webhook is required. Keep only one polling worker; an existing webhook or competing poller must be resolved with the authorized operator, not silently removed. The worker stores only the update offset in its local state directory. A stale lock must be removed only after verifying that no worker is running. A failed send may require the user to retry; no messages are queued for replay. To stop, terminate the designated worker gracefully.
+Provision the current BotFather token through scripts/start-telegram.ps1 -Provision only when required. The encrypted token is stored under LOCALAPPDATA for the current Windows account. The standard launcher uses it without re-entry. Never commit or transmit tokens. Rotate any token disclosed in chat.
 
-## Verification
+Run scripts/start-telegram.ps1 to start the public service, or add -EnableLocal for opt-in local extract selection. A verified HTTPS web origin may be supplied with -WebUrl. Do not publish a temporary private staging address as a public production URL. Hosted AI requires -EnableHosted -VerifiedFreeProviders followed by the providers whose current free-account eligibility the operator has verified. Existing encrypted provider credentials are loaded from the established AZKAR secret store. Optional -ProviderEnvFile loads only the existing Groq key. Do not assert free-account eligibility merely to make a provider run.
 
-Run npm run typecheck, npm run lint, npm run test:unit and node node_modules/tsx/dist/cli.mjs scripts/telegram-bot.ts --self-test with the installed corpus. Live acceptance additionally requires getMe identity, registered commands, successful polling, and actual /start and /ask replies from a Telegram account. Account linking, tenant-specific data access and hosted synthesis are separate acceptance gates. Never publish a bot token or private chat identifier.
+The worker sets the official bot name, command catalogue, descriptions, and the existing AZKAR brand icon. Its profile-photo upload is non-blocking. It uses one long-polling worker and rejects an existing webhook. The update offset and brand digest are the only persistent service state besides the process lock. A stale lock may be removed only after verifying that no Telegram worker is running. No chat message text or private user identifier is logged. User message delivery is at-most-once; a failed reply may require resending the question.
+
+## Acceptance
+
+Typecheck, lint, Telegram-specific tests and public corpus self-test must pass. Live activation requires actual bot identity, command registration and successful long-polling. Hosted providers require separate live inference qualification. Account linking, tenant-specific transactions and permanent HTTPS hosting are independent release gates; this public bot does not bypass the authenticated web application.
