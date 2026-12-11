@@ -12,7 +12,7 @@ if ($Provision) {
   Write-Output 'Token encrypted for the current Windows account'
 }
 if (!(Test-Path -LiteralPath $secretFile)) { throw 'Run this script with -Provision first' }
-$secret = Get-Content -LiteralPath $secretFile -Raw | ConvertTo-SecureString
+$secret = (Get-Content -LiteralPath $secretFile -Raw).Trim() | ConvertTo-SecureString
 $ptr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($secret)
 try {
   $env:AZKAR_TELEGRAM_BOT_TOKEN = [Runtime.InteropServices.Marshal]::PtrToStringBSTR($ptr)
