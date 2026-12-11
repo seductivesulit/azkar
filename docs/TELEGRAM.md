@@ -2,7 +2,7 @@
 
 Bot: https://t.me/adzkar_bot
 
-The worker shares the platform's 24 specialist definitions, task contracts, hash-verified public regulatory corpus, curriculum catalogue, and quota-governed operational AI routing. The 17 authenticated web service routes are listed by /services; /open ROUTE opens a configured HTTPS web origin. The Telegram channel does not expose tenant data, official assessment answer keys, credentials or certification actions.
+The worker shares the platform's 24 specialist definitions, task contracts, hash-verified public regulatory corpus, curriculum catalogue, and quota-governed operational AI routing. The 18 authenticated web service routes are listed by /services; /open ROUTE opens a configured HTTPS web origin. The Telegram channel does not expose tenant data, official assessment answer keys, credentials or certification actions.
 
 ## Commands
 
@@ -24,4 +24,8 @@ The worker sets the official bot name, command catalogue, descriptions, and the 
 
 ## Acceptance
 
-Typecheck, lint, Telegram-specific tests and public corpus self-test must pass. Live activation requires actual bot identity, command registration and successful long-polling. Hosted providers require separate live inference qualification. Account linking, tenant-specific transactions and permanent HTTPS hosting are independent release gates; this public bot does not bypass the authenticated web application.
+Typecheck, lint, Telegram-specific tests and public corpus self-test must pass. Live activation requires actual bot identity, command registration and successful long-polling. Hosted providers require separate live inference qualification. Account linking is opt-in through the authenticated /telegram page and /link. The code expires after five minutes, is stored only as a SHA-256 digest and is consumed transactionally. /myaccount returns personal counts only; /unlink or the web disconnect button revokes access. No private data is sent to hosted AI. Tenant-specific write transactions and permanent HTTPS hosting require separate qualification.
+
+## Account connection
+
+The pairing page requires an existing AZKAR session, current organization membership and explicit confirmation. It rejects cross-origin POST requests. Each account and chat can have only one active link. Membership changes and disabled accounts deny linked summaries. Telegram chat IDs are stored for the account association, not chat content. Never share pairing codes. For higher-risk workflows use the authenticated web platform.

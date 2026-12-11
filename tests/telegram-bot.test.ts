@@ -66,7 +66,7 @@ describe("AZKAR platform Telegram service catalogue", () => {
       vi.fn(async () => "answer"),
     );
     for (const [, label] of serviceAreas) expect(menu).toContain(label);
-    expect(serviceAreas).toHaveLength(17);
+    expect(serviceAreas).toHaveLength(18);
   });
   it("exposes curriculum metadata without revealing assessment keys", async () => {
     const handler = vi.fn(async () => "answer");

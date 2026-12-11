@@ -26,10 +26,12 @@ describe("AZKAR engineering invariants", () => {
       .map((m) => m[2].match(/@@map\("([^"]+)"\)/)?.[1] ?? m[1])
       .sort();
     for (const dir of ["prisma", "prisma/postgresql"]) {
-      const sql = readFileSync(
-        path.join(dir, "migrations/20261209000000_baseline/migration.sql"),
-        "utf8",
-      );
+      const migrationRoot = path.join(dir, "migrations");
+      const sql = readdirSync(migrationRoot, { withFileTypes: true })
+        .filter((entry) => entry.isDirectory())
+        .sort((a, b) => a.name.localeCompare(b.name))
+        .map((entry) => readFileSync(path.join(migrationRoot, entry.name, "migration.sql"), "utf8"))
+        .join("\n");
       const tables = [...sql.matchAll(/CREATE TABLE "([^"]+)"/g)].map((m) => m[1]).sort();
       expect(tables).toEqual(models);
       expect((sql.match(/FOREIGN KEY/g) ?? []).length).toBeGreaterThanOrEqual(8);

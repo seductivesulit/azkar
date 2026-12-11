@@ -1498,6 +1498,7 @@ model Users {
   erasureRequestedAt               DateTime?
   azkarCredential                  AzkarCredential?
   azkarRefreshSessions             AzkarRefreshSession[]
+  azkarTelegramLink                AzkarTelegramLink?
 }
 
 model RawMaterial {
@@ -2806,4 +2807,18 @@ model PreparationWorkspace {
   updatedAt      String
 
   @@id([organizationId, userId, mode])
+}
+
+model AzkarTelegramChallenge {
+  digest    String @id
+  chatId    String @unique
+  expiresAt String
+}
+
+model AzkarTelegramLink {
+  chatId         String @id
+  userId         String @unique
+  organizationId String
+  linkedAt       String
+  user           Users  @relation(fields: [userId], references: [id], onDelete: Cascade)
 }
