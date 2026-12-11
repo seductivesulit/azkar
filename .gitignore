@@ -32,3 +32,5 @@ uat-knowledge/
 coverage/
 playwright-report/
 test-results/
+
+.telegram-local/
