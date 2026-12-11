@@ -28,7 +28,10 @@ const drop = new Set([
 const server = http.createServer((req, res) => {
   const host = req.headers.host || "";
   if (
-    !/^(?:[a-z0-9-]+\.trycloudflare\.com|127\.0\.0\.1:3263)$/.test(host) ||
+    !(
+      /^(?:[a-z0-9-]+\.trycloudflare\.com|127\.0\.0\.1:3263)$/.test(host) ||
+      host === "azkar-platform.seductivesulit.workers.dev"
+    ) ||
     !req.url?.startsWith("/") ||
     req.url.startsWith("//")
   ) {
@@ -67,7 +70,10 @@ const server = http.createServer((req, res) => {
     return;
   }
   const headers = Object.fromEntries(Object.entries(req.headers).filter(([key]) => !drop.has(key)));
-  headers["x-forwarded-proto"] = host.endsWith(".trycloudflare.com") ? "https" : "http";
+  headers["x-forwarded-proto"] =
+    host.endsWith(".trycloudflare.com") || host === "azkar-platform.seductivesulit.workers.dev"
+      ? "https"
+      : "http";
   headers["x-forwarded-host"] = host;
   const upstream = http.request(
     {
