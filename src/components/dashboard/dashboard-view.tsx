@@ -2,13 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import {
-  ArrowRight,
-  ChevronDown,
-  ChevronUp,
-  Clock,
-  Info,
-} from "lucide-react";
+import { ArrowRight, ChevronDown, ChevronUp, Clock, Info } from "lucide-react";
 import {
   Area,
   AreaChart,
@@ -21,12 +15,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-import {
-  Badge,
-  Button,
-  ButtonLink,
-  Progress,
-} from "@/components/ui/primitives";
+import { Badge, Button, ButtonLink, Progress } from "@/components/ui/primitives";
 import type {
   AlertItem,
   DashboardViewData,
@@ -38,7 +27,10 @@ import { recommendationCta, recommendationPillarLabel } from "@/lib/i18n/complia
 import { cn } from "@/lib/utils";
 
 function localizeAlert(alert: AlertItem, locale: Locale): { title: string; description: string } {
-  return { title: translate(alert.title, locale), description: translate(alert.description, locale) };
+  return {
+    title: translate(alert.title, locale),
+    description: translate(alert.description, locale),
+  };
 }
 
 function OnboardingStrip({
@@ -71,14 +63,15 @@ function OnboardingStrip({
     );
 
     if (card.locked) {
-      return (
-        <div className="tq-card flex h-full flex-col gap-2 p-4 opacity-70">{body}</div>
-      );
+      return <div className="tq-card flex h-full flex-col gap-2 p-4 opacity-70">{body}</div>;
     }
 
     if (card.href === "/dashboard") {
       return (
-        <button type="button" className="tq-card flex h-full flex-col gap-2 p-4 text-left transition-colors hover:border-accent-primary">
+        <button
+          type="button"
+          className="tq-card flex h-full flex-col gap-2 p-4 text-left transition-colors hover:border-accent-primary"
+        >
           {body}
         </button>
       );
@@ -105,12 +98,18 @@ function OnboardingStrip({
           className="gap-3"
         >
           <span className="flex flex-col items-start">
-            <span className="text-xs text-tq-mut">{translate("View your compliance score", locale)}</span>
+            <span className="text-xs text-tq-mut">
+              {translate("View your compliance score", locale)}
+            </span>
             <span className="text-sm font-semibold text-tq-ink">
               {data.completed}/{data.total} {percent}%
             </span>
           </span>
-          {expanded ? <ChevronUp className="size-4" aria-hidden /> : <ChevronDown className="size-4" aria-hidden />}
+          {expanded ? (
+            <ChevronUp className="size-4" aria-hidden />
+          ) : (
+            <ChevronDown className="size-4" aria-hidden />
+          )}
         </Button>
         {expanded ? (
           <Button variant="ghost" size="sm" onClick={() => setExpanded(false)}>
@@ -129,10 +128,13 @@ function OnboardingStrip({
           <p className="mt-4 text-xs text-tq-mut">
             {translate(
               "Are your registers already in files? Drop them in: AZKAR recognises raw materials and certificates.",
-              locale
+              locale,
             )}
           </p>
-          <Link href="/import" className="mt-2 inline-flex text-xs font-medium text-tq-ink hover:underline">
+          <Link
+            href="/import"
+            className="mt-2 inline-flex text-xs font-medium text-tq-ink hover:underline"
+          >
             {translate("Import", locale)}
           </Link>
         </>
@@ -155,7 +157,10 @@ function AuditBanner({ show, href, locale }: { show: boolean; href: string; loca
       <p className="text-sm text-tq-mut">
         {translate("Internal halal audit — at least once a year per premises (§5(5)(b))", locale)}
       </p>
-      <Link href={href} className="mt-2 inline-flex text-sm font-medium text-tq-ink hover:underline">
+      <Link
+        href={href}
+        className="mt-2 inline-flex text-sm font-medium text-tq-ink hover:underline"
+      >
         {translate("Schedule", locale)}
       </Link>
     </section>
@@ -226,10 +231,16 @@ function NextActionsWidget({
     <section aria-label={translate("Next actions", locale)} className="tq-card flex flex-col">
       <div className="px-5 pb-3 pt-4">
         <h2 className="text-[15px] font-medium text-tq-mut">{translate("Next actions", locale)}</h2>
-        <p className="text-sm text-tq-mut">{translate("Ranked by impact, then by urgency", locale)}</p>
+        <p className="text-sm text-tq-mut">
+          {translate("Ranked by impact, then by urgency", locale)}
+        </p>
       </div>
 
-      <div role="group" aria-label={translate("Filter actions", locale)} className="flex gap-2 px-5 pb-3">
+      <div
+        role="group"
+        aria-label={translate("Filter actions", locale)}
+        className="flex gap-2 px-5 pb-3"
+      >
         {(
           [
             ["all", `${translate("All", locale)} ${recommendations.length}`],
@@ -373,7 +384,7 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
   }, [data.stats.ncrTrend90d]);
 
   const criticalAlerts = data.alerts.filter(
-    (alert) => alert.priority === "urgent" || alert.priority === "high"
+    (alert) => alert.priority === "urgent" || alert.priority === "high",
   );
   const openNcrs = data.stats.ncrs.open;
   const resolutionRate = data.stats.ncrTrend90d.resolutionRate;
@@ -389,7 +400,10 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
             {translate("Detailed indicators", locale)}
           </h2>
           <p className="text-sm text-tq-mut">
-            {translate("Alerts, NCR trend, certificates, documents and progress over time.", locale)}
+            {translate(
+              "Alerts, NCR trend, certificates, documents and progress over time.",
+              locale,
+            )}
           </p>
         </div>
         <Button
@@ -409,7 +423,9 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
       {expanded ? (
         <div id="dashboard-details" className="grid gap-4 lg:grid-cols-3">
           <section className="tq-card p-4 lg:col-span-1">
-            <h3 className="text-sm font-semibold text-tq-ink">{translate("Critical Alerts", locale)}</h3>
+            <h3 className="text-sm font-semibold text-tq-ink">
+              {translate("Critical Alerts", locale)}
+            </h3>
             <p className="text-xs text-tq-mut">{translate("Urgent & High priority", locale)}</p>
             {criticalAlerts.length === 0 ? (
               <p className="mt-3 text-sm text-tq-mut">{translate("No alerts", locale)}</p>
@@ -420,8 +436,8 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
                   return (
                     <li key={alert.id}>
                       <Link href={alert.link} className="text-sm text-tq-ink hover:underline">
-                        <span className="font-medium capitalize">{alert.priority}</span> {localized.title}{" "}
-                        {localized.description}
+                        <span className="font-medium capitalize">{alert.priority}</span>{" "}
+                        {localized.title} {localized.description}
                       </Link>
                     </li>
                   );
@@ -443,10 +459,20 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
                 {translate("NCR Trend vs previous period", locale)}
               </h3>
               <div role="group" aria-label={translate("Period", locale)} className="flex gap-1">
-                <Button size="sm" variant="outline" aria-pressed={period === "30"} onClick={() => setPeriod("30")}>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  aria-pressed={period === "30"}
+                  onClick={() => setPeriod("30")}
+                >
                   30d
                 </Button>
-                <Button size="sm" variant="outline" aria-pressed={period === "90"} onClick={() => setPeriod("90")}>
+                <Button
+                  size="sm"
+                  variant="outline"
+                  aria-pressed={period === "90"}
+                  onClick={() => setPeriod("90")}
+                >
                   90d
                 </Button>
               </div>
@@ -456,7 +482,12 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
                 <LineChart data={trendData} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
                   <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
                   <XAxis dataKey="name" stroke="var(--chart-text)" fontSize={11} tickLine={false} />
-                  <YAxis stroke="var(--chart-text)" fontSize={11} tickLine={false} allowDecimals={false} />
+                  <YAxis
+                    stroke="var(--chart-text)"
+                    fontSize={11}
+                    tickLine={false}
+                    allowDecimals={false}
+                  />
                   <Tooltip
                     contentStyle={{
                       background: "var(--tq-over)",
@@ -466,13 +497,21 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
                     }}
                   />
                   <Legend wrapperStyle={{ fontSize: 12 }} />
-                  <Line type="monotone" dataKey="current" stroke="var(--chart-1)" strokeWidth={2} dot={false} />
+                  <Line
+                    type="monotone"
+                    dataKey="current"
+                    stroke="var(--chart-1)"
+                    strokeWidth={2}
+                    dot={false}
+                  />
                 </LineChart>
               </ResponsiveContainer>
             </div>
             {openNcrs === 0 ? (
               <>
-                <p className="text-sm font-medium text-tq-ink">{translate("No open NCRs", locale)}</p>
+                <p className="text-sm font-medium text-tq-ink">
+                  {translate("No open NCRs", locale)}
+                </p>
                 <p className="text-xs text-tq-mut">
                   {translate("All non-conformances have been resolved", locale)}
                 </p>
@@ -492,7 +531,8 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
             <Link href="/certificates" className="tq-card p-4 hover:border-accent-primary">
               <p className="text-2xl font-semibold text-tq-ink">{data.stats.certificates.total}</p>
               <p className="text-xs text-tq-mut">
-                {translate("Certificates", locale)} · {data.stats.certificates.active} {translate("Active", locale)}
+                {translate("Certificates", locale)} · {data.stats.certificates.active}{" "}
+                {translate("Active", locale)}
               </p>
             </Link>
             <Link href="/documents" className="tq-card p-4 hover:border-accent-primary">
@@ -509,7 +549,9 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
           </div>
 
           <section className="tq-card p-4">
-            <h3 className="text-sm font-semibold text-tq-ink">{translate("Certificate Health", locale)}</h3>
+            <h3 className="text-sm font-semibold text-tq-ink">
+              {translate("Certificate Health", locale)}
+            </h3>
             {data.stats.certificateHealth.nextExpiry ? (
               <p className="mt-2 text-sm text-tq-ink">
                 {new Date(data.stats.certificateHealth.nextExpiry).toISOString().slice(0, 10)}
@@ -522,7 +564,9 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
           <section className="tq-card p-4 lg:col-span-2">
             <div className="flex items-center justify-between">
               <div>
-                <h3 className="text-sm font-semibold text-tq-ink">{translate("Document Coverage", locale)}</h3>
+                <h3 className="text-sm font-semibold text-tq-ink">
+                  {translate("Document Coverage", locale)}
+                </h3>
                 <p className="text-xs text-tq-mut">{translate("Key HAS documents", locale)}</p>
               </div>
               <CoverageGrade ratio={data.stats.documentCoverage.coverageRatio} />
@@ -532,7 +576,10 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
             </p>
             <ul className="mt-3 space-y-2">
               {data.stats.documentCoverage.byRequirement.map((requirement) => (
-                <li key={requirement.label} className="flex items-center justify-between gap-3 text-sm">
+                <li
+                  key={requirement.label}
+                  className="flex items-center justify-between gap-3 text-sm"
+                >
                   <span className="text-tq-ink">
                     {requirement.label}
                     {requirement.required ? <span className="text-tq-bad"> *</span> : null}
@@ -556,7 +603,9 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
 
           <section className="tq-card p-4 lg:col-span-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-sm font-semibold text-tq-ink">{translate("Time analysis", locale)}</h3>
+              <h3 className="text-sm font-semibold text-tq-ink">
+                {translate("Time analysis", locale)}
+              </h3>
               <div className="flex gap-1" role="group">
                 <Button
                   size="sm"
@@ -580,8 +629,18 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
               <ResponsiveContainer width="100%" height="100%" minWidth={0} minHeight={0}>
                 <AreaChart data={chartData} margin={{ top: 8, right: 8, bottom: 0, left: -20 }}>
                   <CartesianGrid stroke="var(--chart-grid)" vertical={false} />
-                  <XAxis dataKey="month" stroke="var(--chart-text)" fontSize={11} tickLine={false} />
-                  <YAxis stroke="var(--chart-text)" fontSize={11} tickLine={false} allowDecimals={false} />
+                  <XAxis
+                    dataKey="month"
+                    stroke="var(--chart-text)"
+                    fontSize={11}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    stroke="var(--chart-text)"
+                    fontSize={11}
+                    tickLine={false}
+                    allowDecimals={false}
+                  />
                   <Tooltip
                     contentStyle={{
                       background: "var(--tq-over)",
@@ -610,7 +669,13 @@ function DetailedIndicators({ data, locale }: { data: DashboardViewData; locale:
                     </>
                   ) : (
                     <>
-                      <Line type="monotone" dataKey="ncrs" stroke="var(--chart-4)" strokeWidth={2} dot={false} />
+                      <Line
+                        type="monotone"
+                        dataKey="ncrs"
+                        stroke="var(--chart-4)"
+                        strokeWidth={2}
+                        dot={false}
+                      />
                       <Line
                         type="monotone"
                         dataKey="ncrsResolved"
@@ -654,14 +719,18 @@ export function DashboardView({ data, locale }: { data: DashboardViewData; local
           <Button
             size="sm"
             disabled={!data.gates.canCreateAudit}
-            title={data.gates.heRequired && !data.gates.canCreateAudit ? data.gates.heTooltip : undefined}
+            title={
+              data.gates.heRequired && !data.gates.canCreateAudit ? data.gates.heTooltip : undefined
+            }
           >
             {translate("New Audit", locale)}
           </Button>
           <Button
             size="sm"
             disabled={!data.gates.canCreateNcr}
-            title={data.gates.heRequired && !data.gates.canCreateNcr ? data.gates.heTooltip : undefined}
+            title={
+              data.gates.heRequired && !data.gates.canCreateNcr ? data.gates.heTooltip : undefined
+            }
           >
             {translate("New NCR", locale)}
           </Button>

@@ -1,3 +1,3 @@
-# AZKAR copyright notice
+# AZKAR copyright and licensing
 
-Copyright © 2026 Global Halal Supply Chain Limited HK. All rights reserved in the original AZKAR application and supplied brand assets. Third-party software, regulatory publications, standards and training materials retain their respective rights and applicable licenses. This notice does not transfer rights in third-party content.
+The software is licensed under the MIT license in LICENSE, including its existing copyright notice and grant. Earlier grants are not revoked. Global Halal Supply Chain Limited HK branding and supplied corporate assets remain subject to their respective rights. The software license does not grant trademark rights or permission to redistribute third-party standards, regulatory publications or training material.

@@ -1,10 +1,19 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import {safeInternalPath} from "@/lib/domain/safe-navigation";
+import { safeInternalPath } from "@/lib/domain/safe-navigation";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Alert, Button, Card, CardContent, CardHeader, CardTitle, Input, Label } from "@/components/ui/primitives";
+import {
+  Alert,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+} from "@/components/ui/primitives";
 
 const subscribeHydration = () => () => {};
 const clientReady = () => true;
@@ -37,7 +46,7 @@ export function LoginForm() {
       setError(
         body.error === "INVALID_CREDENTIALS"
           ? "Invalid email or password."
-          : "Sign-in failed. Please try again."
+          : "Sign-in failed. Please try again.",
       );
       setPending(false);
       return;

@@ -111,7 +111,10 @@ export function GuidePage({ article }: { article: GuideArticlePayload }) {
           </div>
         </CardContent>
       </Card>
-      <Link href="/help/guides" className="text-sm font-medium text-tq-ink underline underline-offset-4">
+      <Link
+        href="/help/guides"
+        className="text-sm font-medium text-tq-ink underline underline-offset-4"
+      >
         Back to all guides
       </Link>
     </article>

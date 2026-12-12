@@ -14,7 +14,16 @@ export default async function HelpPage() {
     where: { isPublished: true },
     orderBy: { sortOrder: "asc" },
     take: 12,
-    select: { id: true, slug: true, title: true, titleEn: true, summary: true, summaryEn: true, category: true, mhmsReference: true },
+    select: {
+      id: true,
+      slug: true,
+      title: true,
+      titleEn: true,
+      summary: true,
+      summaryEn: true,
+      category: true,
+      mhmsReference: true,
+    },
   });
 
   return (

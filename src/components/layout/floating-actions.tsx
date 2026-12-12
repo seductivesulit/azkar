@@ -10,7 +10,7 @@ import { LifeBuoy, MessageSquarePlus } from "lucide-react";
 export function FloatingActions() {
   return (
     <>
-      <div id="taqyid-feedback-widget" className="group fixed bottom-6 right-6 z-40 hidden md:block">
+      <div id="azkar-feedback-widget" className="group fixed bottom-6 right-6 z-40 hidden md:block">
         <div className="pointer-events-none absolute right-14 top-2.5 hidden whitespace-nowrap rounded-md bg-tq-ink px-2.5 py-1.5 text-[13px] font-medium text-tq-bg opacity-0 transition-opacity group-hover:opacity-100 md:block">
           Feedback? A bug?
         </div>

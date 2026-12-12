@@ -1,19 +1,7 @@
 import { cookies } from "next/headers";
 import { InvalidTokenError, verifyAccessToken, type AccessTokenClaims } from "./tokens";
 
-/**
- * Session envelope contract reproduced from the live deployment.
- *
- * Observed behaviour (REA evidence, edition 3):
- *   - one cookie named `sb-<projectRef>-auth-token`
- *   - value = `base64-` + base64(JSON.stringify(session))
- *   - the server requires a strictly parseable payload carrying
- *     `access_token`, `refresh_token` and `expires_at`
- *   - `user`, `token_type` and `expires_in` are optional
- *   - a payload that fails to parse yields 401 AND an explicit cookie-clearing
- *     Set-Cookie; a structurally valid payload carrying an unusable JWT yields
- *     401 WITHOUT clearing the cookie
- */
+/** AZKAR session envelope; malformed input is rejected before token verification. */
 
 export interface SessionIdentityData {
   email?: string;
@@ -58,13 +46,12 @@ export type EnvelopeDecodeResult =
 const REQUIRED_FIELDS = ["access_token", "refresh_token", "expires_at"] as const;
 
 export function sessionCookieName(): string {
-  const projectRef = process.env.SUPABASE_PROJECT_REF ?? "oyfqoywhroquvhrfsvni";
-  return `sb-${projectRef}-auth-token`;
+  return "azkar-session";
 }
 
 export function sessionMaxAgeSeconds(): number {
   const configured = Number(process.env.SESSION_MAX_AGE_SECONDS ?? 2592000);
-  return Number.isFinite(configured) && configured > 0 ? Math.min(configured,2592000) : 2592000;
+  return Number.isFinite(configured) && configured > 0 ? Math.min(configured, 2592000) : 2592000;
 }
 
 export function usesLegacyCookieAttributes(): boolean {
@@ -104,7 +91,15 @@ export function decodeSessionEnvelope(value: string | undefined | null): Envelop
     }
   }
 
-  if (typeof candidate.access_token !== "string" || typeof candidate.refresh_token !== "string" || typeof candidate.expires_at !== "number" || !Number.isFinite(candidate.expires_at) || candidate.access_token.length > 8192 || candidate.refresh_token.length > 512) return {status:"malformed",reason:"invalid_field_type"};
+  if (
+    typeof candidate.access_token !== "string" ||
+    typeof candidate.refresh_token !== "string" ||
+    typeof candidate.expires_at !== "number" ||
+    !Number.isFinite(candidate.expires_at) ||
+    candidate.access_token.length > 8192 ||
+    candidate.refresh_token.length > 512
+  )
+    return { status: "malformed", reason: "invalid_field_type" };
   return { status: "ok", envelope: candidate as unknown as SessionEnvelope };
 }
 
@@ -159,13 +154,20 @@ export async function resolveSession(): Promise<SessionResolution> {
 
   const decoded = decodeSessionEnvelope(raw);
   if (decoded.status === "malformed") return { status: "malformed", reason: decoded.reason };
-  if (decoded.status === "invalid_token") return { status: "invalid_token", reason: decoded.reason };
+  if (decoded.status === "invalid_token")
+    return { status: "invalid_token", reason: decoded.reason };
 
   try {
     const claims = await verifyAccessToken(decoded.envelope.access_token);
-    const {findRefreshSession}=await import("./session-store");
-    const stored=await findRefreshSession(decoded.envelope.refresh_token);
-    if(!stored||stored.userId!==claims.sub||stored.revokedAt||stored.expiresAt.getTime()<=Date.now())return {status:"invalid_token",reason:"inactive_session"};
+    const { findRefreshSession } = await import("./session-store");
+    const stored = await findRefreshSession(decoded.envelope.refresh_token);
+    if (
+      !stored ||
+      stored.userId !== claims.sub ||
+      stored.revokedAt ||
+      stored.expiresAt.getTime() <= Date.now()
+    )
+      return { status: "invalid_token", reason: "inactive_session" };
     return { status: "authenticated", session: { envelope: decoded.envelope, claims } };
   } catch (error) {
     const reason = error instanceof InvalidTokenError ? error.message : "token_verification_failed";

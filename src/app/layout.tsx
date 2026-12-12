@@ -22,10 +22,16 @@ export const metadata: Metadata = {
   description:
     "AZKAR is a Halal certification management platform covering certificates, audits, NCRs, HAS system, supply chain and traceability under MHMS 2020.",
   applicationName: "AZKAR",
-  authors:[{name:"Global Halal Supply Chain Limited HK"}],
-  creator:"Global Halal Supply Chain Limited HK",
-  publisher:"Global Halal Supply Chain Limited HK",
-  icons:{icon:[{url:"/favicon.ico",sizes:"any"},{url:"/brand/azkar-icon.png",type:"image/png",sizes:"256x256"}],apple:"/apple-icon.png"},
+  authors: [{ name: "Global Halal Supply Chain Limited HK" }],
+  creator: "Global Halal Supply Chain Limited HK",
+  publisher: "Global Halal Supply Chain Limited HK",
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/brand/azkar-icon.png", type: "image/png", sizes: "256x256" },
+    ],
+    apple: "/apple-icon.png",
+  },
   robots: { index: true, follow: true },
 };
 
@@ -38,7 +44,9 @@ export const dynamic = "force-dynamic";
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-tq-bg text-tq-ink antialiased`}>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} min-h-screen bg-tq-bg text-tq-ink antialiased`}
+      >
         {children}
       </body>
     </html>

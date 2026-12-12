@@ -22,10 +22,7 @@ import {
   ResourceDetailPage,
   ResourceEditPage,
 } from "@/components/registry/resource-detail";
-import {
-  AuditChecklistDetailPage,
-  AuditReportPage,
-} from "@/components/registry/audit-workspace";
+import { AuditChecklistDetailPage, AuditReportPage } from "@/components/registry/audit-workspace";
 import {
   AlertsPage,
   CalendarPage,
@@ -45,11 +42,7 @@ function resolvePath(template: string, params: Record<string, string>): string {
 }
 
 /** Path of the collection a detail route belongs to, used for the back link. */
-function collectionPath(
-  template: string,
-  params: Record<string, string>,
-  idParam: string
-): string {
+function collectionPath(template: string, params: Record<string, string>, idParam: string): string {
   const segments = template.split("/");
   const index = segments.findIndex((segment) => segment === `:${idParam}`);
   const kept = index >= 0 ? segments.slice(0, index) : segments.slice(0, -1);
@@ -106,10 +99,7 @@ export default async function CatchAllPage({
         const checklist = await loadAuditChecklistDetail(checklistId, auditId, organizationId);
         if (!checklist) notFound();
         return (
-          <AuditChecklistDetailPage
-            data={checklist}
-            backPath={`/audits/${auditId}/checklists`}
-          />
+          <AuditChecklistDetailPage data={checklist} backPath={`/audits/${auditId}/checklists`} />
         );
       }
       case "audit-report": {
@@ -167,7 +157,7 @@ export default async function CatchAllPage({
       route.parentResourceKey,
       parentId,
       organizationId,
-      user.id
+      user.id,
     );
     if (!parent) notFound();
 
@@ -175,11 +165,11 @@ export default async function CatchAllPage({
       route.childResourceKey,
       organizationId,
       user.id,
-      { [route.childFilterKey ?? "auditId"]: parentId }
+      { [route.childFilterKey ?? "auditId"]: parentId },
     );
 
     const parentTitle = String(
-      parent.title ?? parent.name ?? parent.auditNumber ?? parent.ncrNumber ?? "Parent record"
+      parent.title ?? parent.name ?? parent.auditNumber ?? parent.ncrNumber ?? "Parent record",
     );
 
     const createPermission = RESOURCE_PERMISSIONS[route.childResourceKey]?.create;
@@ -238,7 +228,7 @@ export default async function CatchAllPage({
     route.resourceKey,
     organizationId,
     user.id,
-    route.filter
+    route.filter,
   );
 
   return <RegistryPage route={route} rows={rows} total={total} />;

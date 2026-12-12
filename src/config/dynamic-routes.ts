@@ -1,10 +1,6 @@
 import type { RouteDefinition } from "./route-registry";
 
-/**
- * Dynamic routes recovered from the deployed route manifest
- * (`taqyid_re/route_manifest.txt`). Paths keep the production segment order so
- * `/audits/readiness-reports/:id` never collides with `/audits/:id/checklists`.
- */
+/** AZKAR dynamic route definitions. */
 export const DYNAMIC_ROUTES: RouteDefinition[] = [
   {
     path: "/invite/:token",

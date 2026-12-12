@@ -14,8 +14,8 @@ export default function AcceptInvitationPage() {
       </CardHeader>
       <CardContent>
         <Alert tone="info">
-          Invitations are issued by an organisation administrator. Open the invitation link from your
-          email to join the workspace.
+          Invitations are issued by an organisation administrator. Open the invitation link from
+          your email to join the workspace.
         </Alert>
       </CardContent>
     </Card>

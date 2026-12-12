@@ -10,7 +10,7 @@ export interface SupplierRegistrationState {
 
 export async function submitSupplierRegistrationAction(
   _previousState: SupplierRegistrationState,
-  formData: FormData
+  formData: FormData,
 ): Promise<SupplierRegistrationState> {
   const token = String(formData.get("token") ?? "");
   const submitterName = String(formData.get("submitterName") ?? "").trim();

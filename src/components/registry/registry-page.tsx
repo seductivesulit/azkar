@@ -27,13 +27,7 @@ function formatCell(column: ResourceColumn, value: unknown): string {
   return formatValue(column.type, value);
 }
 
-export function ResourceTable({
-  resource,
-  rows,
-}: {
-  resource: ResourceDefinition;
-  rows: Row[];
-}) {
+export function ResourceTable({ resource, rows }: { resource: ResourceDefinition; rows: Row[] }) {
   if (rows.length === 0) {
     return (
       <EmptyState
@@ -60,7 +54,9 @@ export function ResourceTable({
               return (
                 <TableCell key={column.name}>
                   {column.type === "status" ? (
-                    <Badge tone={statusTone(value)}>{String(value ?? "—").replaceAll("_", " ")}</Badge>
+                    <Badge tone={statusTone(value)}>
+                      {String(value ?? "—").replaceAll("_", " ")}
+                    </Badge>
                   ) : (
                     formatCell(column, value)
                   )}

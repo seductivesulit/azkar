@@ -24,11 +24,7 @@ export function TrialBanner({ subscription }: { subscription: SubscriptionSummar
     if (remaining === null || remaining > 4) return null;
     tone = "warning";
     message =
-      remaining === 0 ? (
-        <>Your trial ends today.</>
-      ) : (
-        <>Your trial ends in {remaining} day(s).</>
-      );
+      remaining === 0 ? <>Your trial ends today.</> : <>Your trial ends in {remaining} day(s).</>;
   } else if (status === "TRIAL_EXPIRED") {
     const elapsed = subscription.trialDaysElapsed;
     tone = "error";
@@ -45,8 +41,8 @@ export function TrialBanner({ subscription }: { subscription: SubscriptionSummar
         </>
       ) : (
         <>
-          <strong>Read-only mode</strong> — your trial has ended. Your data remains accessible; choose
-          a plan to resume editing.
+          <strong>Read-only mode</strong> — your trial has ended. Your data remains accessible;
+          choose a plan to resume editing.
         </>
       );
   } else if (status === "CANCELED") {
@@ -73,8 +69,7 @@ export function TrialBanner({ subscription }: { subscription: SubscriptionSummar
         <strong>Payment failed</strong> — update your payment method to avoid interruption.
       </>
     );
-    callToAction =
-      subscription.billingMethod === "CARD" ? "Manage subscription" : "View billing";
+    callToAction = subscription.billingMethod === "CARD" ? "Manage subscription" : "View billing";
   } else if (status === "ACTIVE" && subscription.billingMethod === "INVOICE") {
     if (!subscription.currentPeriodEnd || !subscription.periodEnded) {
       return null;
@@ -83,8 +78,8 @@ export function TrialBanner({ subscription }: { subscription: SubscriptionSummar
     tone = "warning";
     message = (
       <>
-        <strong>Subscription lapsed</strong> — renew it before {periodEnd.toISOString().slice(0, 10)} to
-        keep editing open. Your data remains accessible.
+        <strong>Subscription lapsed</strong> — renew it before{" "}
+        {periodEnd.toISOString().slice(0, 10)} to keep editing open. Your data remains accessible.
       </>
     );
     callToAction = "View billing";
@@ -99,7 +94,9 @@ export function TrialBanner({ subscription }: { subscription: SubscriptionSummar
       data-status={status ?? undefined}
       className={[
         "flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b px-4 py-2.5 text-[15px] text-tq-ink md:px-[clamp(16px,2.5vw,32px)]",
-        tone === "warning" ? "border-tq-warn-line bg-tq-warn-wash" : "border-tq-bad-line bg-tq-bad-wash",
+        tone === "warning"
+          ? "border-tq-warn-line bg-tq-warn-wash"
+          : "border-tq-bad-line bg-tq-bad-wash",
       ].join(" ")}
     >
       <div className="flex min-w-0 flex-[1_1_320px] items-start gap-2.5">

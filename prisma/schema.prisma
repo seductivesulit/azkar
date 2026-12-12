@@ -1,22 +1,4 @@
-// Taqyid data model — reconstructed from REA evidence.
-//
-// SOURCE OF TRUTH
-//   ../taqyid_re/prisma_extract.txt (78 models, 91 enums, extracted from the
-//   deployed Prisma client bundle on 2026-12-05).
-//
-// RECONSTRUCTION NOTES
-//   * Enum names and values are EXACT — they came from the leaked
-//     OrganizationsScalarFieldEnum-style enum tables.
-//   * Model names and scalar field names are EXACT.
-//   * Scalar TYPES are INFERRED from field names (Prisma type metadata is not
-//     present in the client bundle). Nullable columns keep the reconstruction
-//     tolerant of real-world data.
-//   * Relations are represented as plain scalar foreign keys; the opposite
-//     relation fields were not recoverable from the bundle.
-//   * JSON-shaped columns are stored as TEXT; the original used JSON columns.
-//   * Provider is SQLite for a zero-dependency local run. To target the
-//     production Supabase/Postgres deployment, change the provider to
-//     "postgresql", set DATABASE_URL, and run `npx prisma migrate dev`.
+// AZKAR application schema.
 
 datasource db {
   provider = "sqlite"
@@ -26,7 +8,6 @@ datasource db {
 generator client {
   provider = "prisma-client-js"
 }
-
 
 enum UserRole {
   ADMIN
@@ -895,1524 +876,1949 @@ enum ExtractionMethod {
 }
 
 model Invitation {
-  id String @id @default(uuid())
-  email String?
-  role UserRole?
-  status InvitationStatus?
-  token String?
-  expiresAt DateTime?
-  invitedById String?
+  id             String            @id @default(uuid())
+  email          String?
+  role           UserRole?
+  status         InvitationStatus?
+  token          String?
+  expiresAt      DateTime?
+  invitedById    String?
   organizationId String?
-  acceptedAt DateTime?
-  acceptedById String?
-  personnelId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  acceptedAt     DateTime?
+  acceptedById   String?
+  personnelId    String?
+  createdAt      DateTime?         @default(now())
+  updatedAt      DateTime?         @updatedAt
 }
 
 model OrganizationInvitation {
-  id String @id @default(uuid())
-  email String?
+  id               String           @id @default(uuid())
+  email            String?
   organizationName String?
-  plan String?
-  token String?
-  status OrgInviteStatus?
-  expiresAt DateTime?
-  createdAt DateTime? @default(now())
-  usedAt DateTime?
-  createdByEmail String?
+  plan             String?
+  token            String?
+  status           OrgInviteStatus?
+  expiresAt        DateTime?
+  createdAt        DateTime?        @default(now())
+  usedAt           DateTime?
+  createdByEmail   String?
 }
 
 model Audit_checklists {
-  id String @id @default(uuid())
-  auditId String?
-  templateId String?
-  categoryName String?
-  completedAt DateTime?
-  organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  archivedAt DateTime?
-  mhmsClause String?
-  mhmsRequirement String?
-  checkCategory String?
-  severity AuditSeverity?
-  evidenceRequired String?
+  id                  String         @id @default(uuid())
+  auditId             String?
+  templateId          String?
+  categoryName        String?
+  completedAt         DateTime?
+  organizationId      String?
+  createdAt           DateTime?      @default(now())
+  updatedAt           DateTime?      @updatedAt
+  archivedAt          DateTime?
+  mhmsClause          String?
+  mhmsRequirement     String?
+  checkCategory       String?
+  severity            AuditSeverity?
+  evidenceRequired    String?
   evidenceDescription String?
-  autoGenerateNcr Boolean?
-  checkOrder Int?
+  autoGenerateNcr     Boolean?
+  checkOrder          Int?
 }
 
 model Checklist_items {
-  id String @id @default(uuid())
+  id          String            @id @default(uuid())
   checklistId String?
-  question String?
+  question    String?
   requirement String?
-  category String?
-  status ComplianceStatus?
-  severity AuditSeverity?
-  isCritical Boolean?
+  category    String?
+  status      ComplianceStatus?
+  severity    AuditSeverity?
+  isCritical  Boolean?
   isCompliant Boolean?
-  evidence String?
-  comment String?
-  mediaUrls String?
-  createdAt DateTime? @default(now())
+  evidence    String?
+  comment     String?
+  mediaUrls   String?
+  createdAt   DateTime?         @default(now())
 }
 
 model Checklist_stats {
-  id String @id @default(uuid())
-  checklistId String?
-  totalItems Int?
-  compliantItems Int?
-  nonCompliantItems Int?
-  observationItems Int?
+  id                 String  @id @default(uuid())
+  checklistId        String?
+  totalItems         Int?
+  compliantItems     Int?
+  nonCompliantItems  Int?
+  observationItems   Int?
   notApplicableItems Int?
-  criticalNc Int?
-  majorNc Int?
-  minorNc Int?
-  score Float?
+  criticalNc         Int?
+  majorNc            Int?
+  minorNc            Int?
+  score              Float?
 }
 
 model Audit_logs {
-  id String @id @default(uuid())
-  action AuditAction?
-  severity AuditSeverity?
-  entityType String?
-  entityId String?
-  userId String?
+  id             String         @id @default(uuid())
+  action         AuditAction?
+  severity       AuditSeverity?
+  entityType     String?
+  entityId       String?
+  userId         String?
   organizationId String?
-  metadata String?
-  ipAddress String?
-  userAgent String?
-  createdAt DateTime? @default(now())
+  metadata       String?
+  ipAddress      String?
+  userAgent      String?
+  createdAt      DateTime?      @default(now())
 }
 
 model Audits {
-  id String @id @default(uuid())
-  auditNumber String?
-  title String?
-  type AuditType?
-  status AuditStatus?
-  scheduledDate DateTime?
-  completedDate DateTime?
-  auditorId String?
-  location String?
-  scope String?
-  findings String?
-  recommendations String?
-  organizationId String?
-  supplierId String?
-  archivedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  completedAt DateTime?
-  documentUrl String?
-  userId String?
-  audited_departments String?
-  auditSubType String?
-  mhmsClausesAudited String?
-  auditorCertNumber String?
+  id                   String       @id @default(uuid())
+  auditNumber          String?
+  title                String?
+  type                 AuditType?
+  status               AuditStatus?
+  scheduledDate        DateTime?
+  completedDate        DateTime?
+  auditorId            String?
+  location             String?
+  scope                String?
+  findings             String?
+  recommendations      String?
+  organizationId       String?
+  supplierId           String?
+  archivedAt           DateTime?
+  createdAt            DateTime?    @default(now())
+  updatedAt            DateTime?    @updatedAt
+  completedAt          DateTime?
+  documentUrl          String?
+  userId               String?
+  audited_departments  String?
+  auditSubType         String?
+  mhmsClausesAudited   String?
+  auditorCertNumber    String?
   auditorQualification String?
-  plannedDate DateTime?
-  actualStartDate DateTime?
-  actualEndDate DateTime?
-  departments String?
-  productsCovered String?
-  auditCycleNumber Int?
-  auditYear Int?
-  reportGeneratedAt DateTime?
-  reportUrl String?
-  reportSignedById String?
-  reportSignedAt DateTime?
-  followUpRequired String?
-  followUpDueDate DateTime?
-  followUpAuditId String?
-  parentAuditId String?
-  overallScore Float?
-  conformityRate Float?
-  objectives String?
-  auditResult String?
+  plannedDate          DateTime?
+  actualStartDate      DateTime?
+  actualEndDate        DateTime?
+  departments          String?
+  productsCovered      String?
+  auditCycleNumber     Int?
+  auditYear            Int?
+  reportGeneratedAt    DateTime?
+  reportUrl            String?
+  reportSignedById     String?
+  reportSignedAt       DateTime?
+  followUpRequired     String?
+  followUpDueDate      DateTime?
+  followUpAuditId      String?
+  parentAuditId        String?
+  overallScore         Float?
+  conformityRate       Float?
+  objectives           String?
+  auditResult          String?
 }
 
 model AuditReadinessReport {
-  id String @id @default(uuid())
-  organizationId String?
-  auditId String?
-  generatedBy String?
-  auditType AuditType?
-  language String?
-  companyScheme String?
-  companySize String?
-  overallScore Float?
-  scopeScores String?
-  criticalGaps String?
-  openNcrCount String?
-  actionItems String?
-  reportContent String?
-  reportUrl String?
+  id              String     @id @default(uuid())
+  organizationId  String?
+  auditId         String?
+  generatedBy     String?
+  auditType       AuditType?
+  language        String?
+  companyScheme   String?
+  companySize     String?
+  overallScore    Float?
+  scopeScores     String?
+  criticalGaps    String?
+  openNcrCount    String?
+  actionItems     String?
+  reportContent   String?
+  reportUrl       String?
   validationScore Float?
-  metadata String?
-  createdAt DateTime? @default(now())
-  archivedAt DateTime?
+  metadata        String?
+  createdAt       DateTime?  @default(now())
+  archivedAt      DateTime?
 }
 
 model Certificates {
-  id String @id @default(uuid())
-  number String?
-  issuedAt DateTime?
-  expiresAt DateTime?
-  organizationId String?
-  documentUrl String?
-  notes String?
-  revokedAt DateTime?
-  revokedReason String?
-  revoked_by String?
-  siteAddress String?
-  siteName String?
-  suspendedAt DateTime?
-  suspendedReason String?
-  suspendedUntil String?
-  alertSent30Days String?
-  alertSent7Days String?
-  alertSent90Days String?
-  archivedAt DateTime?
-  createdAt DateTime? @default(now())
-  qrCodeUrl String?
-  renewalOfId String?
-  scope String?
-  updatedAt DateTime? @updatedAt
-  userId String?
-  validityPeriod Int?
-  validityDays Int?
-  type CertificateType?
-  status CertificateStatus?
-  issuingBody String?
-  revisedAt DateTime?
-  revisedBy String?
-  revisionReason String?
-  reactivated_at String?
-  reactivated_by String?
-  suspended_by String?
-  suspension_reason String?
-  activated_at String?
-  activated_by_id String?
-  spmNumber String?
-  issuingBodyName String?
-  issuingBodyRef String?
-  issuingBodyId String?
-  issuingOfficerName String?
-  certifiedProducts String?
-  certifiedSites String?
-  jakimProductCategory String?
-  specialConditions String?
-  restrictions String?
-  jakimPortalVerified Boolean?
-  jakimPortalVerifiedAt DateTime?
-  renewalFiledAt DateTime?
+  id                     String             @id @default(uuid())
+  number                 String?
+  issuedAt               DateTime?
+  expiresAt              DateTime?
+  organizationId         String?
+  documentUrl            String?
+  notes                  String?
+  revokedAt              DateTime?
+  revokedReason          String?
+  revoked_by             String?
+  siteAddress            String?
+  siteName               String?
+  suspendedAt            DateTime?
+  suspendedReason        String?
+  suspendedUntil         String?
+  alertSent30Days        String?
+  alertSent7Days         String?
+  alertSent90Days        String?
+  archivedAt             DateTime?
+  createdAt              DateTime?          @default(now())
+  qrCodeUrl              String?
+  renewalOfId            String?
+  scope                  String?
+  updatedAt              DateTime?          @updatedAt
+  userId                 String?
+  validityPeriod         Int?
+  validityDays           Int?
+  type                   CertificateType?
+  status                 CertificateStatus?
+  issuingBody            String?
+  revisedAt              DateTime?
+  revisedBy              String?
+  revisionReason         String?
+  reactivated_at         String?
+  reactivated_by         String?
+  suspended_by           String?
+  suspension_reason      String?
+  activated_at           String?
+  activated_by_id        String?
+  spmNumber              String?
+  issuingBodyName        String?
+  issuingBodyRef         String?
+  issuingBodyId          String?
+  issuingOfficerName     String?
+  certifiedProducts      String?
+  certifiedSites         String?
+  jakimProductCategory   String?
+  specialConditions      String?
+  restrictions           String?
+  jakimPortalVerified    Boolean?
+  jakimPortalVerifiedAt  DateTime?
+  renewalFiledAt         DateTime?
   renewalFilingReference String?
-  jakimRefNo String?
-  sphmSerialNumbers String?
-  manufacturerName String?
-  lastVerifiedAt DateTime?
-  verificationSource String?
+  jakimRefNo             String?
+  sphmSerialNumbers      String?
+  manufacturerName       String?
+  lastVerifiedAt         DateTime?
+  verificationSource     String?
 }
 
 model Certificate_documents {
-  id String @id @default(uuid())
+  id            String    @id @default(uuid())
   certificateId String?
-  documentId String?
-  linkedAt DateTime?
-  note String?
-  linkedBy String?
+  documentId    String?
+  linkedAt      DateTime?
+  note          String?
+  linkedBy      String?
 }
 
 model CertificateRevision {
-  id String @id @default(uuid())
-  certificateId String?
+  id              String    @id @default(uuid())
+  certificateId   String?
   revision_number String?
-  revisionReason String?
-  revisedAt DateTime?
-  revised_by String?
-  previous_data String?
-  changedFields String?
+  revisionReason  String?
+  revisedAt       DateTime?
+  revised_by      String?
+  previous_data   String?
+  changedFields   String?
 }
 
 model Documents {
-  id String @id @default(uuid())
-  name String?
-  description String?
-  fileUrl String?
-  fileName String?
-  fileSize Int?
-  mimeType String?
-  uploadedById String?
-  organizationId String?
-  expiresAt DateTime?
-  archivedAt DateTime?
-  tags String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  filePath String?
-  deletedAt DateTime?
-  status String?
-  lifecycleAnchorAt DateTime?
-  type DocumentType?
-  category DocumentCategory?
-  previewUrl String?
-  version String?
-  versionNote String?
-  language String?
+  id                   String                  @id @default(uuid())
+  name                 String?
+  description          String?
+  fileUrl              String?
+  fileName             String?
+  fileSize             Int?
+  mimeType             String?
+  uploadedById         String?
+  organizationId       String?
+  expiresAt            DateTime?
+  archivedAt           DateTime?
+  tags                 String?
+  createdAt            DateTime?               @default(now())
+  updatedAt            DateTime?               @updatedAt
+  filePath             String?
+  deletedAt            DateTime?
+  status               String?
+  lifecycleAnchorAt    DateTime?
+  type                 DocumentType?
+  category             DocumentCategory?
+  previewUrl           String?
+  version              String?
+  versionNote          String?
+  language             String?
   confidentialityLevel String?
-  retentionUntil String?
-  approvedById String?
-  approvedAt DateTime?
-  approvalStatus DocumentApprovalStatus?
-  linkedNcrId String?
-  linkedAuditId String?
-  jakimDocumentClass JakimDocumentClass?
-  isTemplate Boolean?
+  retentionUntil       String?
+  approvedById         String?
+  approvedAt           DateTime?
+  approvalStatus       DocumentApprovalStatus?
+  linkedNcrId          String?
+  linkedAuditId        String?
+  jakimDocumentClass   JakimDocumentClass?
+  isTemplate           Boolean?
 }
 
 model DocumentVersion {
-  id String @id @default(uuid())
-  documentId String?
-  versionNumber String?
-  fileUrl String?
-  filePath String?
-  fileSize Int?
-  mimeType String?
-  uploadedById String?
-  uploadedAt DateTime?
-  versionNote String?
+  id              String    @id @default(uuid())
+  documentId      String?
+  versionNumber   String?
+  fileUrl         String?
+  filePath        String?
+  fileSize        Int?
+  mimeType        String?
+  uploadedById    String?
+  uploadedAt      DateTime?
+  versionNote     String?
   previousFileUrl String?
 }
 
 model Feedbacks {
-  id String @id @default(uuid())
-  userId String?
-  type FeedbackType?
-  module FeedbackModule?
-  mood String?
-  message String?
-  rating String?
-  pageUrl String?
-  browserInfo String?
+  id            String          @id @default(uuid())
+  userId        String?
+  type          FeedbackType?
+  module        FeedbackModule?
+  mood          String?
+  message       String?
+  rating        String?
+  pageUrl       String?
+  browserInfo   String?
   screenshotUrl String?
-  status FeedbackStatus?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  status        FeedbackStatus?
+  createdAt     DateTime?       @default(now())
+  updatedAt     DateTime?       @updatedAt
 }
 
 model Ncrs {
-  id String @id @default(uuid())
-  ncrNumber String?
-  auditId String?
-  title String?
-  description String?
-  severity NCRSeverity?
-  status NCRStatus?
-  identifiedBy String?
-  identifiedAt DateTime?
-  rootCause String?
-  correctiveAction String?
-  preventiveAction String?
-  assignedTo String?
-  assignedAt DateTime?
-  assignedById String?
-  assignmentNote String?
-  dueDate DateTime?
-  resolvedAt DateTime?
-  verifiedBy String?
-  verifiedAt DateTime?
-  closedAt DateTime?
-  evidenceUrl String?
-  organizationId String?
-  archivedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  escalatedAt DateTime?
-  escalatedReason String?
-  supplierId String?
-  verification_photos String?
-  is_recurrence String?
-  recurrence_reason String?
-  jakimReference String?
-  rootCauseCategory String?
-  rootCauseAnalysis String?
+  id                     String       @id @default(uuid())
+  ncrNumber              String?
+  auditId                String?
+  title                  String?
+  description            String?
+  severity               NCRSeverity?
+  status                 NCRStatus?
+  identifiedBy           String?
+  identifiedAt           DateTime?
+  rootCause              String?
+  correctiveAction       String?
+  preventiveAction       String?
+  assignedTo             String?
+  assignedAt             DateTime?
+  assignedById           String?
+  assignmentNote         String?
+  dueDate                DateTime?
+  resolvedAt             DateTime?
+  verifiedBy             String?
+  verifiedAt             DateTime?
+  closedAt               DateTime?
+  evidenceUrl            String?
+  organizationId         String?
+  archivedAt             DateTime?
+  createdAt              DateTime?    @default(now())
+  updatedAt              DateTime?    @updatedAt
+  escalatedAt            DateTime?
+  escalatedReason        String?
+  supplierId             String?
+  verification_photos    String?
+  is_recurrence          String?
+  recurrence_reason      String?
+  jakimReference         String?
+  rootCauseCategory      String?
+  rootCauseAnalysis      String?
   correctiveActionDetail String?
   preventiveActionDetail String?
-  verificationMethod String?
-  evidenceUrls String?
-  escalationHistory String?
-  daysOverdue Int?
-  reminderSentAt DateTime?
-  sertuRecordId String?
-  titleKey String?
-  descriptionKey String?
-  i18nParams String?
+  verificationMethod     String?
+  evidenceUrls           String?
+  escalationHistory      String?
+  daysOverdue            Int?
+  reminderSentAt         DateTime?
+  sertuRecordId          String?
+  titleKey               String?
+  descriptionKey         String?
+  i18nParams             String?
 }
 
 model Organizations {
-  id String @id @default(uuid())
-  name String?
-  slug String?
-  address String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  email String?
-  phone String?
-  logoUrl String?
-  country String?
-  halalExecutiveId String?
-  industry String?
-  siteCount Int?
-  industry_size OrganizationIndustrySize?
-  industryCategory IndustryCategory?
-  compliance_mode ComplianceMode?
-  custom_permissions String?
-  mhmsMode MhmsMode?
-  hasRating HasRating?
-  lastHasReviewDate DateTime?
-  ihcMeetingFrequency Int?
-  jakimScheme JakimScheme?
-  brandEstablishmentCount Int?
-  kitchenCount Int?
-  annualRevenue Float?
-  slaughterPoultryCount Int?
+  id                          String                    @id @default(uuid())
+  name                        String?
+  slug                        String?
+  address                     String?
+  createdAt                   DateTime?                 @default(now())
+  updatedAt                   DateTime?                 @updatedAt
+  email                       String?
+  phone                       String?
+  logoUrl                     String?
+  country                     String?
+  halalExecutiveId            String?
+  industry                    String?
+  siteCount                   Int?
+  industry_size               OrganizationIndustrySize?
+  industryCategory            IndustryCategory?
+  compliance_mode             ComplianceMode?
+  custom_permissions          String?
+  mhmsMode                    MhmsMode?
+  hasRating                   HasRating?
+  lastHasReviewDate           DateTime?
+  ihcMeetingFrequency         Int?
+  jakimScheme                 JakimScheme?
+  brandEstablishmentCount     Int?
+  kitchenCount                Int?
+  annualRevenue               Float?
+  slaughterPoultryCount       Int?
   slaughterSmallRuminantCount Int?
   slaughterLargeRuminantCount Int?
-  parentOrganizationId String?
-  isHeadquarters Boolean?
-  supplierPortalEnabled Boolean?
-  supplierPortalSettings String?
-  active_certificate_count Int?
-  pricingPlan PricingPlan?
-  planStartedAt DateTime?
-  planExpiresAt DateTime?
-  isEarlyAccess Boolean?
-  isDemo Boolean?
-  maxUsers Int?
-  maxSites Int?
-  planConfirmedAt DateTime?
-  billingEmail String?
-  billingCycle String?
-  lockedRate Int?
-  lockedDiscountPct Int?
-  lastComplianceScore Float?
-  registrationNumber String?
-  llmOnboardingUntil DateTime?
-  llmBonusCredit Float?
+  parentOrganizationId        String?
+  isHeadquarters              Boolean?
+  supplierPortalEnabled       Boolean?
+  supplierPortalSettings      String?
+  active_certificate_count    Int?
+  pricingPlan                 PricingPlan?
+  planStartedAt               DateTime?
+  planExpiresAt               DateTime?
+  isEarlyAccess               Boolean?
+  isDemo                      Boolean?
+  maxUsers                    Int?
+  maxSites                    Int?
+  planConfirmedAt             DateTime?
+  billingEmail                String?
+  billingCycle                String?
+  lockedRate                  Int?
+  lockedDiscountPct           Int?
+  lastComplianceScore         Float?
+  registrationNumber          String?
+  llmOnboardingUntil          DateTime?
+  llmBonusCredit              Float?
 }
 
 model Subscription {
-  id String @id @default(uuid())
-  organizationId String?
-  plan PricingPlan?
-  status SubscriptionStatus?
-  billingMethod BillingMethod?
-  billingInterval BillingInterval?
-  trialEndsAt DateTime?
-  trialEndingNotifiedAt DateTime?
-  suspensionNotifiedAt DateTime?
-  closureNotifiedAt DateTime?
-  currentPeriodEnd String?
-  cancelAtPeriodEnd String?
-  stripeCustomerId String?
-  stripeSubscriptionId String?
-  invoiceRef String?
-  invoiceRequestedAt DateTime?
-  requestedPlan PricingPlan?
-  preInvoiceStatus String?
-  preInvoiceBillingMethod BillingMethod?
+  id                        String              @id @default(uuid())
+  organizationId            String?
+  plan                      PricingPlan?
+  status                    SubscriptionStatus?
+  billingMethod             BillingMethod?
+  billingInterval           BillingInterval?
+  trialEndsAt               DateTime?
+  trialEndingNotifiedAt     DateTime?
+  suspensionNotifiedAt      DateTime?
+  closureNotifiedAt         DateTime?
+  currentPeriodEnd          String?
+  cancelAtPeriodEnd         String?
+  stripeCustomerId          String?
+  stripeSubscriptionId      String?
+  invoiceRef                String?
+  invoiceRequestedAt        DateTime?
+  requestedPlan             PricingPlan?
+  preInvoiceStatus          String?
+  preInvoiceBillingMethod   BillingMethod?
   preInvoiceBillingInterval BillingInterval?
-  invoicePendingAlertedAt DateTime?
-  invoiceGraceRemindedAt DateTime?
-  signupPlan PricingPlan?
-  signupInterval String?
-  activatedByUserId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  invoicePendingAlertedAt   DateTime?
+  invoiceGraceRemindedAt    DateTime?
+  signupPlan                PricingPlan?
+  signupInterval            String?
+  activatedByUserId         String?
+  createdAt                 DateTime?           @default(now())
+  updatedAt                 DateTime?           @updatedAt
 }
 
 model StripeWebhookEvent {
-  id String @id @default(uuid())
-  type String?
+  id          String    @id @default(uuid())
+  type        String?
   processedAt DateTime?
-  payload String?
+  payload     String?
 }
 
 model AuthEmailRequest {
-  id String @id @default(uuid())
-  kind AuthEmailRequestKind?
-  email String?
-  tokenHash String?
-  userId String?
-  language String?
-  expiresAt DateTime?
-  consumedAt DateTime?
-  createdAt DateTime? @default(now())
-  ipHash String?
-  sourcePath String?
-  sourceCta String?
-  intendedPlan String?
+  id               String                @id @default(uuid())
+  kind             AuthEmailRequestKind?
+  email            String?
+  tokenHash        String?
+  userId           String?
+  language         String?
+  expiresAt        DateTime?
+  consumedAt       DateTime?
+  createdAt        DateTime?             @default(now())
+  ipHash           String?
+  sourcePath       String?
+  sourceCta        String?
+  intendedPlan     String?
   intendedInterval String?
 }
 
 model CronRun {
-  id String @id @default(uuid())
-  cronName String?
-  startedAt DateTime?
-  completedAt DateTime?
-  success String?
+  id             String    @id @default(uuid())
+  cronName       String?
+  startedAt      DateTime?
+  completedAt    DateTime?
+  success        String?
   itemsProcessed Int?
-  errorCount Int?
-  errorSample String?
-  createdAt DateTime? @default(now())
+  errorCount     Int?
+  errorSample    String?
+  createdAt      DateTime? @default(now())
 }
 
 model StoragePurgeQueue {
-  id String @id @default(uuid())
+  id             String    @id @default(uuid())
   organizationId String?
-  objectPath String?
-  source String?
-  attempts Int?
-  lastAttemptAt DateTime?
-  createdAt DateTime? @default(now())
+  objectPath     String?
+  source         String?
+  attempts       Int?
+  lastAttemptAt  DateTime?
+  createdAt      DateTime? @default(now())
 }
 
 model PolicyInheritance {
-  id String @id @default(uuid())
-  sourceOrgId String?
-  targetOrgId String?
-  entityType String?
-  entityId String?
-  inheritedAt DateTime?
+  id            String    @id @default(uuid())
+  sourceOrgId   String?
+  targetOrgId   String?
+  entityType    String?
+  entityId      String?
+  inheritedAt   DateTime?
   inheritedById String?
-  revokedAt DateTime?
-  revokedById String?
+  revokedAt     DateTime?
+  revokedById   String?
 }
 
 model Suppliers {
-  id String @id @default(uuid())
-  name String?
-  code String?
-  email String?
-  phone String?
-  address String?
-  city String?
-  country String?
-  rating Float?
-  approvalStatus SupplierApprovalStatus?
-  approvalDate DateTime?
-  approvedBy String?
-  approvalRevokedAt DateTime?
-  approvalRevokedBy String?
-  contactName String?
-  contactEmail String?
-  contactPhone String?
-  preferredLocale String?
-  notes String?
-  organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  createdBy String?
-  halalCertified Boolean?
+  id                         String                  @id @default(uuid())
+  name                       String?
+  code                       String?
+  email                      String?
+  phone                      String?
+  address                    String?
+  city                       String?
+  country                    String?
+  rating                     Float?
+  approvalStatus             SupplierApprovalStatus?
+  approvalDate               DateTime?
+  approvedBy                 String?
+  approvalRevokedAt          DateTime?
+  approvalRevokedBy          String?
+  contactName                String?
+  contactEmail               String?
+  contactPhone               String?
+  preferredLocale            String?
+  notes                      String?
+  organizationId             String?
+  createdAt                  DateTime?               @default(now())
+  updatedAt                  DateTime?               @updatedAt
+  createdBy                  String?
+  halalCertified             Boolean?
   halalCertificationRequired Boolean?
-  type SupplierType?
-  approved_ingredients String?
-  risk_score Float?
-  risk_score_calculated_at String?
-  archivedAt DateTime?
-  taxId String?
-  registrationNumber String?
-  originCountry String?
-  website String?
-  jakimSupplierCategory String?
-  isCriticalSupplier Boolean?
-  importSupplier String?
-  importCertificateRef String?
-  myeHalalRegistered Boolean?
-  myeHalalCode String?
-  myeHalalVerifiedAt DateTime?
-  productsCovered String?
-  performanceScore Float?
-  performanceData String?
-  evaluationFrequency String?
-  nextEvaluationDate DateTime?
-  lastEvaluationDate DateTime?
-  isInherited Boolean?
-  inheritedFromOrgId String?
+  type                       SupplierType?
+  approved_ingredients       String?
+  risk_score                 Float?
+  risk_score_calculated_at   String?
+  archivedAt                 DateTime?
+  taxId                      String?
+  registrationNumber         String?
+  originCountry              String?
+  website                    String?
+  jakimSupplierCategory      String?
+  isCriticalSupplier         Boolean?
+  importSupplier             String?
+  importCertificateRef       String?
+  myeHalalRegistered         Boolean?
+  myeHalalCode               String?
+  myeHalalVerifiedAt         DateTime?
+  productsCovered            String?
+  performanceScore           Float?
+  performanceData            String?
+  evaluationFrequency        String?
+  nextEvaluationDate         DateTime?
+  lastEvaluationDate         DateTime?
+  isInherited                Boolean?
+  inheritedFromOrgId         String?
 }
 
 model ReceiptInspection {
-  id String @id @default(uuid())
-  supplierId String?
-  organizationId String?
-  inspectionDate DateTime?
-  inspectedById String?
-  batchReference String?
-  deliveryNoteRef String?
-  productName String?
-  quantityReceived Float?
-  unit String?
-  result String?
-  halalCertValid String?
-  documentationOk String?
+  id                  String    @id @default(uuid())
+  supplierId          String?
+  organizationId      String?
+  inspectionDate      DateTime?
+  inspectedById       String?
+  batchReference      String?
+  deliveryNoteRef     String?
+  productName         String?
+  quantityReceived    Float?
+  unit                String?
+  result              String?
+  halalCertValid      String?
+  documentationOk     String?
   physicalConditionOk String?
-  labelingOk String?
-  sealIntact String?
-  notes String?
-  evidenceUrl String?
-  quarantineRef String?
-  ncrCreated String?
-  linkedNcrId String?
-  rawMaterialId String?
-  stockMovementId String?
-  deletedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  labelingOk          String?
+  sealIntact          String?
+  notes               String?
+  evidenceUrl         String?
+  quarantineRef       String?
+  ncrCreated          String?
+  linkedNcrId         String?
+  rawMaterialId       String?
+  stockMovementId     String?
+  deletedAt           DateTime?
+  createdAt           DateTime? @default(now())
+  updatedAt           DateTime? @updatedAt
 }
 
 model SupplierEvaluation {
-  id String @id @default(uuid())
-  supplierId String?
-  organizationId String?
-  evaluationDate DateTime?
-  evaluatedById String?
-  evaluationPeriod String?
-  halalCertScore Float?
-  ncrScore Float?
-  responseTimeScore Float?
-  documentScore Float?
-  deliveryScore Float?
-  totalScore Float?
-  grade String?
-  evaluationResult String?
-  validUntil String?
-  comments String?
-  actionRequired String?
+  id                 String    @id @default(uuid())
+  supplierId         String?
+  organizationId     String?
+  evaluationDate     DateTime?
+  evaluatedById      String?
+  evaluationPeriod   String?
+  halalCertScore     Float?
+  ncrScore           Float?
+  responseTimeScore  Float?
+  documentScore      Float?
+  deliveryScore      Float?
+  totalScore         Float?
+  grade              String?
+  evaluationResult   String?
+  validUntil         String?
+  comments           String?
+  actionRequired     String?
   nextEvaluationDate DateTime?
-  deletedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  deletedAt          DateTime?
+  createdAt          DateTime? @default(now())
+  updatedAt          DateTime? @updatedAt
 }
 
 model Users {
-  id String @id @default(uuid())
-  email String? @unique
-  name String?
-  organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  isActive Boolean?
-  role UserRole?
-  deletedAt DateTime?
-  firstName String?
-  preferences String?
-  halal_executive_designated_at String?
+  id                               String                @id @default(uuid())
+  email                            String?               @unique
+  name                             String?
+  organizationId                   String?
+  createdAt                        DateTime?             @default(now())
+  updatedAt                        DateTime?             @updatedAt
+  isActive                         Boolean?
+  role                             UserRole?
+  deletedAt                        DateTime?
+  firstName                        String?
+  preferences                      String?
+  halal_executive_designated_at    String?
   halal_executive_designated_by_id String?
-  isHalalExecutive Boolean?
-  department String?
-  anonymizedAt DateTime?
-  erasureRequestedAt DateTime?
+  isHalalExecutive                 Boolean?
+  department                       String?
+  anonymizedAt                     DateTime?
+  erasureRequestedAt               DateTime?
+  azkarCredential                  AzkarCredential?
+  azkarRefreshSessions             AzkarRefreshSession[]
+  azkarTelegramLink                AzkarTelegramLink?
 }
 
 model RawMaterial {
-  id String @id @default(uuid())
-  name String?
-  sku String?
-  description String?
-  category RawMaterialCategory?
-  unit MeasurementUnit?
-  currentStock Float?
-  minStockThreshold Float?
-  reorderPoint Float?
-  isHalalCompliant Boolean?
-  halalStatus RawMaterialHalalStatus?
-  isCritical Boolean?
-  riskLevel RawMaterialRiskLevel?
-  halalCertExpiresAt DateTime?
-  supplierId String?
-  organizationId String?
-  createdById String?
-  lastValidatedById String?
-  lastValidatedAt DateTime?
-  archivedAt DateTime?
-  archivedById String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  certificateId String?
+  id                       String                  @id @default(uuid())
+  name                     String?
+  sku                      String?
+  description              String?
+  category                 RawMaterialCategory?
+  unit                     MeasurementUnit?
+  currentStock             Float?
+  minStockThreshold        Float?
+  reorderPoint             Float?
+  isHalalCompliant         Boolean?
+  halalStatus              RawMaterialHalalStatus?
+  isCritical               Boolean?
+  riskLevel                RawMaterialRiskLevel?
+  halalCertExpiresAt       DateTime?
+  supplierId               String?
+  organizationId           String?
+  createdById              String?
+  lastValidatedById        String?
+  lastValidatedAt          DateTime?
+  archivedAt               DateTime?
+  archivedById             String?
+  createdAt                DateTime?               @default(now())
+  updatedAt                DateTime?               @updatedAt
+  certificateId            String?
   defaultStorageLocationId String?
-  storageLocation String?
-  claimedSupplierName String?
-  claimedCertNumber String?
-  source RawMaterialSource?
-  processedByThirdParty Boolean?
-  isInherited Boolean?
-  inheritedFromOrgId String?
+  storageLocation          String?
+  claimedSupplierName      String?
+  claimedCertNumber        String?
+  source                   RawMaterialSource?
+  processedByThirdParty    Boolean?
+  isInherited              Boolean?
+  inheritedFromOrgId       String?
 }
 
 model StockMovement {
-  id String @id @default(uuid())
-  type StockMovementType?
-  quantity Float?
-  unitPrice Float?
-  totalValue Float?
-  batchNumber String?
-  expiryDate DateTime?
-  reason String?
-  reference String?
-  notes String?
-  rawMaterialId String?
-  supplierId String?
-  organizationId String?
-  performedById String?
-  validatedById String?
-  validatedAt DateTime?
-  createdAt DateTime? @default(now())
-  currency String?
+  id                    String             @id @default(uuid())
+  type                  StockMovementType?
+  quantity              Float?
+  unitPrice             Float?
+  totalValue            Float?
+  batchNumber           String?
+  expiryDate            DateTime?
+  reason                String?
+  reference             String?
+  notes                 String?
+  rawMaterialId         String?
+  supplierId            String?
+  organizationId        String?
+  performedById         String?
+  validatedById         String?
+  validatedAt           DateTime?
+  createdAt             DateTime?          @default(now())
+  currency              String?
   destinationLocationId String?
 }
 
 model InventoryLayer {
-  id String @id @default(uuid())
-  rawMaterialId String?
-  organizationId String?
-  quantityInitial Float?
+  id                String    @id @default(uuid())
+  rawMaterialId     String?
+  organizationId    String?
+  quantityInitial   Float?
   quantityRemaining Float?
-  unitPrice Float?
-  currency String?
-  sourceMovementId String?
-  priceMissing Boolean?
-  isReconciliation Boolean?
-  createdAt DateTime? @default(now())
-  exhaustedAt DateTime?
+  unitPrice         Float?
+  currency          String?
+  sourceMovementId  String?
+  priceMissing      Boolean?
+  isReconciliation  Boolean?
+  createdAt         DateTime? @default(now())
+  exhaustedAt       DateTime?
 }
 
 model RawMaterialImport {
-  id String @id @default(uuid())
-  organizationId String?
-  uploadedById String?
-  sourceFilename String?
-  fileUrl String?
+  id                 String        @id @default(uuid())
+  organizationId     String?
+  uploadedById       String?
+  sourceFilename     String?
+  fileUrl            String?
   sourceProofMissing Boolean?
-  status ImportStatus?
-  columnMapping String?
-  totalRows String?
-  importedRows String?
-  skippedRows String?
-  errorReport String?
-  createdAt DateTime? @default(now())
-  completedAt DateTime?
+  status             ImportStatus?
+  columnMapping      String?
+  totalRows          String?
+  importedRows       String?
+  skippedRows        String?
+  errorReport        String?
+  createdAt          DateTime?     @default(now())
+  completedAt        DateTime?
 }
 
 model Storage_locations {
-  id String @id @default(uuid())
-  name String?
-  type StorageLocationType?
+  id             String               @id @default(uuid())
+  name           String?
+  type           StorageLocationType?
   organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
-  archivedAt DateTime?
+  createdAt      DateTime?            @default(now())
+  updatedAt      DateTime?            @updatedAt
+  archivedAt     DateTime?
 }
 
 model AuditBiannualTracking {
-  id String @id @default(uuid())
+  id             String    @id @default(uuid())
   organizationId String?
-  year Int?
-  audit1Id String?
-  audit1Date DateTime?
-  audit1Status String?
-  audit2Id String?
-  audit2Date DateTime?
-  audit2Status String?
-  isCompliant Boolean?
+  year           Int?
+  audit1Id       String?
+  audit1Date     DateTime?
+  audit1Status   String?
+  audit2Id       String?
+  audit2Date     DateTime?
+  audit2Status   String?
+  isCompliant    Boolean?
   complianceNote String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  createdAt      DateTime? @default(now())
+  updatedAt      DateTime? @updatedAt
 }
 
 model Document_acknowledgements {
-  id String @id @default(uuid())
-  document_id String?
-  user_id String?
-  status DocumentAcknowledgementStatus?
-  due_date String?
-  blocking String?
+  id              String                         @id @default(uuid())
+  document_id     String?
+  user_id         String?
+  status          DocumentAcknowledgementStatus?
+  due_date        String?
+  blocking        String?
   acknowledged_at String?
-  created_at String?
+  created_at      String?
 }
 
 model ProductionBatch {
-  id String @id @default(uuid())
-  batchNumber String?
-  productName String?
-  productSku String?
-  productionDate DateTime?
-  expiryDate DateTime?
-  quantity Float?
-  unit MeasurementUnit?
-  status ProductionStatus?
-  notes String?
-  organizationId String?
-  createdById String?
-  releasedById String?
-  releasedAt DateTime?
-  quarantinedById String?
+  id               String            @id @default(uuid())
+  batchNumber      String?
+  productName      String?
+  productSku       String?
+  productionDate   DateTime?
+  expiryDate       DateTime?
+  quantity         Float?
+  unit             MeasurementUnit?
+  status           ProductionStatus?
+  notes            String?
+  organizationId   String?
+  createdById      String?
+  releasedById     String?
+  releasedAt       DateTime?
+  quarantinedById  String?
   quarantineReason String?
-  archivedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  archivedAt       DateTime?
+  createdAt        DateTime?         @default(now())
+  updatedAt        DateTime?         @updatedAt
 }
 
 model RawMaterialUsage {
-  id String @id @default(uuid())
-  productionBatchId String?
-  rawMaterialId String?
-  stockMovementId String?
-  quantityUsed Float?
-  unit MeasurementUnit?
-  batchNumber String?
-  usedAt DateTime?
-  notes String?
-  organizationId String?
-  halalStatusAtUsage String?
-  certIdAtUsage String?
-  certStatusAtUsage String?
+  id                    String           @id @default(uuid())
+  productionBatchId     String?
+  rawMaterialId         String?
+  stockMovementId       String?
+  quantityUsed          Float?
+  unit                  MeasurementUnit?
+  batchNumber           String?
+  usedAt                DateTime?
+  notes                 String?
+  organizationId        String?
+  halalStatusAtUsage    String?
+  certIdAtUsage         String?
+  certStatusAtUsage     String?
   certExpiresAtSnapshot String?
   supplierStatusAtUsage String?
-  snapshotSource SnapshotSource?
+  snapshotSource        SnapshotSource?
 }
 
 model BatchDistribution {
-  id String @id @default(uuid())
-  productionBatchId String?
-  clientName String?
-  clientCode String?
-  clientEmail String?
-  clientPhone String?
-  clientAddress String?
+  id                  String           @id @default(uuid())
+  productionBatchId   String?
+  clientName          String?
+  clientCode          String?
+  clientEmail         String?
+  clientPhone         String?
+  clientAddress       String?
   quantityDistributed Float?
-  unit MeasurementUnit?
-  distributionDate DateTime?
-  invoiceNumber String?
-  deliveryNoteNumber String?
-  notes String?
-  organizationId String?
-  createdById String?
-  createdAt DateTime? @default(now())
+  unit                MeasurementUnit?
+  distributionDate    DateTime?
+  invoiceNumber       String?
+  deliveryNoteNumber  String?
+  notes               String?
+  organizationId      String?
+  createdById         String?
+  createdAt           DateTime?        @default(now())
 }
 
 model RecallSimulation {
-  id String @id @default(uuid())
-  simulationNumber String?
-  triggerType RecallTriggerType?
-  triggerEntityId String?
-  triggerEntityType String?
-  reason String?
-  simulatedAt DateTime?
-  simulatedById String?
-  executionTimeMs Float?
-  affectedBatchesCount String?
-  affectedClientsCount String?
+  id                    String             @id @default(uuid())
+  simulationNumber      String?
+  triggerType           RecallTriggerType?
+  triggerEntityId       String?
+  triggerEntityType     String?
+  reason                String?
+  simulatedAt           DateTime?
+  simulatedById         String?
+  executionTimeMs       Float?
+  affectedBatchesCount  String?
+  affectedClientsCount  String?
   totalQuantityAffected String?
-  results String?
-  organizationId String?
-  ncrId String?
-  createdAt DateTime? @default(now())
+  results               String?
+  organizationId        String?
+  ncrId                 String?
+  createdAt             DateTime?          @default(now())
 }
 
 model HasManual {
-  id String @id @default(uuid())
-  version String?
-  status HasManualStatus?
-  title String?
-  companyProfile String?
+  id                String           @id @default(uuid())
+  version           String?
+  status            HasManualStatus?
+  title             String?
+  companyProfile    String?
   objectiveAndScope String?
-  effectiveDate DateTime?
-  reviewDate DateTime?
-  preparedById String?
-  verifiedById String?
-  approvedById String?
-  approvedAt DateTime?
-  documentUrl String?
-  notes String?
-  organizationId String?
-  archivedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  effectiveDate     DateTime?
+  reviewDate        DateTime?
+  preparedById      String?
+  verifiedById      String?
+  approvedById      String?
+  approvedAt        DateTime?
+  documentUrl       String?
+  notes             String?
+  organizationId    String?
+  archivedAt        DateTime?
+  createdAt         DateTime?        @default(now())
+  updatedAt         DateTime?        @updatedAt
 }
 
 model IhcsManual {
-  id String @id @default(uuid())
-  version String?
-  status HasManualStatus?
-  title String?
-  companyProfile String?
+  id                String           @id @default(uuid())
+  version           String?
+  status            HasManualStatus?
+  title             String?
+  companyProfile    String?
   objectiveAndScope String?
-  effectiveDate DateTime?
-  reviewDate DateTime?
-  preparedById String?
-  verifiedById String?
-  approvedById String?
-  approvedAt DateTime?
-  documentUrl String?
-  notes String?
-  organizationId String?
-  archivedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  effectiveDate     DateTime?
+  reviewDate        DateTime?
+  preparedById      String?
+  verifiedById      String?
+  approvedById      String?
+  approvedAt        DateTime?
+  documentUrl       String?
+  notes             String?
+  organizationId    String?
+  archivedAt        DateTime?
+  createdAt         DateTime?        @default(now())
+  updatedAt         DateTime?        @updatedAt
 }
 
 model IhcsProcedure {
-  id String @id @default(uuid())
-  kind String?
-  version String?
-  status HasManualStatus?
-  title String?
-  content String?
-  effectiveDate DateTime?
-  reviewDate DateTime?
-  preparedById String?
-  verifiedById String?
-  approvedById String?
-  approvedAt DateTime?
-  documentUrl String?
-  notes String?
+  id             String           @id @default(uuid())
+  kind           String?
+  version        String?
+  status         HasManualStatus?
+  title          String?
+  content        String?
+  effectiveDate  DateTime?
+  reviewDate     DateTime?
+  preparedById   String?
+  verifiedById   String?
+  approvedById   String?
+  approvedAt     DateTime?
+  documentUrl    String?
+  notes          String?
   organizationId String?
-  archivedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  archivedAt     DateTime?
+  createdAt      DateTime?        @default(now())
+  updatedAt      DateTime?        @updatedAt
 }
 
 model HalalPolicy {
-  id String @id @default(uuid())
-  version String?
-  status HasManualStatus?
-  content String?
-  signedById String?
-  signedAt DateTime?
-  createdById String?
-  effectiveDate DateTime?
-  title String?
-  displayedAt DateTime?
+  id                String           @id @default(uuid())
+  version           String?
+  status            HasManualStatus?
+  content           String?
+  signedById        String?
+  signedAt          DateTime?
+  createdById       String?
+  effectiveDate     DateTime?
+  title             String?
+  displayedAt       DateTime?
   disseminationNote String?
-  documentUrl String?
-  organizationId String?
-  archivedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  documentUrl       String?
+  organizationId    String?
+  archivedAt        DateTime?
+  createdAt         DateTime?        @default(now())
+  updatedAt         DateTime?        @updatedAt
 }
 
 model HalalCommitteeMember {
-  id String @id @default(uuid())
-  userId String?
-  role String?
-  designation String?
-  department String?
-  appointmentDate DateTime?
+  id                   String    @id @default(uuid())
+  userId               String?
+  role                 String?
+  designation          String?
+  department           String?
+  appointmentDate      DateTime?
   appointmentLetterUrl String?
-  isMuslim Boolean?
-  isPermanentEmployee Boolean?
-  competencyLevel String?
-  status String?
-  endDate DateTime?
-  endReason String?
-  organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  isMuslim             Boolean?
+  isPermanentEmployee  Boolean?
+  competencyLevel      String?
+  status               String?
+  endDate              DateTime?
+  endReason            String?
+  organizationId       String?
+  createdAt            DateTime? @default(now())
+  updatedAt            DateTime? @updatedAt
 }
 
 model CommitteeMeeting {
-  id String @id @default(uuid())
-  meetingNumber String?
-  date String?
-  location String?
-  agenda String?
-  minutes String?
-  decisions String?
-  attendees String?
-  quorumMet Boolean?
-  minutesUrl String?
-  status String?
-  chairmanId String?
+  id             String    @id @default(uuid())
+  meetingNumber  String?
+  date           String?
+  location       String?
+  agenda         String?
+  minutes        String?
+  decisions      String?
+  attendees      String?
+  quorumMet      Boolean?
+  minutesUrl     String?
+  status         String?
+  chairmanId     String?
   organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  createdAt      DateTime? @default(now())
+  updatedAt      DateTime? @updatedAt
 }
 
 model HalalTraining {
-  id String @id @default(uuid())
-  title String?
-  type String?
-  category String?
-  description String?
-  trainer String?
+  id                  String    @id @default(uuid())
+  title               String?
+  type                String?
+  category            String?
+  description         String?
+  trainer             String?
   trainerOrganization String?
-  isHpbRegistered Boolean?
-  trainingProvider String?
-  isJakimApproved Boolean?
-  jakimApprovalRef String?
-  date String?
-  duration Int?
-  validityYears Int?
-  expiresAt DateTime?
-  location String?
-  materialUrl String?
-  certificateUrl String?
-  status String?
-  organizationId String?
-  createdById String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  isHpbRegistered     Boolean?
+  trainingProvider    String?
+  isJakimApproved     Boolean?
+  jakimApprovalRef    String?
+  date                String?
+  duration            Int?
+  validityYears       Int?
+  expiresAt           DateTime?
+  location            String?
+  materialUrl         String?
+  certificateUrl      String?
+  status              String?
+  organizationId      String?
+  createdById         String?
+  createdAt           DateTime? @default(now())
+  updatedAt           DateTime? @updatedAt
 }
 
 model TrainingRecord {
-  id String @id @default(uuid())
-  trainingId String?
-  userId String?
-  attended Boolean?
-  assessmentScore Float?
-  assessmentPassed String?
-  certificateUrl String?
+  id                String    @id @default(uuid())
+  trainingId        String?
+  userId            String?
+  attended          Boolean?
+  assessmentScore   Float?
+  assessmentPassed  String?
+  certificateUrl    String?
   certificateExpiry String?
-  notes String?
-  organizationId String?
-  createdAt DateTime? @default(now())
-  personnelId String?
+  notes             String?
+  organizationId    String?
+  createdAt         DateTime? @default(now())
+  personnelId       String?
 }
 
 model HalalControlPoint {
-  id String @id @default(uuid())
-  name String?
-  code String?
-  processStage String?
-  halalRisk String?
+  id               String    @id @default(uuid())
+  name             String?
+  code             String?
+  processStage     String?
+  halalRisk        String?
   controlMechanism String?
   controlFrequency String?
-  responsibleRole String?
+  responsibleRole  String?
   correctiveAction String?
   monitoringStatus String?
-  lastCheckedAt DateTime?
-  lastCheckedById String?
-  nextCheckDue String?
-  organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  lastCheckedAt    DateTime?
+  lastCheckedById  String?
+  nextCheckDue     String?
+  organizationId   String?
+  createdAt        DateTime? @default(now())
+  updatedAt        DateTime? @updatedAt
 }
 
 model HcpMonitoringLog {
-  id String @id @default(uuid())
-  hcpId String?
-  checkedAt DateTime?
-  checkedById String?
-  result String?
-  findings String?
+  id               String    @id @default(uuid())
+  hcpId            String?
+  checkedAt        DateTime?
+  checkedById      String?
+  result           String?
+  findings         String?
   correctiveAction String?
-  evidenceUrl String?
-  ncrId String?
-  organizationId String?
+  evidenceUrl      String?
+  ncrId            String?
+  organizationId   String?
 }
 
 model HasReview {
-  id String @id @default(uuid())
-  reviewNumber String?
-  reviewDate DateTime?
-  conductedById String?
+  id               String    @id @default(uuid())
+  reviewNumber     String?
+  reviewDate       DateTime?
+  conductedById    String?
   hasEffectiveness Boolean?
   ihcEffectiveness String?
-  findings String?
-  recommendations String?
-  approvedById String?
-  approvedAt DateTime?
-  status String?
-  reportUrl String?
-  organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  findings         String?
+  recommendations  String?
+  approvedById     String?
+  approvedAt       DateTime?
+  status           String?
+  reportUrl        String?
+  organizationId   String?
+  createdAt        DateTime? @default(now())
+  updatedAt        DateTime? @updatedAt
 }
 
 model SertuRecord {
-  id String @id @default(uuid())
-  incidentDate DateTime?
+  id                String    @id @default(uuid())
+  incidentDate      DateTime?
   contaminationType String?
-  affectedArea String?
-  sertuDate DateTime?
-  washCount String?
-  soilUsedOnWash String?
-  performedById String?
-  supervisedById String?
-  witnessedById String?
-  verifiedById String?
-  verifiedAt DateTime?
-  status String?
-  evidenceUrls String?
-  notes String?
-  reportUrl String?
-  organizationId String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  affectedArea      String?
+  sertuDate         DateTime?
+  washCount         String?
+  soilUsedOnWash    String?
+  performedById     String?
+  supervisedById    String?
+  witnessedById     String?
+  verifiedById      String?
+  verifiedAt        DateTime?
+  status            String?
+  evidenceUrls      String?
+  notes             String?
+  reportUrl         String?
+  organizationId    String?
+  createdAt         DateTime? @default(now())
+  updatedAt         DateTime? @updatedAt
 }
 
 model Help_articles {
-  id String @id @default(uuid())
-  slug String?
-  title String?
-  summary String?
-  content String?
-  titleEn String?
-  summaryEn String?
-  contentEn String?
-  titleMs String?
-  summaryMs String?
-  contentMs String?
-  category String?
-  module String?
-  targetRoles String?
+  id            String    @id @default(uuid())
+  slug          String?
+  title         String?
+  summary       String?
+  content       String?
+  titleEn       String?
+  summaryEn     String?
+  contentEn     String?
+  titleMs       String?
+  summaryMs     String?
+  contentMs     String?
+  category      String?
+  module        String?
+  targetRoles   String?
   mhmsReference String?
-  sortOrder Int?
-  isPublished Boolean?
-  viewCount String?
-  helpfulYes String?
-  helpfulNo String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  sortOrder     Int?
+  isPublished   Boolean?
+  viewCount     String?
+  helpfulYes    String?
+  helpfulNo     String?
+  createdAt     DateTime? @default(now())
+  updatedAt     DateTime? @updatedAt
 }
 
 model Help_article_feedback {
-  id String @id @default(uuid())
+  id        String    @id @default(uuid())
   articleId String?
-  userId String?
-  helpful String?
-  comment String?
+  userId    String?
+  helpful   String?
+  comment   String?
   createdAt DateTime? @default(now())
 }
 
 model User_onboardings {
-  id String @id @default(uuid())
-  userId String?
-  completedSteps String?
-  dismissed Boolean?
+  id                  String    @id @default(uuid())
+  userId              String?
+  completedSteps      String?
+  dismissed           Boolean?
   lastChangelogReadAt DateTime?
-  organizationId String?
+  organizationId      String?
   orgProfileCompleted String?
-  heDesignated String?
-  teamInvited String?
-  firstCertificate String?
-  firstDocument String?
-  firstSupplier String?
-  firstAudit String?
-  dashboardViewed String?
-  ihcsManualCreated String?
-  halalPolicyActive String?
-  rawMaterialsMapped String?
-  firstBatchTraced String?
-  phase1CompletedAt DateTime?
-  fullyCompletedAt DateTime?
-  dismissedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  heDesignated        String?
+  teamInvited         String?
+  firstCertificate    String?
+  firstDocument       String?
+  firstSupplier       String?
+  firstAudit          String?
+  dashboardViewed     String?
+  ihcsManualCreated   String?
+  halalPolicyActive   String?
+  rawMaterialsMapped  String?
+  firstBatchTraced    String?
+  phase1CompletedAt   DateTime?
+  fullyCompletedAt    DateTime?
+  dismissedAt         DateTime?
+  createdAt           DateTime? @default(now())
+  updatedAt           DateTime? @updatedAt
 }
 
 model Support_tickets {
-  id String @id @default(uuid())
-  ticketNumber String?
-  subject String?
-  description String?
-  category String?
-  priority String?
-  status String?
-  module String?
-  screenshotUrl String?
-  browserInfo String?
-  pageUrl String?
-  userId String?
+  id             String    @id @default(uuid())
+  ticketNumber   String?
+  subject        String?
+  description    String?
+  category       String?
+  priority       String?
+  status         String?
+  module         String?
+  screenshotUrl  String?
+  browserInfo    String?
+  pageUrl        String?
+  userId         String?
   organizationId String?
-  resolvedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  resolvedAt     DateTime?
+  createdAt      DateTime? @default(now())
+  updatedAt      DateTime? @updatedAt
 }
 
 model Personnel {
-  id String @id @default(uuid())
-  employeeId String?
-  fullName String?
-  email String?
-  department String?
-  position String?
-  employmentType String?
-  startDate DateTime?
-  endDate DateTime?
-  isMuslim Boolean?
-  isMalaysianCitizen Boolean?
-  isSlaughterer Boolean?
-  isHalalInspector Boolean?
-  tauliahNumber String?
-  tauliahExpiresAt DateTime?
-  halalRole String?
-  halalQualification String?
-  heExpiresAt DateTime?
+  id                  String    @id @default(uuid())
+  employeeId          String?
+  fullName            String?
+  email               String?
+  department          String?
+  position            String?
+  employmentType      String?
+  startDate           DateTime?
+  endDate             DateTime?
+  isMuslim            Boolean?
+  isMalaysianCitizen  Boolean?
+  isSlaughterer       Boolean?
+  isHalalInspector    Boolean?
+  tauliahNumber       String?
+  tauliahExpiresAt    DateTime?
+  halalRole           String?
+  halalQualification  String?
+  heExpiresAt         DateTime?
   heCertificateNumber String?
-  status String?
-  photoUrl String?
-  notes String?
-  organizationId String?
-  userId String?
-  createdById String?
-  deletedAt DateTime?
-  anonymizedAt DateTime?
-  erasureRequestedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  status              String?
+  photoUrl            String?
+  notes               String?
+  organizationId      String?
+  userId              String?
+  createdById         String?
+  deletedAt           DateTime?
+  anonymizedAt        DateTime?
+  erasureRequestedAt  DateTime?
+  createdAt           DateTime? @default(now())
+  updatedAt           DateTime? @updatedAt
 }
 
 model TrainingPlan {
-  id String @id @default(uuid())
-  year Int?
-  title String?
-  status String?
-  approvedBy String?
-  approvedAt DateTime?
-  version String?
-  notes String?
+  id             String    @id @default(uuid())
+  year           Int?
+  title          String?
+  status         String?
+  approvedBy     String?
+  approvedAt     DateTime?
+  version        String?
+  notes          String?
   organizationId String?
-  createdById String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  createdById    String?
+  createdAt      DateTime? @default(now())
+  updatedAt      DateTime? @updatedAt
 }
 
 model TrainingPlanItem {
-  id String @id @default(uuid())
-  trainingPlanId String?
-  trainingId String?
-  targetRole String?
-  targetDepartment String?
-  scheduledMonth String?
-  frequency String?
+  id                     String    @id @default(uuid())
+  trainingPlanId         String?
+  trainingId             String?
+  targetRole             String?
+  targetDepartment       String?
+  scheduledMonth         String?
+  frequency              String?
   targetParticipantCount Int?
-  completedCount Int?
-  isCompleted Boolean?
-  notes String?
-  organizationId String?
-  createdAt DateTime? @default(now())
+  completedCount         Int?
+  isCompleted            Boolean?
+  notes                  String?
+  organizationId         String?
+  createdAt              DateTime? @default(now())
 }
 
 model PersonnelDocument {
-  id String @id @default(uuid())
-  personnelId String?
-  documentId String?
+  id             String    @id @default(uuid())
+  personnelId    String?
+  documentId     String?
   organizationId String?
-  linkedAt DateTime?
-  linkedById String?
+  linkedAt       DateTime?
+  linkedById     String?
 }
 
 model OrganizationRoleAssignment {
-  id String @id @default(uuid())
+  id             String    @id @default(uuid())
   organizationId String?
-  role String?
-  primaryUserId String?
-  deputyUserId String?
-  effectiveFrom String?
-  effectiveTo String?
-  createdAt DateTime? @default(now())
-  createdById String?
+  role           String?
+  primaryUserId  String?
+  deputyUserId   String?
+  effectiveFrom  String?
+  effectiveTo    String?
+  createdAt      DateTime? @default(now())
+  createdById    String?
 }
 
 model SignatureWorkflowTemplate {
-  id String @id @default(uuid())
+  id           String    @id @default(uuid())
   documentType String?
-  regime MhmsMode?
-  isActive Boolean?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  regime       MhmsMode?
+  isActive     Boolean?
+  createdAt    DateTime? @default(now())
+  updatedAt    DateTime? @updatedAt
 }
 
 model SignatureStepTemplate {
-  id String @id @default(uuid())
-  templateId String?
-  order Int?
+  id           String   @id @default(uuid())
+  templateId   String?
+  order        Int?
   requiredRole String?
-  signerType String?
-  mode String?
-  quorum Int?
-  required Boolean?
-  slaDays Int?
+  signerType   String?
+  mode         String?
+  quorum       Int?
+  required     Boolean?
+  slaDays      Int?
 }
 
 model DocumentSignatureWorkflow {
-  id String @id @default(uuid())
-  organizationId String?
-  documentType String?
-  documentId String?
-  frozenPdfBlobRef String?
-  documentHash String?
-  documentVersion String?
-  status String?
-  currentStepOrder String?
-  createdById String?
-  createdAt DateTime? @default(now())
-  completedAt DateTime?
-  voidReason String?
-  verificationId String?
-  regime MhmsMode?
+  id                     String    @id @default(uuid())
+  organizationId         String?
+  documentType           String?
+  documentId             String?
+  frozenPdfBlobRef       String?
+  documentHash           String?
+  documentVersion        String?
+  status                 String?
+  currentStepOrder       String?
+  createdById            String?
+  createdAt              DateTime? @default(now())
+  completedAt            DateTime?
+  voidReason             String?
+  verificationId         String?
+  regime                 MhmsMode?
   frozenSignedPdfBlobRef String?
-  signedDocumentHash String?
-  documentLocale String?
+  signedDocumentHash     String?
+  documentLocale         String?
 }
 
 model SignatureStep {
-  id String @id @default(uuid())
-  workflowId String?
-  order Int?
-  requiredRole String?
-  signerType String?
-  mode String?
-  quorum Int?
-  required Boolean?
-  status String?
+  id             String   @id @default(uuid())
+  workflowId     String?
+  order          Int?
+  requiredRole   String?
+  signerType     String?
+  mode           String?
+  quorum         Int?
+  required       Boolean?
+  status         String?
   assignedUserId String?
-  deputyUserId String?
-  signedCount String?
+  deputyUserId   String?
+  signedCount    String?
 }
 
 model SignatureEvent {
-  id String @id @default(uuid())
-  stepId String?
-  workflowId String?
-  signerUserId String?
-  signerRole String?
-  isDelegate Boolean?
+  id                    String   @id @default(uuid())
+  stepId                String?
+  workflowId            String?
+  signerUserId          String?
+  signerRole            String?
+  isDelegate            Boolean?
   documentHashAtSigning String?
-  timestamp String?
-  levelOfAssurance String?
-  method String?
-  ipAddress String?
-  userAgent String?
-  consentAccepted String?
-  consentTextVersion String?
-  declined String?
-  declineReason String?
-  selfValidated String?
+  timestamp             String?
+  levelOfAssurance      String?
+  method                String?
+  ipAddress             String?
+  userAgent             String?
+  consentAccepted       String?
+  consentTextVersion    String?
+  declined              String?
+  declineReason         String?
+  selfValidated         String?
 }
 
 model Product {
-  id String @id @default(uuid())
-  name String?
-  code String?
-  description String?
+  id             String    @id @default(uuid())
+  name           String?
+  code           String?
+  description    String?
   organizationId String?
-  halalRollup String?
-  archivedAt DateTime?
-  archivedById String?
-  createdById String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  halalRollup    String?
+  archivedAt     DateTime?
+  archivedById   String?
+  createdById    String?
+  createdAt      DateTime? @default(now())
+  updatedAt      DateTime? @updatedAt
 }
 
 model ProductRawMaterial {
-  id String @id @default(uuid())
-  productId String?
-  rawMaterialId String?
-  ramuanStatus String?
+  id             String    @id @default(uuid())
+  productId      String?
+  rawMaterialId  String?
+  ramuanStatus   String?
   organizationId String?
-  createdAt DateTime? @default(now())
+  createdAt      DateTime? @default(now())
 }
 
 model CertificateProduct {
-  id String @id @default(uuid())
-  certificateId String?
-  productId String?
+  id             String    @id @default(uuid())
+  certificateId  String?
+  productId      String?
   organizationId String?
-  createdAt DateTime? @default(now())
+  createdAt      DateTime? @default(now())
 }
 
 model ComplianceScoreSnapshot {
-  id String @id @default(uuid())
+  id             String    @id @default(uuid())
   organizationId String?
-  capturedFor String?
-  score Int?
-  rawScore String?
-  grade String?
-  cappedBy String?
-  pillars String?
+  capturedFor    String?
+  score          Int?
+  rawScore       String?
+  grade          String?
+  cappedBy       String?
+  pillars        String?
   snapshotSource String?
-  createdAt DateTime? @default(now())
+  createdAt      DateTime? @default(now())
 }
 
 model SupplierDocumentRequest {
-  id String @id @default(uuid())
-  organizationId String?
-  supplierId String?
-  requestedById String?
-  batchId String?
-  previousId String?
+  id                  String    @id @default(uuid())
+  organizationId      String?
+  supplierId          String?
+  requestedById       String?
+  batchId             String?
+  previousId          String?
   renewsCertificateId String?
-  type String?
-  status String?
-  recipientEmail String?
-  recipientName String?
-  locale String?
-  message String?
-  dueDate DateTime?
-  expiresAt DateTime?
-  sentAt DateTime?
-  firstOpenedAt DateTime?
-  submittedAt DateTime?
-  closedAt DateTime?
-  reminderCount String?
-  lastReminderAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  type                String?
+  status              String?
+  recipientEmail      String?
+  recipientName       String?
+  locale              String?
+  message             String?
+  dueDate             DateTime?
+  expiresAt           DateTime?
+  sentAt              DateTime?
+  firstOpenedAt       DateTime?
+  submittedAt         DateTime?
+  closedAt            DateTime?
+  reminderCount       String?
+  lastReminderAt      DateTime?
+  createdAt           DateTime? @default(now())
+  updatedAt           DateTime? @updatedAt
 }
 
 model SupplierRequestRawMaterial {
-  requestId String
+  requestId     String
   rawMaterialId String
+
   @@id([requestId, rawMaterialId])
 }
 
 model SupplierPortalToken {
-  id String @id @default(uuid())
-  requestId String?
-  tokenHash String?
-  expiresAt DateTime?
-  revokedAt DateTime?
+  id         String    @id @default(uuid())
+  requestId  String?
+  tokenHash  String?
+  expiresAt  DateTime?
+  revokedAt  DateTime?
   lastUsedAt DateTime?
-  createdAt DateTime? @default(now())
+  createdAt  DateTime? @default(now())
 }
 
 model SupplierSubmission {
-  id String @id @default(uuid())
-  organizationId String?
-  requestId String?
-  kind String?
-  status String?
-  certificateNumber String?
-  issuingBodyId String?
-  issuingBodyFreeText String?
-  issuedAt DateTime?
-  expiresAt DateTime?
-  coveredRawMaterialIds String?
-  originalManufacturer String?
-  submitterName String?
-  submitterEmail String?
-  declarationAcceptedAt DateTime?
-  ipHash String?
-  userAgent String?
-  rejectionReason String?
-  reviewedById String?
-  reviewedAt DateTime?
-  createdCertificateId String?
-  warnings String?
-  feedbackScore String?
-  feedbackAt DateTime?
+  id                     String    @id @default(uuid())
+  organizationId         String?
+  requestId              String?
+  kind                   String?
+  status                 String?
+  certificateNumber      String?
+  issuingBodyId          String?
+  issuingBodyFreeText    String?
+  issuedAt               DateTime?
+  expiresAt              DateTime?
+  coveredRawMaterialIds  String?
+  originalManufacturer   String?
+  submitterName          String?
+  submitterEmail         String?
+  declarationAcceptedAt  DateTime?
+  ipHash                 String?
+  userAgent              String?
+  rejectionReason        String?
+  reviewedById           String?
+  reviewedAt             DateTime?
+  createdCertificateId   String?
+  warnings               String?
+  feedbackScore          String?
+  feedbackAt             DateTime?
   extractionModelVersion String?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  createdAt              DateTime? @default(now())
+  updatedAt              DateTime? @updatedAt
 }
 
 model SupplierSubmissionFile {
-  id String @id @default(uuid())
+  id           String    @id @default(uuid())
   submissionId String?
-  storagePath String?
-  fileType String?
-  mimeType String?
-  sizeBytes Int?
-  sha256 String?
-  scanStatus String?
-  documentId String?
-  purgedAt DateTime?
-  createdAt DateTime? @default(now())
+  storagePath  String?
+  fileType     String?
+  mimeType     String?
+  sizeBytes    Int?
+  sha256       String?
+  scanStatus   String?
+  documentId   String?
+  purgedAt     DateTime?
+  createdAt    DateTime? @default(now())
 }
 
 model HalalCertificationBody {
-  id String @id @default(uuid())
-  name String?
-  acronym String?
-  country String?
-  aliases String?
+  id                String    @id @default(uuid())
+  name              String?
+  acronym           String?
+  country           String?
+  aliases           String?
   recognizedByJakim String?
-  scopes String?
-  sourceUrl String?
-  lastVerifiedAt DateTime?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  scopes            String?
+  sourceUrl         String?
+  lastVerifiedAt    DateTime?
+  createdAt         DateTime? @default(now())
+  updatedAt         DateTime? @updatedAt
 }
 
 model ImportBatch {
-  id String @id @default(uuid())
+  id             String             @id @default(uuid())
   organizationId String?
-  source RawMaterialSource?
-  status ImportStatus?
-  createdById String?
+  source         RawMaterialSource?
+  status         ImportStatus?
+  createdById    String?
   inboundEmailId String?
-  label String?
-  createdAt DateTime? @default(now())
-  completedAt DateTime?
+  label          String?
+  createdAt      DateTime?          @default(now())
+  completedAt    DateTime?
 }
 
 model ImportItem {
-  id String @id @default(uuid())
-  batchId String?
-  organizationId String?
-  status ImportItemStatus?
-  storagePath String?
-  sourceDocumentId String?
-  spreadsheetRow Int?
-  fileHash String?
-  mimeType String?
-  pageFrom Int?
-  pageTo Int?
-  target ImportTarget?
-  method ExtractionMethod?
-  templateId String?
-  extractedData String?
-  fieldConfidence String?
-  fieldProvenance String?
-  warnings String?
-  matchedSupplierId String?
-  matchCandidates String?
-  createdCertificateId String?
-  confirmedById String?
-  confirmedAt DateTime?
-  attempts Int?
-  lockedUntil String?
-  errorCode String?
-  reviewReason String?
-  llmModel String?
-  llmTokensIn Int?
-  llmTokensOut Int?
-  pdfMetadata String?
-  siteId String?
+  id                     String            @id @default(uuid())
+  batchId                String?
+  organizationId         String?
+  status                 ImportItemStatus?
+  storagePath            String?
+  sourceDocumentId       String?
+  spreadsheetRow         Int?
+  fileHash               String?
+  mimeType               String?
+  pageFrom               Int?
+  pageTo                 Int?
+  target                 ImportTarget?
+  method                 ExtractionMethod?
+  templateId             String?
+  extractedData          String?
+  fieldConfidence        String?
+  fieldProvenance        String?
+  warnings               String?
+  matchedSupplierId      String?
+  matchCandidates        String?
+  createdCertificateId   String?
+  confirmedById          String?
+  confirmedAt            DateTime?
+  attempts               Int?
+  lockedUntil            String?
+  errorCode              String?
+  reviewReason           String?
+  llmModel               String?
+  llmTokensIn            Int?
+  llmTokensOut           Int?
+  pdfMetadata            String?
+  siteId                 String?
   deliveredViaSupplierId String?
-  isRepacker Boolean?
-  sourcePurgedAt Boolean?
-  createdAt DateTime? @default(now())
-  updatedAt DateTime? @updatedAt
+  isRepacker             Boolean?
+  sourcePurgedAt         Boolean?
+  createdAt              DateTime?         @default(now())
+  updatedAt              DateTime?         @updatedAt
 }
 
 model ExtractionUsage {
   organizationId String
-  month Int
-  llmDocs Int?
-  tokensIn Int?
-  tokensOut Int?
+  month          Int
+  llmDocs        Int?
+  tokensIn       Int?
+  tokensOut      Int?
+
   @@id([organizationId, month])
 }
 
 model InboundAddress {
-  id String @id @default(uuid())
+  id             String    @id @default(uuid())
   organizationId String?
-  localPart String?
+  localPart      String?
   allowedSenders String?
-  createdAt DateTime? @default(now())
-  rotatedAt DateTime?
+  createdAt      DateTime? @default(now())
+  rotatedAt      DateTime?
 }
 
 model TemplateMissLog {
-  id String @id @default(uuid())
+  id          String    @id @default(uuid())
   issuerLabel String?
-  country String?
-  count Int?
-  lastSeenAt DateTime?
+  country     String?
+  count       Int?
+  lastSeenAt  DateTime?
+}
+
+// Application workflow, authentication and quota persistence.
+model AzkarAiEvaluationEventV1 {
+  id               String @id
+  provider         String
+  model            String
+  fixture          String
+  status           String
+  elapsedMs        Int
+  promptTokens     Int?
+  completionTokens Int?
+  createdAt        String
+}
+
+model AzkarAiQuotaV1 {
+  bucket String
+  window Int
+  amount Int
+
+  @@id([bucket, window])
+}
+
+model AzkarAiUsage {
+  organizationId String
+  userId         String
+  minute         Int
+  count          Int
+
+  @@id([organizationId, userId, minute])
+}
+
+model AzkarAuthLimit {
+  key    String @id
+  bucket BigInt
+  count  Int
+}
+
+model AzkarClauseReview {
+  id            String @id
+  org           String
+  requirementId String
+  sourceId      String
+  sha256        String
+  locator       String
+  excerptHash   String
+  version       String
+  note          String
+  status        String
+  reviewerId    String
+  createdAt     String
+
+  @@index([org, requirementId, createdAt], map: "AzkarClauseReview_scope")
+}
+
+model AzkarControlledDocument {
+  id         String                           @id
+  org        String
+  ownerId    String
+  reviewerId String
+  scope      String
+  templateId String
+  state      String
+  revision   Int
+  version    Int
+  payload    String
+  updatedAt  String
+  versions   AzkarControlledDocumentVersion[]
+
+  @@index([org, ownerId, reviewerId], map: "AzkarControlledDocument_scope")
+}
+
+model AzkarControlledDocumentVersion {
+  docId     String
+  version   Int
+  revision  Int
+  state     String
+  payload   String
+  actorId   String
+  note      String
+  createdAt String
+  document  AzkarControlledDocument @relation(fields: [docId], references: [id], onDelete: Cascade)
+
+  @@id([docId, version])
+}
+
+model AzkarConversation {
+  id        String                  @id
+  org       String
+  userId    String
+  title     String
+  createdAt String
+  updatedAt String
+  expiresAt String
+  revision  Int
+  turns     AzkarConversationTurn[]
+
+  @@index([org, userId, expiresAt], map: "AzkarConversation_scope")
+}
+
+model AzkarConversationTurn {
+  id        String            @id
+  threadId  String
+  org       String
+  userId    String
+  persona   String
+  question  String
+  result    String
+  createdAt String
+  sequence  Int
+  thread    AzkarConversation @relation(fields: [threadId], references: [id], onDelete: Cascade)
+
+  @@unique([threadId, sequence])
+  @@index([org, userId, threadId], map: "AzkarConversationTurn_scope")
+}
+
+model AzkarCourseExam {
+  id        String @id
+  org       String
+  userId    String
+  courseId  String
+  version   String
+  sha256    String
+  score     Int
+  passed    Int
+  result    String
+  createdAt String
+}
+
+model AzkarCoursePractical {
+  id         String @id
+  org        String
+  learnerId  String
+  reviewerId String
+  courseId   String
+  version    String
+  sha256     String
+  documentId String
+  note       String
+  state      String
+  marks      String
+  reviewNote String
+  createdAt  String
+  updatedAt  String
+}
+
+model AzkarCredential {
+  userId       String @id
+  passwordHash String
+  updatedAt    String
+  user         Users  @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AzkarEvidenceReview {
+  id          String                     @id
+  org         String
+  ownerId     String
+  reviewerId  String
+  scope       String
+  revision    Int
+  fingerprint String
+  payload     String
+  decisions   String
+  version     Int
+  createdAt   String
+  updatedAt   String
+  events      AzkarEvidenceReviewEvent[]
+
+  @@unique([org, ownerId, scope, fingerprint, reviewerId])
+  @@index([org, ownerId, reviewerId, scope], map: "AzkarEvidenceReview_scope")
+}
+
+model AzkarEvidenceReviewEvent {
+  id            String              @id
+  org           String
+  reviewId      String
+  actorId       String
+  requirementId String
+  status        String
+  note          String
+  createdAt     String
+  review        AzkarEvidenceReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+}
+
+model AzkarInstitutionalProfile {
+  organizationId   String @id
+  operatingCountry String
+  targetMarket     String
+  pathway          String
+  recordedAt       String
+}
+
+model AzkarLearningProgress {
+  organizationId String
+  userId         String
+  courseId       String
+  unitId         String
+  completedAt    String
+
+  @@id([organizationId, userId, courseId, unitId])
+}
+
+model AzkarNotificationRead {
+  org    String
+  userId String
+  id     String
+  readAt String
+
+  @@id([org, userId, id])
+}
+
+model AzkarPersonalRecurrence {
+  taskId         String    @id
+  organizationId String
+  userId         String
+  cadence        String
+  anchorDay      Int
+  nextTaskId     String?
+  task           AzkarTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+}
+
+model AzkarPracticePreview {
+  org         String
+  userId      String
+  attemptId   String
+  lessonId    String
+  version     String
+  path        String
+  result      String
+  completedAt String
+
+  @@id([org, userId, attemptId])
+}
+
+model AzkarPublicLookupUsage {
+  organizationId String
+  userId         String
+  minute         Int
+  count          Int
+
+  @@id([organizationId, userId, minute])
+}
+
+model AzkarPublicProviderUsage {
+  provider String
+  minute   Int
+  count    Int
+
+  @@id([provider, minute])
+}
+
+model AzkarRefreshSession {
+  id        String  @id
+  userId    String
+  tokenHash String
+  issuedAt  String
+  expiresAt String
+  revokedAt String?
+  rotatedTo String?
+  user      Users   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([tokenHash], map: "AzkarRefreshSession_tokenHash_key")
+  @@index([userId], map: "AzkarRefreshSession_userId_idx")
+}
+
+model AzkarSimulation {
+  id             String @id
+  organizationId String
+  userId         String
+  kind           String
+  scheme         String
+  track          String
+  level          String
+  title          String
+  responses      String
+  status         String
+  revision       Int
+  createdAt      String
+  updatedAt      String
+
+  @@index([organizationId, userId], map: "AzkarSimulation_scope")
+}
+
+model AzkarSourceReview {
+  id            String                      @id
+  org           String
+  sourceId      String
+  sha256        String
+  status        String
+  version       String
+  effectiveDate String
+  scope         String
+  note          String
+  reviewerId    String
+  createdAt     String
+  authorization AzkarStandardAuthorization?
+
+  @@index([org, sourceId, createdAt], map: "AzkarSourceReview_org")
+}
+
+model AzkarStandardAuthorization {
+  reviewId    String            @id
+  org         String
+  sourceId    String
+  sha256      String
+  licenseNote String
+  review      AzkarSourceReview @relation(fields: [reviewId], references: [id], onDelete: Cascade)
+}
+
+model AzkarTask {
+  id             String                   @id
+  organizationId String
+  userId         String
+  title          String
+  dueDate        String
+  priority       String
+  status         String
+  createdAt      String
+  recurrence     AzkarPersonalRecurrence?
+
+  @@index([organizationId, userId], map: "AzkarTask_scope")
+}
+
+model AzkarTeamEvent {
+  id        String        @id
+  org       String
+  taskId    String
+  actorId   String
+  action    String
+  note      String
+  createdAt String
+  task      AzkarTeamTask @relation(fields: [taskId], references: [id], onDelete: Cascade)
+
+  @@index([org, taskId], map: "AzkarTeamEvent_task")
+}
+
+model AzkarTeamTask {
+  id           String           @id
+  org          String
+  title        String
+  category     String
+  ownerId      String
+  createdBy    String
+  reviewerId   String
+  priority     String
+  dueDate      String
+  dependencyId String
+  status       String
+  revision     Int
+  evidenceId   String
+  evidenceNote String
+  reviewNote   String
+  createdAt    String
+  updatedAt    String
+  events       AzkarTeamEvent[]
+
+  @@index([org, ownerId, reviewerId], map: "AzkarTeamTask_scope")
+}
+
+model PreparationCase {
+  id             String @id
+  organizationId String
+  userId         String
+  mode           String
+  title          String
+  createdAt      String
+
+  @@index([organizationId, userId, mode], map: "PreparationCase_scope")
+}
+
+model PreparationEvidence {
+  id             String @id
+  organizationId String
+  userId         String
+  mode           String
+  requirementId  String
+  name           String
+  mime           String
+  size           Int
+  sha256         String
+  createdAt      String
+  content        Bytes
+
+  @@index([organizationId, userId, mode], map: "PreparationEvidence_scope")
+}
+
+model PreparationHistory {
+  organizationId String
+  userId         String
+  mode           String
+  revision       Int
+  payload        String
+  updatedAt      String
+
+  @@id([organizationId, userId, mode, revision])
+}
+
+model PreparationWorkspace {
+  organizationId String
+  userId         String
+  mode           String
+  payload        String
+  revision       Int    @default(0)
+  updatedAt      String
+
+  @@id([organizationId, userId, mode])
+}
+
+model AzkarTelegramChallenge {
+  digest    String @id
+  chatId    String @unique
+  expiresAt String
+}
+
+model AzkarTelegramLink {
+  chatId         String @id
+  userId         String @unique
+  organizationId String
+  linkedAt       String
+  user           Users  @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

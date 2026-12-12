@@ -72,7 +72,9 @@ export function ResourceDetailPage({
   const recordId = String(row.id ?? "");
   const editPath = route.editPath?.replace(":id", recordId);
   const archivePermission = RESOURCE_PERMISSIONS[resource.key]?.archive;
-  const canArchive = Boolean(resource.softDeleteField && archivePermission && can(role, archivePermission));
+  const canArchive = Boolean(
+    resource.softDeleteField && archivePermission && can(role, archivePermission),
+  );
 
   const fieldNames = new Set(resource.fields.map((field) => field.name));
   const extraColumns = resource.columns.filter((column) => !fieldNames.has(column.name));

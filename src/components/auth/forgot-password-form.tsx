@@ -2,7 +2,16 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Alert, Button, Card, CardContent, CardHeader, CardTitle, Input, Label } from "@/components/ui/primitives";
+import {
+  Alert,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+} from "@/components/ui/primitives";
 
 export function ForgotPasswordForm() {
   const [sent, setSent] = useState(false);

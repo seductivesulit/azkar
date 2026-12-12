@@ -3,7 +3,16 @@
 import { useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Alert, Button, Card, CardContent, CardHeader, CardTitle, Input, Label } from "@/components/ui/primitives";
+import {
+  Alert,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  Input,
+  Label,
+} from "@/components/ui/primitives";
 
 export function ResetPasswordForm() {
   const searchParams = useSearchParams();
@@ -43,7 +52,10 @@ export function ResetPasswordForm() {
         </CardHeader>
         <CardContent>
           <Alert tone="success">Your password has been changed. You can sign in now.</Alert>
-          <Link href="/login" className="mt-6 inline-block text-sm font-medium text-tq-ink hover:underline">
+          <Link
+            href="/login"
+            className="mt-6 inline-block text-sm font-medium text-tq-ink hover:underline"
+          >
             Go to sign in
           </Link>
         </CardContent>

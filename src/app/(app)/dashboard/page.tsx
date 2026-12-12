@@ -18,5 +18,7 @@ export default async function DashboardPage() {
     cookies(),
   ]);
 
-  return <DashboardView data={data} locale={resolveLocale(cookieStore.get("taqyid-locale")?.value)} />;
+  return (
+    <DashboardView data={data} locale={resolveLocale(cookieStore.get("azkar-locale")?.value)} />
+  );
 }

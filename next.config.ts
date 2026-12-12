@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 /**
- * Security headers replicate the baseline observed on app.taqyid.cloud.
+ * AZKAR security response headers.
  * The Content-Security-Policy is nonce-based and therefore generated per
  * request in src/proxy.ts, which also forwards it on the request headers so
  * Next.js can attach the nonce to its own scripts and styles.

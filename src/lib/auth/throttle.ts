@@ -1,2 +1,15 @@
-import {prisma} from "@/lib/db";import {hashToken} from "./password";
-export async function permitAuthAttempt(scope:string,identity:string,limit:number,windowMs=900000){const now=Date.now(),bucket=Math.floor(now/windowMs)*windowMs,key=hashToken(scope+":"+identity);await prisma.$executeRaw`CREATE TABLE IF NOT EXISTS "AzkarAuthLimit" ("key" TEXT PRIMARY KEY,"bucket" BIGINT NOT NULL,"count" INTEGER NOT NULL)`;const n=await prisma.$executeRaw`INSERT INTO "AzkarAuthLimit" ("key","bucket","count") VALUES (${key},${bucket},1) ON CONFLICT("key") DO UPDATE SET "count"=CASE WHEN "AzkarAuthLimit"."bucket"=excluded."bucket" THEN "AzkarAuthLimit"."count"+1 ELSE 1 END,"bucket"=excluded."bucket" WHERE "AzkarAuthLimit"."bucket"<>excluded."bucket" OR "AzkarAuthLimit"."count"<${limit}`;return n===1;}
+import { prisma } from "@/lib/db";
+import { hashToken } from "./password";
+export async function permitAuthAttempt(
+  scope: string,
+  identity: string,
+  limit: number,
+  windowMs = 900000,
+) {
+  const now = Date.now(),
+    bucket = Math.floor(now / windowMs) * windowMs,
+    key = hashToken(scope + ":" + identity);
+  const n =
+    await prisma.$executeRaw`INSERT INTO "AzkarAuthLimit" ("key","bucket","count") VALUES (${key},${bucket},1) ON CONFLICT("key") DO UPDATE SET "count"=CASE WHEN "AzkarAuthLimit"."bucket"=excluded."bucket" THEN "AzkarAuthLimit"."count"+1 ELSE 1 END,"bucket"=excluded."bucket" WHERE "AzkarAuthLimit"."bucket"<>excluded."bucket" OR "AzkarAuthLimit"."count"<${limit}`;
+  return n === 1;
+}

@@ -54,7 +54,7 @@ export function deriveEffectiveRegime(input: RegimeInput): EffectiveRegime {
 
 export function ihcsRequirementKeys(
   scheme: string | null | undefined,
-  category: string | null | undefined
+  category: string | null | undefined,
 ): string[] {
   const keys = ["ihcs_manual", "halal_policy"];
   if (scheme && LOGISTICS_SCHEMES.has(scheme)) {
@@ -72,7 +72,7 @@ export function ihcsRequirementKeys(
 export function requirementKeysForRegime(
   regime: EffectiveRegime,
   scheme?: string | null,
-  category?: string | null
+  category?: string | null,
 ): string[] {
   if (regime === "IHCS") return ihcsRequirementKeys(scheme, category);
   return [...HAS_REQUIREMENT_KEYS];
@@ -82,26 +82,19 @@ export function isRequirementApplicable(
   regime: EffectiveRegime,
   requirementKey: string,
   scheme?: string | null,
-  category?: string | null
+  category?: string | null,
 ): boolean {
   return requirementKeysForRegime(regime, scheme, category).includes(requirementKey);
 }
 
-export function requiresHcp(
-  regime: EffectiveRegime,
-  scheme?: string | null
-): boolean {
+export function requiresHcp(regime: EffectiveRegime, scheme?: string | null): boolean {
   if (isRequirementApplicable(regime, "hcp", scheme)) return true;
   return regime === "IHCS" && !!scheme && LOGISTICS_SCHEMES.has(scheme);
 }
 
 // --- Halal Executive activation -----------------------------------------
 
-export type HeBannerState =
-  | "not_required"
-  | "actor_is_he"
-  | "contact_he"
-  | "must_designate_he";
+export type HeBannerState = "not_required" | "actor_is_he" | "contact_he" | "must_designate_he";
 
 export interface HeActivation {
   heRequiredByRegime: boolean;

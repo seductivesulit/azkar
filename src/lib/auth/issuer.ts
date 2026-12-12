@@ -49,15 +49,18 @@ export function toSessionUser(user: Users, now: string): SessionUser {
 
 export async function issueSessionForUser(
   user: Users,
-  options: { weakPassword?: boolean } = {}
+  options: { weakPassword?: boolean } = {},
 ): Promise<SessionEnvelope> {
   const issuedAt = Math.floor(Date.now() / 1000);
-  const accessToken = await signAccessToken({
-    sub: user.id,
-    email: user.email ?? "",
-    role: user.role ?? "COMPANY_USER",
-    organization_id: user.organizationId,
-  }, issuedAt);
+  const accessToken = await signAccessToken(
+    {
+      sub: user.id,
+      email: user.email ?? "",
+      role: user.role ?? "COMPANY_USER",
+      organization_id: user.organizationId,
+    },
+    issuedAt,
+  );
 
   const refreshToken = createRefreshToken();
   await storeRefreshSession(user.id, refreshToken);
@@ -88,16 +91,22 @@ export type RefreshOutcome =
  * identity provider, the API route refreshes the stored refresh token and
  * re-issues the cookie. The refresh token rotates on every refresh.
  */
-export async function refreshSessionIfNeeded(envelope: SessionEnvelope,user:Users,verifiedExpiry:number): Promise<RefreshOutcome> {
+export async function refreshSessionIfNeeded(
+  envelope: SessionEnvelope,
+  user: Users,
+  verifiedExpiry: number,
+): Promise<RefreshOutcome> {
   const secondsRemaining = verifiedExpiry - Math.floor(Date.now() / 1000);
   if (secondsRemaining > REFRESH_WINDOW_SECONDS) {
     return { status: "not_needed", envelope };
   }
 
   const stored = await findRefreshSession(envelope.refresh_token);
-  if (!stored || stored.userId!==user.id) return { status: "failed", reason: "refresh_token_not_found" };
+  if (!stored || stored.userId !== user.id)
+    return { status: "failed", reason: "refresh_token_not_found" };
   if (stored.revokedAt) return { status: "failed", reason: "refresh_token_revoked" };
-  if (stored.expiresAt.getTime() < Date.now()) return { status: "failed", reason: "refresh_token_expired" };
+  if (stored.expiresAt.getTime() < Date.now())
+    return { status: "failed", reason: "refresh_token_expired" };
 
   const issuedAt = Math.floor(Date.now() / 1000);
   const accessToken = await signAccessToken(
@@ -107,11 +116,15 @@ export async function refreshSessionIfNeeded(envelope: SessionEnvelope,user:User
       role: user.role ?? "COMPANY_USER",
       organization_id: user.organizationId,
     },
-    issuedAt
+    issuedAt,
   );
 
   const nextRefreshToken = createRefreshToken();
-  try{await rotateRefreshSession(stored, nextRefreshToken);}catch{return {status:"failed",reason:"refresh_conflict"};}
+  try {
+    await rotateRefreshSession(stored, nextRefreshToken);
+  } catch {
+    return { status: "failed", reason: "refresh_conflict" };
+  }
 
   return {
     status: "refreshed",
@@ -121,7 +134,7 @@ export async function refreshSessionIfNeeded(envelope: SessionEnvelope,user:User
       expires_in: accessTokenTtlSeconds(),
       expires_at: issuedAt + accessTokenTtlSeconds(),
       refresh_token: nextRefreshToken,
-      user: toSessionUser(user,new Date(issuedAt*1000).toISOString()),
+      user: toSessionUser(user, new Date(issuedAt * 1000).toISOString()),
     },
   };
 }

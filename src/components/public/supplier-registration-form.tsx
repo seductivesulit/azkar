@@ -12,14 +12,14 @@ const INITIAL_STATE: SupplierRegistrationState = { error: null, submitted: false
 export function SupplierRegistrationForm({ token }: { token: string }) {
   const [state, formAction, pending] = useActionState(
     submitSupplierRegistrationAction,
-    INITIAL_STATE
+    INITIAL_STATE,
   );
 
   if (state.submitted) {
     return (
       <Alert tone="success">
-        Your registration request has been recorded. AZKAR will contact you to complete the
-        supplier onboarding.
+        Your registration request has been recorded. AZKAR will contact you to complete the supplier
+        onboarding.
       </Alert>
     );
   }

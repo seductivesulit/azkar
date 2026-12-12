@@ -36,7 +36,9 @@ const FAQ = [
 export default function FaqPage() {
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-semibold tracking-tight text-tq-ink">Frequently asked questions</h1>
+      <h1 className="text-2xl font-semibold tracking-tight text-tq-ink">
+        Frequently asked questions
+      </h1>
       {FAQ.map((entry) => (
         <Card key={entry.question}>
           <CardHeader>

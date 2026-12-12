@@ -1,0 +1,9 @@
+node_modules
+.next
+src/lib/generated
+*.json
+*.py
+*.ps1
+*.sql
+*.prisma
+*.md

@@ -2290,8 +2290,7 @@
       "dependencies": [],
       "nextAction": "Run local and CI regression; verify exact release at endpoint before production acceptance.",
       "implementationLocation": [
-        "MASTER_DEVELOPMENT_MANDATE.md",
-        "AUTONOMOUS_COMPLETION_DIRECTIVE.md",
+        "docs/v2/MASTER_REQUIREMENTS_REGISTER.json",
         "scripts/closure.mjs"
       ],
       "testIdentifiers": [

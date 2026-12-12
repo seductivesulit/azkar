@@ -61,12 +61,7 @@ function buildContentSecurityPolicy(nonce: string, isSecureRequest: boolean): st
   ].join("; ");
 }
 
-/**
- * Reproduces the observed protection model: an unauthenticated request to a
- * protected page is answered with a 307 redirect to
- * `/login?redirectTo=<encoded target>`. API routes are left alone so they can
- * answer with the observed 401 payloads instead of a redirect.
- */
+/** Redirect unauthenticated page requests; API handlers enforce authorization. */
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
 
@@ -85,7 +80,7 @@ export function proxy(request: NextRequest) {
   if (pathname.startsWith("/api/") || isPublic(pathname)) {
     response = passThrough();
   } else {
-    const cookieName = `sb-${process.env.SUPABASE_PROJECT_REF ?? "oyfqoywhroquvhrfsvni"}-auth-token`;
+    const cookieName = "azkar-session";
     const hasSession = Boolean(request.cookies.get(cookieName)?.value);
 
     if (!hasSession) {
@@ -100,8 +95,17 @@ export function proxy(request: NextRequest) {
   }
 
   response.headers.set("Content-Security-Policy", policy);
-  if(pathname.startsWith("/api/")||!isPublic(pathname)||pathname.startsWith("/readiness/")||pathname.startsWith("/verify/")||pathname.startsWith("/invite/")||pathname.startsWith("/register/")||pathname.startsWith("/s/"))response.headers.set("Cache-Control","no-store");
-  response.headers.set("Referrer-Policy","no-referrer");
+  if (
+    pathname.startsWith("/api/") ||
+    !isPublic(pathname) ||
+    pathname.startsWith("/readiness/") ||
+    pathname.startsWith("/verify/") ||
+    pathname.startsWith("/invite/") ||
+    pathname.startsWith("/register/") ||
+    pathname.startsWith("/s/")
+  )
+    response.headers.set("Cache-Control", "no-store");
+  response.headers.set("Referrer-Policy", "no-referrer");
   return response;
 }
 

@@ -23,7 +23,7 @@ export interface AuditReportData {
 export async function loadAuditChecklistDetail(
   checklistId: string,
   auditId: string,
-  organizationId: string
+  organizationId: string,
 ): Promise<AuditChecklistDetail | null> {
   const checklist = await prisma.audit_checklists.findFirst({
     where: { id: checklistId, auditId, organizationId },
@@ -44,7 +44,7 @@ export async function loadAuditChecklistDetail(
 
 export async function loadAuditReport(
   auditId: string,
-  organizationId: string
+  organizationId: string,
 ): Promise<AuditReportData | null> {
   const audit = await prisma.audits.findFirst({ where: { id: auditId, organizationId } });
   if (!audit) return null;

@@ -4,11 +4,7 @@ import { getResource, type ResourceDefinition } from "@/config/resources";
 type Row = Record<string, unknown>;
 
 interface Delegate {
-  findMany(args: {
-    where?: Row;
-    orderBy?: Row;
-    take?: number;
-  }): Promise<Row[]>;
+  findMany(args: { where?: Row; orderBy?: Row; take?: number }): Promise<Row[]>;
   findFirst(args: { where: Row }): Promise<Row | null>;
   count(args: { where?: Row }): Promise<number>;
   create(args: { data: Row }): Promise<Row>;
@@ -33,7 +29,7 @@ function buildWhere(
   resource: ResourceDefinition,
   organizationId: string,
   userId: string,
-  filter?: ResourceFilter
+  filter?: ResourceFilter,
 ): Row {
   const where: Row = {};
 
@@ -45,7 +41,11 @@ function buildWhere(
   if (resource.softDeleteField) where[resource.softDeleteField] = null;
 
   for (const [key, value] of Object.entries(filter ?? {})) {
-    if (["organizationId","userId","id","AND","OR","NOT"].includes(key)||key===resource.softDeleteField) continue;
+    if (
+      ["organizationId", "userId", "id", "AND", "OR", "NOT"].includes(key) ||
+      key === resource.softDeleteField
+    )
+      continue;
     if (key === "scheduled") {
       if (value === true) where.scheduledDate = { not: null };
       continue;
@@ -78,7 +78,7 @@ export async function loadResourceRow(
   resourceKey: string,
   id: string,
   organizationId: string,
-  userId: string
+  userId: string,
 ): Promise<Row | null> {
   const resource = getResource(resourceKey);
   if (!resource) throw new Error(`Unknown resource "${resourceKey}"`);
@@ -93,7 +93,7 @@ export async function loadResourceRows(
   resourceKey: string,
   organizationId: string,
   userId: string,
-  filter?: ResourceFilter
+  filter?: ResourceFilter,
 ): Promise<ResourceRows> {
   const resource = getResource(resourceKey);
   if (!resource) throw new Error(`Unknown resource "${resourceKey}"`);
@@ -153,8 +153,13 @@ export async function createResourceRecord(input: CreateRecordInput): Promise<Ro
 
   for (const [key, raw] of Object.entries(input.extraValues ?? {})) {
     if (raw === null || raw === undefined || raw === "") continue;
-    if(key!=="auditId"||!["auditChecklists","ncrs"].includes(resource.key))throw Error("Invalid parent relation");
-    const parent=await prisma.audits.findFirst({where:{id:raw,organizationId:input.organizationId,archivedAt:null},select:{id:true}});if(!parent)throw Error("Parent record unavailable");
+    if (key !== "auditId" || !["auditChecklists", "ncrs"].includes(resource.key))
+      throw Error("Invalid parent relation");
+    const parent = await prisma.audits.findFirst({
+      where: { id: raw, organizationId: input.organizationId, archivedAt: null },
+      select: { id: true },
+    });
+    if (!parent) throw Error("Parent record unavailable");
     data[key] = raw;
   }
 

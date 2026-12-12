@@ -118,13 +118,7 @@ export function AuditChecklistDetailPage({
   );
 }
 
-export function AuditReportPage({
-  data,
-  backPath,
-}: {
-  data: AuditReportData;
-  backPath: string;
-}) {
+export function AuditReportPage({ data, backPath }: { data: AuditReportData; backPath: string }) {
   const { audit, checklists, ncrs, openNcrCount, criticalNcrCount } = data;
 
   return (

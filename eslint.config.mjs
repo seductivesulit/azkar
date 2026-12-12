@@ -3,7 +3,7 @@ import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
 
 /**
- * ESLint 9 flat configuration for the Taqyid reconstruction.
+ * ESLint 9 flat configuration for the AZKAR application.
  *
  * `eslint-config-next` 16 ships flat-config arrays (one per entry point), so
  * the Next.js base rules, the Core Web Vitals additions and the TypeScript

@@ -17,19 +17,27 @@ const HE_TOOLTIP =
 
 export async function buildDashboardViewData(
   user: Users,
-  organizationId: string
+  organizationId: string,
 ): Promise<DashboardViewData> {
-  const [organization, stats, readiness, complianceScore, deadlines, alertSummary, timeline, onboarding] =
-    await Promise.all([
-      getOrganization(organizationId),
-      buildDashboardStats(organizationId),
-      buildReadiness(organizationId),
-      buildComplianceScore(organizationId),
-      buildUpcomingDeadlines(organizationId),
-      getAlertSummary(organizationId),
-      buildTimeline(organizationId, "30D"),
-      loadOnboardingContext(user.id, organizationId),
-    ]);
+  const [
+    organization,
+    stats,
+    readiness,
+    complianceScore,
+    deadlines,
+    alertSummary,
+    timeline,
+    onboarding,
+  ] = await Promise.all([
+    getOrganization(organizationId),
+    buildDashboardStats(organizationId),
+    buildReadiness(organizationId),
+    buildComplianceScore(organizationId),
+    buildUpcomingDeadlines(organizationId),
+    getAlertSummary(organizationId),
+    buildTimeline(organizationId, "30D"),
+    loadOnboardingContext(user.id, organizationId),
+  ]);
 
   const lifecycle = deriveHeLifecycle({
     mhmsMode: organization?.mhmsMode ?? null,
@@ -66,12 +74,13 @@ export async function buildDashboardViewData(
       completed: DASHBOARD_ONBOARDING_CARDS.filter((step) => onboarding.state[step]).length,
       total: DASHBOARD_ONBOARDING_CARDS.length,
     },
-    auditBanner,    readiness: {
+    auditBanner,
+    readiness: {
       status: complianceScore.status,
       score: complianceScore.score,
       level: complianceScore.grade,
       breakdown: Object.fromEntries(
-        Object.entries(readiness.scoreBreakdown).map(([key, value]) => [key, value])
+        Object.entries(readiness.scoreBreakdown).map(([key, value]) => [key, value]),
       ),
       recommendations: readiness.recommendations.map((recommendation) => ({
         id: recommendation.id,

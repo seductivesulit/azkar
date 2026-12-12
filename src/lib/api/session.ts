@@ -43,8 +43,16 @@ export async function resolveApiSession(): Promise<ApiSessionResult> {
     return { ok: false, response: NextResponse.json(guard.body, { status: 401 }) };
   }
 
-  const refresh = await refreshSessionIfNeeded(resolution.session.envelope,guard.context.user,resolution.session.claims.exp??0);
-  if(refresh.status==="failed")return {ok:false,response:NextResponse.json({error:"Authentication required"},{status:401})};
+  const refresh = await refreshSessionIfNeeded(
+    resolution.session.envelope,
+    guard.context.user,
+    resolution.session.claims.exp ?? 0,
+  );
+  if (refresh.status === "failed")
+    return {
+      ok: false,
+      response: NextResponse.json({ error: "Authentication required" }, { status: 401 }),
+    };
   if (refresh.status === "refreshed") {
     await setSessionCookie(refresh.envelope);
   }

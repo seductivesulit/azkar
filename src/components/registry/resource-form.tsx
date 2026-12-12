@@ -21,7 +21,10 @@ export interface ResourceFormProps {
   submitLabel?: string;
 }
 
-function initialValue(field: { name: string; type: string }, values?: Record<string, unknown>): string {
+function initialValue(
+  field: { name: string; type: string },
+  values?: Record<string, unknown>,
+): string {
   const raw = values?.[field.name];
   if (raw === null || raw === undefined) return "";
   if (field.type === "boolean") return raw === true || raw === "true" ? "true" : "false";
@@ -40,11 +43,11 @@ export function ResourceForm({
 }: ResourceFormProps) {
   const [createState, createAction, createPending] = useActionState(
     createResourceAction,
-    INITIAL_STATE
+    INITIAL_STATE,
   );
   const [updateState, updateAction, updatePending] = useActionState(
     updateResourceAction,
-    INITIAL_STATE
+    INITIAL_STATE,
   );
 
   const isEdit = mode === "edit";
@@ -115,9 +118,8 @@ export function ResourceForm({
         <Button type="submit" disabled={pending}>
           {pending
             ? "Saving…"
-            : submitLabel ?? (isEdit
-                ? `Save ${resource.singular}`
-                : `Create ${resource.singular}`)}
+            : (submitLabel ??
+              (isEdit ? `Save ${resource.singular}` : `Create ${resource.singular}`))}
         </Button>
       </div>
     </form>

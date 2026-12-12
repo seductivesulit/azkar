@@ -17,7 +17,7 @@ console.log(
     certificateNumber: certificate.number,
     audit: audit.id,
     checklist: checklist.id,
-  })
+  }),
 );
 
 await prisma.$disconnect();

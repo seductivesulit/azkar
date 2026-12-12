@@ -10,7 +10,7 @@ const ENTRIES = [
     version: "3.0.0",
     date: "2026-12-05",
     changes: [
-      "Reconstruction edition built from the recovered route tree, data model, design tokens and API contracts.",
+      "AZKAR application foundation with certification readiness, learning and audit workflows.",
       "Session cookie contract reproduced with server-side refresh and refresh-token rotation.",
       "Dashboard widgets rebuilt against the captured accessibility tree.",
     ],

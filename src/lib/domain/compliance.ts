@@ -51,13 +51,23 @@ export function levelForScore(score: number): "A" | "B" | "C" | "D" {
   return LEVEL_THRESHOLDS.find((threshold) => score >= threshold.min)?.level ?? "D";
 }
 
-export function weightedScore(breakdown: Record<CompliancePillar, number>, excluded: CompliancePillar[] = []): number {
+export function weightedScore(
+  breakdown: Record<CompliancePillar, number>,
+  excluded: CompliancePillar[] = [],
+): number {
   const total = COMPLIANCE_PILLARS.reduce(
-    (sum, pillar) => sum + (excluded.includes(pillar) ? 0 : Math.max(0, Math.min(100, breakdown[pillar])) * PILLAR_WEIGHTS[pillar]),
-    0
+    (sum, pillar) =>
+      sum +
+      (excluded.includes(pillar)
+        ? 0
+        : Math.max(0, Math.min(100, breakdown[pillar])) * PILLAR_WEIGHTS[pillar]),
+    0,
   );
-  const weight=COMPLIANCE_PILLARS.filter(p=>!excluded.includes(p)).reduce((n,p)=>n+PILLAR_WEIGHTS[p],0);
-  return weight>0 ? Math.round(total / weight * 100) / 100 : 0;
+  const weight = COMPLIANCE_PILLARS.filter((p) => !excluded.includes(p)).reduce(
+    (n, p) => n + PILLAR_WEIGHTS[p],
+    0,
+  );
+  return weight > 0 ? Math.round((total / weight) * 100) / 100 : 0;
 }
 
 export interface ReadinessRecommendation {
@@ -106,7 +116,10 @@ export interface ReadinessInput {
   openBlockingNcrs: number;
 }
 
-const ratio = (part: number, whole: number) => (!Number.isFinite(part)||!Number.isFinite(whole)||whole<=0?0:Math.max(0,Math.min(100,Math.round((part/whole)*100))));
+const ratio = (part: number, whole: number) =>
+  !Number.isFinite(part) || !Number.isFinite(whole) || whole <= 0
+    ? 0
+    : Math.max(0, Math.min(100, Math.round((part / whole) * 100)));
 
 export function computeReadiness(input: ReadinessInput): ReadinessPayload {
   const breakdown: Record<CompliancePillar, number> = {
@@ -116,19 +129,18 @@ export function computeReadiness(input: ReadinessInput): ReadinessPayload {
     suppliers: ratio(input.approvedSuppliers, input.totalSuppliers),
     rawMaterials: ratio(input.validatedRawMaterials, input.totalRawMaterials),
     traceability: ratio(input.tracedBatches, input.totalBatches),
-    has:
-      (input.hasManualApproved ? 50 : 0) + (input.halalPolicyActive ? 50 : 0),
+    has: (input.hasManualApproved ? 50 : 0) + (input.halalPolicyActive ? 50 : 0),
     personnel: ratio(input.trainedPersonnel, input.totalPersonnel),
   };
 
   const neutralizedPillars: CompliancePillar[] = [];
-  if(input.certificateTrackingApplicable===false)neutralizedPillars.push("certificates");
-  if(input.requiredAudits===0)neutralizedPillars.push("audits");
-  const rawScore=Math.round(weightedScore(breakdown,neutralizedPillars));
-  const score=input.openBlockingNcrs>0?Math.min(rawScore,49):rawScore;
+  if (input.certificateTrackingApplicable === false) neutralizedPillars.push("certificates");
+  if (input.requiredAudits === 0) neutralizedPillars.push("audits");
+  const rawScore = Math.round(weightedScore(breakdown, neutralizedPillars));
+  const score = input.openBlockingNcrs > 0 ? Math.min(rawScore, 49) : rawScore;
   const recommendations: ReadinessRecommendation[] = [];
 
-  if (input.activeCertificates === 0 && input.certificateTrackingApplicable!==false) {
+  if (input.activeCertificates === 0 && input.certificateTrackingApplicable !== false) {
     recommendations.push({
       id: "cert-none",
       pilier: "certificates",
