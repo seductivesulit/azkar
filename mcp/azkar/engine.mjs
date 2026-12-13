@@ -944,7 +944,7 @@ function validate(s,v,path="$"){
 function controls(p){
  const selected=schemeProfile(p);
  // A caller cannot lower the candidate control set by declaring IHCS where the baseline profile indicates HAS or is unknown.
- const includeHas=!selected || selected.system==="HAS" || p.system!=="IHCS";
+ const includeHas= p.route!=="domestic" || !selected || selected.system==="HAS" || p.system!=="IHCS";
  const rows=[...common,...(includeHas?has:[])];
  const [unit,ref,detail]=sector[p.scheme];
  rows.push(["SECTOR","Scheme-specific scope and controls",ref,"Sector lead",unit,detail]);
