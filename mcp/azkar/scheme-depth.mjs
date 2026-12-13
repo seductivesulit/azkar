@@ -1623,5 +1623,55 @@ const data={
   }
 };
 export const {catalogue,lifecycle,profiles}=data;
-export function schemeProfile(p){const matches=profiles[p.scheme].filter(x=>x.category===p.category&&(!x.subcategory||x.subcategory===p.subcategory));return matches.length===1?matches[0]:null;}
-export function schemeDepth(p){const scope=schemeProfile(p);const out=lifecycle.map(([id,title,owner,evidence,test,unit])=>({id,title,owner,reference:'MPPHM 2020 and applicable effective instructions (reconciliation pending)',academyUnitCandidate:unit,expectedEvidence:evidence,practicalTest:test,controlClass:'proposed_operational_screening'}));function add(s,prefix){const c=catalogue[s];for(const [key,title,owner,evidence,test] of c.rows){if(s==='logistics'&&scope&&scope.subcategory!=='integrated'&&key.includes('.')&&!key.startsWith(scope.subcategory+'.'))continue;out.push({id:prefix+key.toUpperCase().replaceAll('.','-'),title,owner,reference:c.ref,academyUnitCandidate:s==='logistics'&&key.startsWith('warehouse.')?'S04':s==='logistics'&&key.startsWith('retail.')?'S05':c.unit,expectedEvidence:evidence,practicalTest:test,controlClass:'proposed_operational_screening'});}}add(p.scheme,'SC-');if(p.scheme==='oem'){for(const s of scope?[scope.subcategory]:['food','cosmetics','pharmaceuticals','consumer_goods','medical_devices','slaughterhouse'])add(s,'OEM-'+s.toUpperCase()+'-');}return out.map(c=>({...c,applicability:'candidate_pending_source_and_scope_review',excludeByUser:false}));}
+const manualUrl="https://jaips.perlis.gov.my/phocadownload/MPPHM%20Domestik%202020%20JAKIM-JAIN.pdf";
+const sourcePortal="https://www.halal.gov.my/";
+const amendmentUrl="https://www.halal.gov.my/pdf/pekeliling/PPSHMBIL1-2026.pdf";
+const ingredientCircular="https://www.halal.gov.my/pdf/pekeliling/PEK.BILANGAN.1.2025.pdf";
+const schemeSection={food:1,cosmetics:2,pharmaceuticals:3,food_premises:4,consumer_goods:5,logistics:6,slaughterhouse:7,oem:8,medical_devices:9};
+const mhmsSection={food:1,cosmetics:1,pharmaceuticals:1,consumer_goods:1,medical_devices:1,food_premises:2,slaughterhouse:3,logistics:4,oem:5};
+const premisesScope={
+ restaurant_cafe_1_2:"Individual restaurant or cafe; check actual outlet count, common brand and kitchen.",
+ chain:"Chain of outlets; map branch-specific obligations and common management controls.",
+ hotel:"Hotel kitchen, banquet, outlet and service boundaries; do not equate hospitality recognition with food certification.",
+ catering_medium_large:"Catering operations, off-site service, transport and branch governance.",
+ catering_small:"Small catering operation; verify kitchen scope and applicable supervisor requirements.",
+ managed_food_court:"Operator, tenant and shared-facility boundaries; verify each tenant's actual activities.",
+ kiosk_1_2:"Kiosk and supplying kitchen; confirm count, brand and actual processing.",
+ mobile_1_2:"Mobile premises and supplying base; verify location, licensing and movement."
+};
+export function schemeProfile(p){
+ const matches=profiles[p.scheme].filter(x=>x.category===p.category&&(x.subcategory??null)===(p.subcategory??null));
+ if(matches.length!==1)return null;
+ const x=matches[0];
+ return {...x,profileStatus:"provisional_baseline_not_verified",scopeReview:p.scheme==="food_premises"?premisesScope[x.category]:p.scheme==="logistics"?"Confirm actual service type, physical premises, custody boundaries and additional services.":p.scheme==="oem"?"Confirm contract manufacturing scope and exact underlying product scheme; no automatic client product certification.":"Confirm actual industry classification, activity and site; turnover alone is insufficient.",manualLocator:"MPPHM 2020 §18("+schemeSection[p.scheme]+")",managementLocator:"MHMS 2020 §7("+mhmsSection[p.scheme]+")",sourceUrls:[manualUrl,amendmentUrl,sourcePortal]};
+}
+function refFor(s,key){
+ if(s==="logistics"){
+  if(key.startsWith("transport."))return "MPPHM 2020 §18(6)(j); MHMS §7(4); MS 2400-1:2019";
+  if(key.startsWith("warehouse."))return "MPPHM 2020 §18(6)(k); MHMS §7(4); MS 2400-2:2019";
+  if(key.startsWith("retail."))return "MPPHM 2020 §18(6)(l); MHMS §7(4); MS 2400-3:2019";
+ }
+ if((s==="food"||s==="pharmaceuticals")&&key==="monitor")return catalogue[s].ref+"; JAKIM Circular 1/2025 and applicable schedules";
+ return catalogue[s].ref;
+}
+function applicabilityNote(s,key,p){
+ if(s==="food_premises"){
+  const keys={hotel:["hotel"],catering:["catering_medium_large","catering_small"],court:["managed_food_court"],mobile:["mobile_1_2","kiosk_1_2"],chain:["chain"]};
+  if(keys[key])return keys[key].includes(p.category)?"declared_category_match_requires_review":"conditional_activity_check_do_not_self_exclude";
+ }
+ return "candidate_pending_source_and_scope_review";
+}
+export function schemeDepth(p){
+ const scope=schemeProfile(p);
+ const out=lifecycle.map(([id,title,owner,evidence,test,unit])=>({id,title,owner,reference:"MPPHM 2020 and applicable effective instructions (reconciliation pending)",academyUnitCandidate:unit,expectedEvidence:evidence,practicalTest:test,controlClass:"proposed_operational_screening",sourceUrls:[manualUrl,amendmentUrl,sourcePortal],sourceQualification:"baseline_and_amendments_require_operative_review"}));
+ function add(s,prefix){
+  const c=catalogue[s];
+  for(const [key,title,owner,evidence,test] of c.rows){
+   if(s==="logistics"&&scope&&scope.subcategory!=="integrated"&&key.includes(".")&&!key.startsWith(scope.subcategory+"."))continue;
+   out.push({id:prefix+key.toUpperCase().replaceAll(".","-"),title,owner,reference:refFor(s,key),academyUnitCandidate:s==="logistics"&&key.startsWith("warehouse.")?"S04":s==="logistics"&&key.startsWith("retail.")?"S05":c.unit,expectedEvidence:evidence,practicalTest:test,controlClass:"proposed_operational_screening",sourceUrls:[manualUrl,amendmentUrl,sourcePortal,...((s==="food"||s==="pharmaceuticals")&&key==="monitor"?[ingredientCircular]:[])],sourceQualification:"baseline_locator_not_a_verified_operative_clause",applicability:applicabilityNote(s,key,p)});
+  }
+ }
+ add(p.scheme,"SC-");
+ if(p.scheme==="oem")for(const s of scope?[scope.subcategory]:["food","cosmetics","pharmaceuticals","consumer_goods","medical_devices","slaughterhouse"])add(s,"OEM-"+s.toUpperCase()+"-");
+ return out.map(c=>({applicability:"candidate_pending_source_and_scope_review",...c,excludeByUser:false}));
+}
