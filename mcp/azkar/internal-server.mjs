@@ -25,7 +25,7 @@ export function createInternalServer({directory=defaultDir,corpusDirectory=proce
  const scriptHash=createHash('sha256').update(js).digest('base64');
  const sessionCookie=req=>{const id=req.headers.cookie?.split(';').map(x=>x.trim()).find(x=>x.startsWith('azkar_uat='))?.slice(10);const s=sessions.get(id);if(!s)return null;if(s.expires<Date.now()){sessions.delete(id);return null}return {id,...s}};
  const origin='http://127.0.0.1:'+port;
- const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'none'; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"};
+ const headers={'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'same-origin','Content-Security-Policy':"default-src 'none'; script-src 'sha256-"+scriptHash+"'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"};
  const send=(res,status,body,type='application/json; charset=utf-8',extra={})=>{res.writeHead(status,{...headers,'Content-Type':type,...extra});res.end(typeof body==='string'?body:JSON.stringify(body))};
  const redirect=(res,location,extra={})=>send(res,303,'','text/plain',{Location:location,...extra});
  const read=async(req,limit=65536)=>{const parts=[];let n=0;for await(const b of req){n+=b.length;if(n>limit)throw Error('Request too large');parts.push(b)}return Buffer.concat(parts).toString('utf8')};
