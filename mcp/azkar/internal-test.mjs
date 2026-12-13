@@ -8,11 +8,22 @@ const port=32749,origin='http://127.0.0.1:'+port;
 const server=createInternalServer({directory:dir,port});
 try{
  await new Promise((resolve,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolve)});
- const accounts=provision(dir).accounts;
- async function login(id){const a=accounts.find(a=>a.id===id);const r=await fetch(origin+'/login',{method:'POST',redirect:'manual',headers:{Origin:origin,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:a.id,password:a.password})});assert.equal(r.status,303);return r.headers.get('set-cookie').split(';')[0]}
+ const {accounts,master}=provision(dir);
+ async function login(id){const a=id===master.id?master:accounts.find(a=>a.id===id);const r=await fetch(origin+'/login',{method:'POST',redirect:'manual',headers:{Origin:origin,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({username:a.id,password:a.password})});assert.equal(r.status,303);return r.headers.get('set-cookie').split(';')[0]}
  async function rpc(cookie,name,args={},fail=false){const r=await fetch(origin+'/api/tool',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json',Cookie:cookie},body:JSON.stringify({name,arguments:args})});assert.equal(r.status,200);const b=await r.json();if(fail){assert.equal(b.isError,true,JSON.stringify(b));return b}assert(!b.isError,JSON.stringify(b));return b.structuredContent}
  const anon=await fetch(origin+'/api/tool',{method:'POST',headers:{Origin:origin,'Content-Type':'application/json'},body:'{}'});assert.equal(anon.status,401);
  const applicant=await login('tenant-a-applicant'),reviewer=await login('tenant-a-reviewer'),outsider=await login('tenant-b-reviewer');
+ const masterCookie=await login('azkar-master');
+ const initial=await rpc(masterCookie,'open_workspace');assert.equal(initial.actor.id,'tenant-a-applicant');assert.equal(initial.actor.masterTest,true);
+ async function switchRole(cookie,target){return fetch(origin+'/switch-test-role',{method:'POST',redirect:'manual',headers:{Origin:origin,Cookie:cookie,'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({target})})}
+ assert.equal((await switchRole(applicant,'tenant-b-reviewer')).status,403);
+ const switched=await switchRole(masterCookie,'tenant-b-reviewer');assert.equal(switched.status,303);
+ const newCookie=switched.headers.get('set-cookie').split(';')[0];
+ assert.equal((await rpc(newCookie,'open_workspace')).actor.id,'tenant-b-reviewer');
+ const revoked=await fetch(origin+'/api/tool',{method:'POST',headers:{Origin:origin,Cookie:masterCookie,'Content-Type':'application/json'},body:JSON.stringify({name:'open_workspace',arguments:{}})});assert.equal(revoked.status,401);
+ assert.equal((await switchRole(newCookie,'tenant-c-admin')).status,400);
+ console.log('PASS master UAT login, explicit role switching, ordinary-user denial, session rotation');
+
  const page=await fetch(origin+'/',{headers:{Cookie:applicant}});assert.equal(page.status,200);assert((await page.text()).includes('Halal competency'));
  const csrf=await fetch(origin+'/api/tool',{method:'POST',headers:{Origin:'https://untrusted.example','Content-Type':'application/json',Cookie:applicant},body:'{}'});assert.equal(csrf.status,403);
  const profile={scheme:'logistics',site:'Synthetic internal UAT',route:'domestic',system:'HAS',application:'first',category:'medium_large',subcategory:'warehouse'};
