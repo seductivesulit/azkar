@@ -6,6 +6,7 @@ import {makeWorkspace,workspaceTools} from './workspace.mjs';
 import {makeCorpus,corpusTools} from './corpus.mjs';
 import {invoke,toolList} from './engine.mjs';
 import {fromJsonSchema} from '@modelcontextprotocol/server';
+import {lessonCall,lessonTools} from './learning-depth.mjs';
 const now=()=>new Date().toISOString();
 const sha=text=>createHash('sha256').update(text).digest('hex');
 const obj=(properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false});
@@ -19,7 +20,7 @@ const reviewTools=[
  {name:'save_training_capa',inputSchema:obj({id,controlId:str(60),rootCause:str(1200),action:str(1200),retestEvidenceId:id,confirm:{type:'boolean'}})},
  {name:'review_training_capa',inputSchema:obj({id,controlId:str(60),decision:{type:'string',enum:['effective','changes_required']},rationale:str(1200),confirm:{type:'boolean'}})}
 ];
-const tools=new Map([...toolList,...workspaceTools,...corpusTools,...reviewTools].map(t=>[t.name,fromJsonSchema(t.inputSchema)]));
+const tools=new Map([...toolList,...workspaceTools,...corpusTools,...reviewTools,...lessonTools,{name:'list_scheme_learning_progress',inputSchema:obj({})}].map(t=>[t.name,fromJsonSchema(t.inputSchema)]));
 const writes=new Set(['create_assessment','save_assessment_answer','submit_assessment_for_review','record_training_evidence','save_training_capa']);
 const reviewWrites=new Set(['review_training_control','review_training_capa']);
 function check(name,args){
@@ -38,7 +39,7 @@ export function makeInternalService({directory,corpusDirectory}){
   if(!['tenant-a','tenant-b'].includes(tenant))throw Error('Invalid tenant');
   if(openStores.has(tenant))return openStores.get(tenant);
   const path=join(directory,tenant+'.sqlite'),workspace=makeWorkspace(path),db=new DatabaseSync(path);
-  db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS uat_evidence(id TEXT PRIMARY KEY,assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,author TEXT NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,sha256 TEXT NOT NULL,created TEXT NOT NULL,FOREIGN KEY(assessment_id) REFERENCES assessments(id)); CREATE TABLE IF NOT EXISTS uat_reviews(assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,reviewer TEXT NOT NULL,decision TEXT NOT NULL,rationale TEXT NOT NULL,revision INTEGER NOT NULL,created TEXT NOT NULL,PRIMARY KEY(assessment_id,control_id),FOREIGN KEY(assessment_id) REFERENCES assessments(id)); CREATE TABLE IF NOT EXISTS uat_capa(assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,author TEXT NOT NULL,root_cause TEXT NOT NULL,action TEXT NOT NULL,evidence_id TEXT NOT NULL,state TEXT NOT NULL,reviewer TEXT,review_note TEXT,updated TEXT NOT NULL,PRIMARY KEY(assessment_id,control_id),FOREIGN KEY(assessment_id) REFERENCES assessments(id),FOREIGN KEY(evidence_id) REFERENCES uat_evidence(id)); CREATE TABLE IF NOT EXISTS uat_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,assessment_id TEXT NOT NULL,actor TEXT NOT NULL,kind TEXT NOT NULL,payload TEXT NOT NULL,created TEXT NOT NULL,FOREIGN KEY(assessment_id) REFERENCES assessments(id));");
+  db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS uat_evidence(id TEXT PRIMARY KEY,assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,author TEXT NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,sha256 TEXT NOT NULL,created TEXT NOT NULL,FOREIGN KEY(assessment_id) REFERENCES assessments(id)); CREATE TABLE IF NOT EXISTS uat_reviews(assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,reviewer TEXT NOT NULL,decision TEXT NOT NULL,rationale TEXT NOT NULL,revision INTEGER NOT NULL,created TEXT NOT NULL,PRIMARY KEY(assessment_id,control_id),FOREIGN KEY(assessment_id) REFERENCES assessments(id)); CREATE TABLE IF NOT EXISTS uat_capa(assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,author TEXT NOT NULL,root_cause TEXT NOT NULL,action TEXT NOT NULL,evidence_id TEXT NOT NULL,state TEXT NOT NULL,reviewer TEXT,review_note TEXT,updated TEXT NOT NULL,PRIMARY KEY(assessment_id,control_id),FOREIGN KEY(assessment_id) REFERENCES assessments(id),FOREIGN KEY(evidence_id) REFERENCES uat_evidence(id)); CREATE TABLE IF NOT EXISTS uat_learning_attempts(id TEXT PRIMARY KEY,actor TEXT NOT NULL,scheme TEXT NOT NULL,version TEXT NOT NULL,score INTEGER NOT NULL,total INTEGER NOT NULL,created TEXT NOT NULL); CREATE TABLE IF NOT EXISTS uat_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,assessment_id TEXT NOT NULL,actor TEXT NOT NULL,kind TEXT NOT NULL,payload TEXT NOT NULL,created TEXT NOT NULL,FOREIGN KEY(assessment_id) REFERENCES assessments(id));");
   const store={workspace,db};openStores.set(tenant,store);return store;
  }
  function call(actor,name,input){
@@ -56,6 +57,8 @@ export function makeInternalService({directory,corpusDirectory}){
   const integrity=e=>e&&sha(e.body)===e.sha256;
   const event=(id,kind,payload)=>db.prepare('INSERT INTO uat_events(assessment_id,actor,kind,payload,created) VALUES(?,?,?,?,?)').run(id,actor.id,kind,JSON.stringify(payload),now());
   const tx=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}};
+  if(name==='list_scheme_learning_progress')return {attempts:db.prepare('SELECT scheme,version,score,total,created FROM uat_learning_attempts WHERE actor=? ORDER BY created DESC LIMIT 100').all(actor.id),formalCompetencyAwarded:false};
+  if(lessonTools.some(t=>t.name===name)){const r=lessonCall(name,a);if(name==='grade_scheme_lesson'){db.prepare('INSERT INTO uat_learning_attempts VALUES(?,?,?,?,?,?,?)').run(randomUUID(),actor.id,a.scheme,r.version,r.score,r.total,now());}return r;}
   if(name==='open_workspace')return {...workspace.call(name,a),mode:'internal_synthetic_uat',actor,notice:'Synthetic training only. Independent review does not establish legal compliance.'};
   if(name==='record_training_evidence')return tx(()=>{const s=dossier(a.id);control(s,a.controlId);if(s.ruleSetChanged)throw Error('Rule set changed');if(s.status!=='draft'){const r=db.prepare('SELECT decision FROM uat_reviews WHERE assessment_id=? AND control_id=?').get(a.id,a.controlId);if(!r||r.decision!=='gap')throw Error('Frozen control: only reviewed gaps accept retest evidence');}if(evidence(a.id,a.controlId).length>=20)throw Error('Evidence limit reached');const id=randomUUID(),digest=sha(a.text);db.prepare('INSERT INTO uat_evidence VALUES(?,?,?,?,?,?,?,?)').run(id,a.id,a.controlId,actor.id,a.title,a.text,digest,now());event(a.id,'training_evidence_recorded',{id,controlId:a.controlId,sha256:digest});return {id,sha256:digest,status:'synthetic_evidence_recorded'}});
   if(name==='list_training_evidence'){const s=dossier(a.id);if(a.controlId)control(s,a.controlId);const rows=a.controlId?evidence(a.id,a.controlId):db.prepare('SELECT * FROM uat_evidence WHERE assessment_id=? ORDER BY created LIMIT 200').all(a.id);return {items:rows.map(e=>({...e,integrity:integrity(e)})),status:'synthetic_training_evidence'};}
