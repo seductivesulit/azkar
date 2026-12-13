@@ -4,6 +4,8 @@ import { registerAppTool, registerAppResource, RESOURCE_MIME_TYPE } from '@model
 import { readFileSync } from 'node:fs';
 import { invoke, toolList } from './engine.mjs';
 import { makeWorkspace, workspaceTools } from './workspace.mjs';
+import { makeCorpus, corpusTools } from './corpus.mjs';
+const corpus=makeCorpus();
 const store=makeWorkspace(process.env.AZKAR_MCP_TEST_DB||undefined);
 const uri='ui://azkar/workspace.html';
 const output=fromJsonSchema({type:'object',additionalProperties:true});
@@ -11,9 +13,9 @@ const result=(data)=>({content:[{type:'text',text:JSON.stringify(data)}],structu
 const failure=e=>({isError:true,content:[{type:'text',text:e instanceof Error?e.message:'Operation failed'}]});
 function factory(){
  const server=new McpServer({name:'azkar-enterprise-mcp',version:'0.3.0'});
- for(const t of [...toolList,...workspaceTools]){
+ for(const t of [...toolList,...workspaceTools,...corpusTools]){
   const config={description:t.description,inputSchema:fromJsonSchema(t.inputSchema),outputSchema:output,annotations:t.annotations};
-  const handler=async a=>{try{return result(workspaceTools.some(x=>x.name===t.name)?store.call(t.name,a):invoke(t.name,a))}catch(e){return failure(e)}};
+  const handler=async a=>{try{return result(workspaceTools.some(x=>x.name===t.name)?store.call(t.name,a):corpusTools.some(x=>x.name===t.name)?corpus.call(t.name,a):invoke(t.name,a))}catch(e){return failure(e)}};
   if(t.name==='open_workspace')registerAppTool(server,t.name,{...config,title:'AZKAR assurance workspace',_meta:{ui:{resourceUri:uri}}},handler);
   else server.registerTool(t.name,config,handler);
  }
