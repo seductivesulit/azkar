@@ -80,3 +80,22 @@ Optional real Chromium qualification (Windows, isolated temporary browser profil
     node browser-test.mjs
 
 The test produces ignored desktop/mobile screenshots under dist and never uses the real browser profile. Browser test is separate from CI's HTTP checks. Source text remains disabled in the internal test. No real applicant documents are required. The broader production gates above remain open.
+
+
+## Five-gate internal readiness workflow
+
+The authenticated localhost workspace now exposes **Gates (Blocking Conditions)** on each assessment. Unlike the standalone stateless MCP screening response, the internal workspace derives training gate states from persistent assessment, evidence, review and CAPA data.
+
+- Source: inspect actual local source bytes against manifest SHA-256 and sizes without exporting the text. The inventory includes MPPHM 2020, MHMS, amendment/circular research and applicable standards; missing/uncertain sources remain visible. An independent synthetic reconciliation review must acknowledge actual legal limitations. Missing core files, tampered or excluded sources prevent clearance. Source changes invalidate gate attestations.
+- Site: every candidate control must have an intact independently supported response or a reviewed gap with effective CAPA and intact retest evidence. Unknown/N/A remains unresolved; no self-exclusion.
+- System/category: compare the candidate management system, category/activity, application and route. Correct scope using a successor assessment, preserving the original record. No declarations or approvals carry over automatically. Foreign/unresolved routes retain HAS candidate controls conservatively.
+- Route: distinguish Malaysian domestic, direct international manufacturing (five published product schemes, Malaysian-registered applicant and HAS), foreign-body recognition and foreign abattoir referral. Actual recognition and authority approval remain external. The authority-referral route cannot be marked resolved.
+- NCR: require every control to be independently resolved, a reviewed explicit zero reported blocking NCR count, and fresh NCR closure evidence following a positive blocking count. A declared zero alone is insufficient.
+
+Applicant records gate-specific synthetic evidence; reviewer selects the evidence and records the decision and rationale against the submitted snapshot. All gate events are retained in the dossier. A corrected assessment supersedes its predecessor and prevents further edits to the old record. Source review must be repeated after relevant source changes.
+
+`INTERNAL_TRAINING_GATES_RESOLVED` means the synthetic workflow is complete; `verifiedLegalCompliance` is always false and `legalReleaseBlocked` is always true in this UAT environment. Standalone MCP screening continues to hold for independent review; these authenticated gate actions are intentionally not exposed through its single-operator tool surface.
+
+Source references: JAKIM international manufacturing announcement (effective 1 Jan 2024), Halal Malaysia circular register, MyIHAB recognition service, Standards Malaysia MySOL catalogue. The 2026 amended manual's official annex and licensed full standards require independent operative-source reconciliation. No source text is exported to the browser.
+
+Run `node gate-test.mjs` for end-to-end synthetic acceptance; it is included in `npm test`.
