@@ -11,12 +11,12 @@ Requires Node 22.13+ (SQLite built-in) and npm. From `mcp/azkar`:
     npm test
     npm start
 
-The tests exercise all 55 candidate profiles, persistent assessment revisions, freeze-for-review, N/A handling, dossier export, source authorization and integrity, and the official SDK client with the app resource and prompt. Build artifacts and databases are excluded from version control.
+The tests exercise all 55 candidate profiles, persistent assessment revisions, freeze-for-review, N/A handling, dossier export, source authorization and integrity, the official SDK client with app resource and prompt, and the internal HTTP applicant/reviewer workflow. Build artifacts and databases are excluded from version control.
 
 ## Capabilities
 
 - Nine certification schemes, 55 provisional category profiles, 171 authored scheme controls and 12 lifecycle controls; no automatic verified legal eligibility.
-- 22 MCP tools: ten legacy assessment utilities; nine persistent workspace tools; three controlled corpus tools.
+- 25 MCP tools: ten legacy assessment utilities; nine persistent workspace tools; three controlled corpus tools; three authored scheme learning tools.
 - Interactive MCP App resource `ui://azkar/workspace.html`, including scope, saved assessments, paginated controls, evidence declarations, remediation, learning exercises, dossier preview and source library.
 - Prompt `readiness-review`, resource `azkar://governance/boundaries`.
 - Local SQLite persistence with revision conflicts, rule snapshot hash, event log and irreversible submission-for-review within the current workflow. Evidence references are declarations; submission is not approval.
@@ -60,3 +60,23 @@ These are candidate AZKAR routing keys, not verified portal codes. Contradictory
 ## Enterprise 1.0 release gates (open)
 
 Authenticated remote Streamable HTTP/OAuth; server-derived tenant context and independent reviewer identity; actual evidence approval and scoped document lookup using existing AZKAR authorization; Appwrite migration reconciliation; Academy syllabus/unit mapping and practical competency progression; full clause-level current regulatory qualification; external host MCP App rendering/accessibility UAT; provider integration and qualified deployment. Do not claim these gates passed based on local SDK tests.
+
+## Internal live test (localhost, synthetic data only)
+
+Build and test first, then launch from the MCP directory on Windows:
+
+    npm ci --no-audit --no-fund
+    npm run build
+    npm test
+    .\start-internal.ps1 -CorpusDirectory "C:\path\to\authorized\corpus"
+
+Open http://127.0.0.1:3274/ on the host PC. No firewall or tunnel changes are required. The launcher refuses an occupied port and verifies a loopback-only listener. It prints only the account file location, not passwords. Accounts are generated locally in the OS user app-data directory under AZKAR-MCP-UAT/internal-test-accounts.json. Two isolated fixture tenants each have applicant and reviewer accounts. Do not reuse credentials or enter genuine company information. The local server uses short-lived in-memory sessions, strict same-origin POST checks, explicit role checks, separate SQLite tenant files and training-only reviewer decisions. This is not production OAuth, enterprise identity, or a public MCP endpoint.
+
+UAT flow: applicant creates scope, records synthetic text evidence, saves the matching evidence ID in the control response, responds to all controls, submits for review. Reviewer inspects evidence and records supported/gap/applicability-review decisions. Applicant can record new retest evidence on a reviewed gap and submit root cause and action. Reviewer records effectiveness. Independent decisions are training outcomes, never certification awards. Dossiers include training review, evidence hashes and event history. The Academy includes nine authored orientation lessons, 45 knowledge questions, definitions, comparisons, process maps, scenario decision branches, checklists and private attempt history. These are not a fully validated 996-topic curriculum or a formal competency award.
+
+Optional real Chromium qualification (Windows, isolated temporary browser profile):
+
+    $env:AZKAR_UAT_BROWSER = 'C:\Program Files\Google\Chrome\Application\chrome.exe'
+    node browser-test.mjs
+
+The test produces ignored desktop/mobile screenshots under dist and never uses the real browser profile. Browser test is separate from CI's HTTP checks. Source text remains disabled in the internal test. No real applicant documents are required. The broader production gates above remain open.
