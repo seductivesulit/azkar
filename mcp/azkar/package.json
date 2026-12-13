@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node build-app.mjs",
     "start": "node sdk-server.mjs",
-    "test": "node test.mjs && node workspace-test.mjs && node sdk-test.mjs"
+    "test": "node test.mjs && node workspace-test.mjs && node corpus-test.mjs && node sdk-test.mjs"
   },
   "dependencies": {
     "@modelcontextprotocol/server": "2.5.0",
