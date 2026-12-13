@@ -7,6 +7,7 @@ import {makeCorpus,corpusTools} from './corpus.mjs';
 import {invoke,toolList} from './engine.mjs';
 import {fromJsonSchema} from '@modelcontextprotocol/server';
 import {lessonCall,lessonTools} from './learning-depth.mjs';
+import {gateTools,initGates,makeGateWorkflow} from './gate-workflow.mjs';
 const now=()=>new Date().toISOString();
 const sha=text=>createHash('sha256').update(text).digest('hex');
 const obj=(properties,required=Object.keys(properties))=>({type:'object',properties,required,additionalProperties:false});
@@ -20,9 +21,9 @@ const reviewTools=[
  {name:'save_training_capa',inputSchema:obj({id,controlId:str(60),rootCause:str(1200),action:str(1200),retestEvidenceId:id,confirm:{type:'boolean'}})},
  {name:'review_training_capa',inputSchema:obj({id,controlId:str(60),decision:{type:'string',enum:['effective','changes_required']},rationale:str(1200),confirm:{type:'boolean'}})}
 ];
-const tools=new Map([...toolList,...workspaceTools,...corpusTools,...reviewTools,...lessonTools,{name:'list_scheme_learning_progress',inputSchema:obj({})}].map(t=>[t.name,fromJsonSchema(t.inputSchema)]));
-const writes=new Set(['create_assessment','save_assessment_answer','submit_assessment_for_review','record_training_evidence','save_training_capa']);
-const reviewWrites=new Set(['review_training_control','review_training_capa']);
+const tools=new Map([...toolList,...workspaceTools,...corpusTools,...reviewTools,...lessonTools,...gateTools,{name:'correct_training_profile',inputSchema:obj({id,revision:{type:'integer',minimum:1},profile:workspaceTools.find(t=>t.name==='create_assessment').inputSchema.properties.profile,confirm:{type:'boolean'}})},{name:'list_scheme_learning_progress',inputSchema:obj({})}].map(t=>[t.name,fromJsonSchema(t.inputSchema)]));
+const writes=new Set(['create_assessment','save_assessment_answer','submit_assessment_for_review','record_training_evidence','save_training_capa','record_gate_evidence','correct_training_profile']);
+const reviewWrites=new Set(['review_training_control','review_training_capa','review_readiness_gate']);
 function check(name,args){
  const schema=tools.get(name);if(!schema)throw Error('Unknown tool');
  // SDK Standard Schema validation covers the original tool input contract.
@@ -40,6 +41,7 @@ export function makeInternalService({directory,corpusDirectory}){
   if(openStores.has(tenant))return openStores.get(tenant);
   const path=join(directory,tenant+'.sqlite'),workspace=makeWorkspace(path),db=new DatabaseSync(path);
   db.exec("PRAGMA foreign_keys=ON; PRAGMA busy_timeout=5000; CREATE TABLE IF NOT EXISTS uat_evidence(id TEXT PRIMARY KEY,assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,author TEXT NOT NULL,title TEXT NOT NULL,body TEXT NOT NULL,sha256 TEXT NOT NULL,created TEXT NOT NULL,FOREIGN KEY(assessment_id) REFERENCES assessments(id)); CREATE TABLE IF NOT EXISTS uat_reviews(assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,reviewer TEXT NOT NULL,decision TEXT NOT NULL,rationale TEXT NOT NULL,revision INTEGER NOT NULL,created TEXT NOT NULL,PRIMARY KEY(assessment_id,control_id),FOREIGN KEY(assessment_id) REFERENCES assessments(id)); CREATE TABLE IF NOT EXISTS uat_capa(assessment_id TEXT NOT NULL,control_id TEXT NOT NULL,author TEXT NOT NULL,root_cause TEXT NOT NULL,action TEXT NOT NULL,evidence_id TEXT NOT NULL,state TEXT NOT NULL,reviewer TEXT,review_note TEXT,updated TEXT NOT NULL,PRIMARY KEY(assessment_id,control_id),FOREIGN KEY(assessment_id) REFERENCES assessments(id),FOREIGN KEY(evidence_id) REFERENCES uat_evidence(id)); CREATE TABLE IF NOT EXISTS uat_learning_attempts(id TEXT PRIMARY KEY,actor TEXT NOT NULL,scheme TEXT NOT NULL,version TEXT NOT NULL,score INTEGER NOT NULL,total INTEGER NOT NULL,created TEXT NOT NULL); CREATE TABLE IF NOT EXISTS uat_events(seq INTEGER PRIMARY KEY AUTOINCREMENT,assessment_id TEXT NOT NULL,actor TEXT NOT NULL,kind TEXT NOT NULL,payload TEXT NOT NULL,created TEXT NOT NULL,FOREIGN KEY(assessment_id) REFERENCES assessments(id));");
+  initGates(db);
   const store={workspace,db};openStores.set(tenant,store);return store;
  }
  function call(actor,name,input){
@@ -57,6 +59,10 @@ export function makeInternalService({directory,corpusDirectory}){
   const integrity=e=>e&&sha(e.body)===e.sha256;
   const event=(id,kind,payload)=>db.prepare('INSERT INTO uat_events(assessment_id,actor,kind,payload,created) VALUES(?,?,?,?,?)').run(id,actor.id,kind,JSON.stringify(payload),now());
   const tx=fn=>{db.exec('BEGIN IMMEDIATE');try{const r=fn();db.exec('COMMIT');return r}catch(e){db.exec('ROLLBACK');throw e}};
+  const gateWorkflow=makeGateWorkflow({db,workspace,corpus,actor,event,tx});
+  if((writes.has(name)||reviewWrites.has(name))&&a.id&&name!=='correct_training_profile'&&dossier(a.id).supersededBy)throw Error('Assessment superseded; open corrected assessment');
+  if(gateTools.some(t=>t.name===name))return gateWorkflow.call(name,a);
+  if(name==='correct_training_profile')return workspace.call(name,a);
   if(name==='list_scheme_learning_progress')return {attempts:db.prepare('SELECT scheme,version,score,total,created FROM uat_learning_attempts WHERE actor=? ORDER BY created DESC LIMIT 100').all(actor.id),formalCompetencyAwarded:false};
   if(lessonTools.some(t=>t.name===name)){const r=lessonCall(name,a);if(name==='grade_scheme_lesson'){db.prepare('INSERT INTO uat_learning_attempts VALUES(?,?,?,?,?,?,?)').run(randomUUID(),actor.id,a.scheme,r.version,r.score,r.total,now());}return r;}
   if(name==='open_workspace')return {...workspace.call(name,a),mode:'internal_synthetic_uat',actor,notice:'Synthetic training only. Independent review does not establish legal compliance.'};
@@ -67,7 +73,7 @@ export function makeInternalService({directory,corpusDirectory}){
   if(name==='list_training_reviews'){const s=dossier(a.id);const items=db.prepare('SELECT * FROM uat_reviews WHERE assessment_id=? ORDER BY control_id').all(a.id);const capa=db.prepare('SELECT * FROM uat_capa WHERE assessment_id=? ORDER BY control_id').all(a.id);return {items,capa,total:s.controlCount,reviewed:items.length,supported:items.filter(x=>x.decision==='supported').length,verifiedLegalCompliance:false};}
   if(name==='save_training_capa')return tx(()=>{const s=dossier(a.id);if(s.ruleSetChanged)throw Error('Rule set changed');const r=db.prepare('SELECT * FROM uat_reviews WHERE assessment_id=? AND control_id=?').get(a.id,a.controlId);if(!r||r.decision!=='gap')throw Error('Recorded gap required');const e=lookup(a.id,a.controlId,a.retestEvidenceId);const evidenceEvent=db.prepare("SELECT seq FROM uat_events WHERE assessment_id=? AND kind='training_evidence_recorded' AND json_extract(payload,'$.id')=?").get(a.id,a.retestEvidenceId);const reviewEvent=db.prepare("SELECT seq FROM uat_events WHERE assessment_id=? AND kind='training_control_reviewed' AND json_extract(payload,'$.controlId')=?").get(a.id,a.controlId);if(!integrity(e)||!evidenceEvent||!reviewEvent||evidenceEvent.seq<=reviewEvent.seq)throw Error('New intact retest evidence required after gap review');const old=db.prepare('SELECT state FROM uat_capa WHERE assessment_id=? AND control_id=?').get(a.id,a.controlId);if(old&&old.state!=='changes_required')throw Error('CAPA already submitted or effective');db.prepare("INSERT INTO uat_capa VALUES(?,?,?,?,?,?,'submitted',NULL,NULL,?) ON CONFLICT(assessment_id,control_id) DO UPDATE SET author=excluded.author,root_cause=excluded.root_cause,action=excluded.action,evidence_id=excluded.evidence_id,state='submitted',reviewer=NULL,review_note=NULL,updated=excluded.updated").run(a.id,a.controlId,actor.id,a.rootCause,a.action,a.retestEvidenceId,now());event(a.id,'training_capa_submitted',{controlId:a.controlId,evidenceId:a.retestEvidenceId});return {status:'submitted_for_training_retest'}});
   if(name==='review_training_capa')return tx(()=>{const s=dossier(a.id);if(s.ruleSetChanged)throw Error('Rule set changed');const c=db.prepare('SELECT * FROM uat_capa WHERE assessment_id=? AND control_id=?').get(a.id,a.controlId);if(!c||c.state!=='submitted'||c.author===actor.id||!integrity(lookup(a.id,a.controlId,c.evidence_id)))throw Error('Independent retest with intact evidence required');db.prepare('UPDATE uat_capa SET state=?,reviewer=?,review_note=?,updated=? WHERE assessment_id=? AND control_id=?').run(a.decision,actor.id,a.rationale,now(),a.id,a.controlId);event(a.id,'training_capa_reviewed',{controlId:a.controlId,decision:a.decision});return {status:a.decision,verifiedLegalCompliance:false}});
-  if(name==='export_assessment_dossier'){const s=dossier(a.id);return {...s,trainingEvidence:db.prepare('SELECT id,control_id,title,sha256,author,created FROM uat_evidence WHERE assessment_id=?').all(a.id),trainingReviews:db.prepare('SELECT * FROM uat_reviews WHERE assessment_id=?').all(a.id),trainingCapa:db.prepare('SELECT * FROM uat_capa WHERE assessment_id=?').all(a.id),trainingEvents:db.prepare('SELECT * FROM uat_events WHERE assessment_id=? ORDER BY seq').all(a.id),verifiedLegalCompliance:false};}
+  if(name==='export_assessment_dossier'){const s=dossier(a.id);return {...s,gateReport:gateWorkflow.call('get_readiness_gates',{id:a.id}),trainingEvidence:db.prepare('SELECT id,control_id,title,sha256,author,created FROM uat_evidence WHERE assessment_id=?').all(a.id),trainingReviews:db.prepare('SELECT * FROM uat_reviews WHERE assessment_id=?').all(a.id),trainingCapa:db.prepare('SELECT * FROM uat_capa WHERE assessment_id=?').all(a.id),trainingEvents:db.prepare('SELECT * FROM uat_events WHERE assessment_id=? ORDER BY seq').all(a.id),verifiedLegalCompliance:false};}
   if(workspaceTools.some(t=>t.name===name))return workspace.call(name,a);
   if(toolList.some(t=>t.name===name))return invoke(name,a);
   throw Error('Unknown tool');
