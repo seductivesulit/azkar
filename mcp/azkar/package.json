@@ -1,0 +1,23 @@
+{
+  "name": "azkar-enterprise-mcp",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "build": "node build-app.mjs",
+    "start": "node sdk-server.mjs",
+    "test": "node test.mjs && node workspace-test.mjs && node sdk-test.mjs"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.5.0",
+    "@modelcontextprotocol/client": "2.5.0",
+    "@modelcontextprotocol/ext-apps": "2.0.4",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
