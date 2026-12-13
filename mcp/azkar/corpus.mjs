@@ -37,5 +37,6 @@ export function makeCorpus({directory=process.env.AZKAR_MCP_CORPUS_DIR,allowText
   }
   throw Error('Unknown corpus tool');
  }
- return {call};
+ function inspect(id){if(!idPattern.test(id))throw Error('Invalid source identifier');if(!directory)return {integrity:'missing',reviewStatus:'not_configured'};try{const {dir,all}=manifest(),s=all.find(x=>x.id===id);if(!s)return {integrity:'missing',reviewStatus:'not_registered'};if(excluded.has(s.reviewStatus))return {...meta(s),integrity:'excluded'};try{read(dir,s);return {...meta(s),integrity:'verified'}}catch(e){return {...meta(s),integrity:e.code==='ENOENT'?'missing':'mismatch'}}}catch{return {integrity:'error',reviewStatus:'manifest_unavailable'}}}
+ return {call,inspect};
 }
