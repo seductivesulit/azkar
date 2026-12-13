@@ -44,6 +44,9 @@ try{
  assert(await fill('Declaration','yes'));assert(await fill('Evidence references (one per line)',evidenceId));assert(await click('Save response'));await waitText('Response saved');
  assert(await click('Saved assessments'));await waitText('Saved local assessments');assert(await textContains('Browser UAT warehouse'));assert(await click('Resume'));await waitText('Controls 1–12');
  assert(await textContains('1/52'));
+ assert(await click('Gates (Blocking Conditions)'));await waitText('Source reconciliation required');await waitText('Blocking NCR status');assert(await textContains('5 of 5 blocking'));
+ assert(await fill('Gate evidence title','Browser synthetic gate fixture'));assert(await fill('Synthetic gate record','Synthetic source reconciliation training record'));assert(await click('Save gate evidence'));await waitText('Browser synthetic gate fixture');assert(await click('Back to assessment'));await waitText('Controls 1–12');
+
  const shot=await cdp('Page.captureScreenshot',{format:'png'});mkdirSync(new URL('./dist/',import.meta.url),{recursive:true});writeFileSync(new URL('./dist/browser-uat-desktop.png',import.meta.url),Buffer.from(shot.data,'base64'));
  await cdp('Emulation.setDeviceMetricsOverride',{width:390,height:844,deviceScaleFactor:1,mobile:true});await pause(400);
  assert(await js('document.documentElement.scrollWidth<=window.innerWidth+2'),'mobile horizontal overflow');
