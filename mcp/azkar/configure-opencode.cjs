@@ -1,5 +1,6 @@
-const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
-const {createRequire}=require('node:module');
+async function main(){
+const {default:fs}=await import('node:fs'), {default:path}=await import('node:path'), {default:assert}=await import('node:assert/strict');
+const {createRequire}=await import('node:module');
 const [config,typescriptRoot,corpusDirectory]=process.argv.slice(2);
 if(!config||!typescriptRoot||!corpusDirectory)throw Error('Usage: node configure-opencode.cjs <config.jsonc> <repo with TypeScript> <authorized corpus directory>');
 const ts=createRequire(path.join(typescriptRoot,'package.json'))('typescript');
@@ -25,3 +26,6 @@ const tmp=config+'.azkar-tmp-'+process.pid;
 fs.writeFileSync(tmp,updated,{flag:'wx'});
 try{if(fs.readFileSync(config,'utf8')!==source)throw Error('Config changed during edit');fs.renameSync(tmp,config)}finally{if(fs.existsSync(tmp))fs.unlinkSync(tmp)}
 console.log('AZKAR official SDK configured; corpus metadata only. Backup: '+backup);
+
+}
+main().catch(e=>{console.error(e.message);process.exitCode=1});
