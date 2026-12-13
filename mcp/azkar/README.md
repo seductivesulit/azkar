@@ -1,28 +1,62 @@
-# AZKAR native MCP — v0.2.0
+# AZKAR Enterprise MCP — v0.3.0 integration milestone
 
-Independent local stdio service, no paid APIs or external dependencies. Node 20.9+; protocol compatibility target 2025-11-25, 2025-06-18 and 2025-03-26. This is a limited implementation, not a full MCP conformance claim. No public HTTP endpoint, database access, OAuth or live AI integration is enabled.
+This is the local single-operator development release toward Enterprise MCP 1.0, not a production certification platform. The official TypeScript MCP SDK v2.5.0 replaces the hand-written transport for the new entry point. The earlier stdio service remains available for compatibility and regression testing.
 
-From repository root:
+## Install and qualify
 
-    node mcp/azkar/test.mjs
-    node mcp/azkar/stdio.mjs
+Requires Node 22.13+ (SQLite built-in) and npm. From `mcp/azkar`:
 
-Example OpenCode MCP configuration (merge into existing config; replace the absolute path):
+    npm ci --no-audit --no-fund
+    npm run build
+    npm test
+    npm start
 
-    { "mcp": { "azkar": { "type": "local", "command": ["node", "C:/path/to/azkar/mcp/azkar/stdio.mjs"], "enabled": true } } }
+The tests exercise all 55 candidate profiles, persistent assessment revisions, freeze-for-review, N/A handling, dossier export, source authorization and integrity, and the official SDK client with the app resource and prompt. Build artifacts and databases are excluded from version control.
 
-Ten tools: start_readiness_assessment, resolve_applicable_requirements, score_readiness_assessment, explain_requirement, generate_learning_pathway, generate_capa_plan, search_regulatory_sources, evaluate_material_evidence, run_mock_recall, calculate_renewal_dates.
+## Capabilities
 
-Nine schemes expand to 55 candidate category/subcategory profiles, 171 scheme-specific controls and 12 shared lifecycle controls. Category matching supplies a provisional baseline system; missing or conflicting classification retains the conservative HAS control union. No turnover-only assignment or verified legal eligibility. All candidate controls remain in denominator even with N/A. Evidence IDs are references only, not proof. Every assessment holds for independent review. The public-source metadata is not the licensed knowledge corpus; Academy unit IDs are candidate links to verify. Renewal comparisons require caller-supplied confirmed dates, not invented statutory windows. Material screening never authorizes release. No user evidence is persisted or transmitted externally.
+- Nine certification schemes, 55 provisional category profiles, 171 authored scheme controls and 12 lifecycle controls; no automatic verified legal eligibility.
+- 22 MCP tools: ten legacy assessment utilities; nine persistent workspace tools; three controlled corpus tools.
+- Interactive MCP App resource `ui://azkar/workspace.html`, including scope, saved assessments, paginated controls, evidence declarations, remediation, learning exercises, dossier preview and source library.
+- Prompt `readiness-review`, resource `azkar://governance/boundaries`.
+- Local SQLite persistence with revision conflicts, rule snapshot hash, event log and irreversible submission-for-review within the current workflow. Evidence references are declarations; submission is not approval.
+- Read-only corpus metadata and optional bounded, SHA-256-verified excerpts from permitted source kinds. Review status travels with every result.
 
-Integration gates before production: verify current operative requirements and exact scheme categories, validate Academy unit IDs; add authenticated streamable HTTP using official SDK and existing AZKAR authorization, server-derived tenant context and role checks; integrate existing evidence store and private corpus under read-only permissions; verify Appwrite migration status rather than assuming migration; independent regulatory review, SDK conformance tests, cross-tenant negative tests and authenticated live UAT. Do not expose stdio through a public tunnel.
+## Local host configuration
 
-## Category and subcategory keys (v0.2)
+OpenCode v2 example:
 
-- Product schemes: `micro`, `small`, `medium_large`.
-- Food premises: `restaurant_cafe_1_2`, `chain`, `hotel`, `catering_medium_large`, `catering_small`, `managed_food_court`, `kiosk_1_2`, `mobile_1_2`.
-- Slaughterhouse: `small`, `medium_large`.
-- Logistics: product size categories plus `subcategory` = `integrated`, `transport`, `warehouse`, `retail`.
-- OEM: product size categories plus `subcategory` = `food`, `cosmetics`, `pharmaceuticals`, `consumer_goods`, `medical_devices`, `slaughterhouse`.
+    {
+      "mcp": {
+        "servers": {
+          "azkar": {
+            "type": "local",
+            "command": ["node", "C:/path/to/azkar/mcp/azkar/sdk-server.mjs"],
+            "environment": {
+              "AZKAR_MCP_CORPUS_DIR": "C:/path/to/authorized/corpus",
+              "AZKAR_MCP_ALLOW_SOURCE_TEXT": "0"
+            }
+          }
+        }
+      }
+    }
 
-These are AZKAR candidate routing keys derived from the Academy baseline, not official portal codes. Each detailed control contains an expected evidence record, owner, practical challenge, provisional source locator and candidate learning link. OEM inherits the underlying product controls. Unknown category/subcategory retains the conservative union. Exact scheme eligibility, staffing, applicable standards and amendments require authorized reconciliation. No private documents are embedded.
+For an existing local AZKAR entry, `configure-opencode.cjs` upgrades only that entry, checks preservation of all other parsed configuration, and makes a timestamped backup. Supply the config path, a local repository with TypeScript installed, and the authorized corpus directory.
+
+Text retrieval is deliberately disabled by default. Enable only when source licensing, data-processing authorization and the receiving MCP host permit it; an additional per-call confirmation is required. The source manifest must contain valid IDs, byte lengths and hashes. Licensed standard-review, OCR-review, preview, superseded, withdrawn and needs-revision records are excluded. The source text is untrusted data, not an instruction or a ruling.
+
+Default database: local OS application-data directory, AZKAR-MCP/workspace.sqlite. Local single-operator training only. Do not store sensitive real applicant data in this release; do not expose this database or stdio service via a public tunnel.
+
+## Category keys
+
+- Product schemes: micro, small, medium_large.
+- Food premises: restaurant_cafe_1_2, chain, hotel, catering_medium_large, catering_small, managed_food_court, kiosk_1_2, mobile_1_2.
+- Slaughterhouse: small, medium_large.
+- Logistics: product size category plus integrated, transport, warehouse or retail subcategory.
+- OEM: product size category plus food, cosmetics, pharmaceuticals, consumer_goods, medical_devices or slaughterhouse subcategory.
+
+These are candidate AZKAR routing keys, not verified portal codes. Contradictory or unknown classification retains conservative controls. OEM inherits underlying product controls. Every mapping requires operative-source and independent expert review.
+
+## Enterprise 1.0 release gates (open)
+
+Authenticated remote Streamable HTTP/OAuth; server-derived tenant context and independent reviewer identity; actual evidence approval and scoped document lookup using existing AZKAR authorization; Appwrite migration reconciliation; Academy syllabus/unit mapping and practical competency progression; full clause-level current regulatory qualification; external host MCP App rendering/accessibility UAT; provider integration and qualified deployment. Do not claim these gates passed based on local SDK tests.
