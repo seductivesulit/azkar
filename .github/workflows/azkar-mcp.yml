@@ -1,0 +1,24 @@
+name: AZKAR MCP regression
+on:
+  pull_request:
+    paths:
+      - 'mcp/azkar/**'
+      - '.github/workflows/azkar-mcp.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node mcp/azkar/test.mjs
+      - name: Stdio transport smoke test
+        shell: bash
+        run: |
+          printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-11-25"}}' '{"jsonrpc":"2.0","method":"notifications/initialized"}' '{"jsonrpc":"2.0","id":2,"method":"tools/list"}' | node mcp/azkar/stdio.mjs > /tmp/azkar-mcp.jsonl
+          node -e 'const a=require("node:fs").readFileSync("/tmp/azkar-mcp.jsonl","utf8").trim().split("\n").map(JSON.parse); if(a.length!==2||a[0].result.protocolVersion!=="2025-11-25"||a[1].result.tools.length!==10)process.exit(1)'
