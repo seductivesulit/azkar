@@ -17,6 +17,9 @@ try{
  const csrf=await fetch(origin+'/api/tool',{method:'POST',headers:{Origin:'https://untrusted.example','Content-Type':'application/json',Cookie:applicant},body:'{}'});assert.equal(csrf.status,403);
  const profile={scheme:'logistics',site:'Synthetic internal UAT',route:'domestic',system:'HAS',application:'first',category:'medium_large',subcategory:'warehouse'};
  assert.equal((await rpc(applicant,'open_workspace')).actor.role,'applicant');
+ const lessons=await rpc(applicant,'list_scheme_lessons');assert.equal(lessons.items.length,9);
+ for(const item of lessons.items){const l=await rpc(applicant,'get_scheme_lesson',{scheme:item.scheme});assert.equal(l.questions.length,5);assert(l.terms.length>=4&&l.flow.length>=6&&l.decision.length>=2);assert(!Object.hasOwn(l,'quiz'));const grade=await rpc(applicant,'grade_scheme_lesson',{scheme:item.scheme,answers:[0,1,2,0,1]});assert.equal(grade.total,5);assert.equal(grade.formalCompetencyAwarded,false);}
+ assert.equal((await rpc(applicant,'list_scheme_learning_progress')).attempts.length,9);assert.equal((await rpc(reviewer,'list_scheme_learning_progress')).attempts.length,0);assert.equal((await rpc(outsider,'list_scheme_learning_progress')).attempts.length,0);
  await rpc(reviewer,'create_assessment',{profile,confirm:true},true);
  const a=await rpc(applicant,'create_assessment',{profile,confirm:true});
  await rpc(outsider,'get_assessment',{id:a.id},true);
@@ -39,5 +42,5 @@ try{
  assert.equal((await rpc(outsider,'list_assessments')).items.length,0);
  const logout=await fetch(origin+'/logout',{method:'POST',redirect:'manual',headers:{Origin:origin,Cookie:applicant}});assert.equal(logout.status,303);
  const denied=await fetch(origin+'/api/tool',{method:'POST',headers:{Origin:origin,Cookie:applicant,'Content-Type':'application/json'},body:'{}'});assert.equal(denied.status,401);
- console.log('PASS internal HTTP: authentication, CSRF, tenant isolation, role checks, evidence binding, independent review, CAPA retest, logout, no legal approval');
+ console.log('PASS internal HTTP: authentication, CSRF, tenant isolation, role checks, evidence binding, independent review, CAPA retest, nine-scheme learning, private practice history, logout, no legal approval');
 }finally{await new Promise(resolve=>server.close(resolve));rmSync(dir,{recursive:true,force:true})}
