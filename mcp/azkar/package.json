@@ -9,7 +9,7 @@
   "scripts": {
     "build": "node build-app.mjs",
     "start": "node sdk-server.mjs",
-    "test": "node test.mjs && node workspace-test.mjs && node corpus-test.mjs && node sdk-test.mjs && node internal-test.mjs",
+    "test": "node test.mjs && node workspace-test.mjs && node corpus-test.mjs && node sdk-test.mjs && node internal-test.mjs && node gate-test.mjs",
     "start:internal": "node internal-server.mjs"
   },
   "dependencies": {
